@@ -1,8 +1,8 @@
 ! Title: Zero Unified Blocklist (no OISD)
 ! Description: Deduplicated merge of multiple ad/tracker/malware lists for AdGuard Home.
-! Last modified: 2026-12-22 18:32:32 UTC
+! Last modified: 2026-12-23 04:08:47 UTC
 ! Sources: 14 included
-! Total rules: 393097 (blocks: 389190, exceptions: 3907)
+! Total rules: 393247 (blocks: 389340, exceptions: 3907)
 ! Cosmetic/scriptlet rules are stripped (not usable by DNS-level filtering).
 ! Each rule is preceded by a comment listing its source list(s).
 !
@@ -321,13 +321,13 @@ $removeparam=ysclid
 ! uBO Quick Fixes
 $script,1p,replace=/(?:(?<=([\w\x24]+)=[\w\x24]+\[[\w\x24]+\];[\w\x24]+\[[\w\x24]+\]=!!\[\];)(?=if\(\1\)return;)|(?=if\([\w\x24]+\[([\w\x24]+)\]\)return;[\w\x24]+\[\2\]=!!\[\],))/return 1;/g,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
 ! uBO Quick Fixes
-$script,1p,replace=/(?=try\{window\['_(?:'\+')?_(?:'\+')?t(?:'\+')?l(?:'\+')?m'\]=window\[)/return;/g,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/(?<=[;}])(?=(?:\w+ \w+=)?(?:window\[\w+\]=)?\(function\(\)\{var (\w+)=\{\};return \1\['_(?:'\+')?_)/return;/g,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 ! uBO Quick Fixes
 $script,1p,replace=/JSON\.parse\(decodeURIComponent\([\w\x24]+\)\)(?=,[\w\x24]+=[\w\x24]+,[\w\x24]+=[\w\x24]+\.currentScript\b)/[]/,domain=intercelestial.com|pahe.plus
 ! uBO Quick Fixes
-$script,1p,replace=/^.{1,3}function.*window.document.{1,4}\s*$//s,domain=intercelestial.com|pahe.plus
+$script,1p,replace=/\;\s*try.{200,1200}window\[\'\w+\'\].*(arguments:|\?\[\]:arguments).{200,600}catch.*?\}/;/sg,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
 ! uBO Quick Fixes
-$script,1p,replace=/try.{1,20}function.{40,520}([0-9x]+\,){4,}.*arguments:.{200,600}catch.*?\}//sg,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/^.{1,3}function.*window.document.{1,4}\s*$//s,domain=intercelestial.com|pahe.plus
 ! uBO Ads
 $script,domain=zdnet.fr,3p
 ! EasyList
@@ -25080,6 +25080,8 @@ wykop.pl$badfilter
 ||1hmklj60i.com^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||1hotu9uyll.com^
+! EasyList
+||1hul7zez7bq1box653.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||1hvccubn4465g2k.cfd^
 ! HaGeZi Normal
@@ -28710,6 +28712,8 @@ wykop.pl$badfilter
 ||39jz.com^
 ! HaGeZi Normal
 ||39m.net^
+! AdGuard DNS Filter, EasyList
+||39nru3tz3vn4m9e.rest^
 ! HaGeZi Normal
 ||39o.ru^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -49988,6 +49992,8 @@ wykop.pl$badfilter
 ||accordo.it/cloud-assets/x/sfondi/
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||accordpackrat.cfd^
+! AdGuard DNS Filter, EasyList
+||accostsprimacy.com^
 ! HaGeZi Normal
 ||account-dash.com^
 ! AdGuard DNS Filter
@@ -50594,6 +50600,8 @@ wykop.pl$badfilter
 ||acornbreeze.mobi^
 ! HaGeZi Normal
 ||acornfarmerconnate.com^
+! AdGuard DNS Filter, EasyList
+||acornharbor.me^
 ! HaGeZi Normal
 ||acornlinenmetric.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -59734,8 +59742,12 @@ wykop.pl$badfilter
 ||adorableold.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||adorableorchid.com^
+! AdGuard DNS Filter, EasyList
+||adorableplate.me^
 ! HaGeZi Normal
 ||adorableplate.org^
+! EasyList
+||adorableplate.pro^
 ! AdGuard DNS Filter, EasyList
 ||adorablequestion.pro^
 ! HaGeZi Normal
@@ -71986,6 +71998,8 @@ wykop.pl$badfilter
 ||aeydeschuhe.de^
 ! AdGuard DNS Filter
 ||aeyutd.baerbel-drexel.de^
+! AdGuard DNS Filter, EasyList
+||aeyvhrfwpcbaj.site^
 ! HaGeZi Normal
 ||aeza.network^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -74562,6 +74576,8 @@ wykop.pl$badfilter
 ||agreingretches.qpon^
 ! AdGuard DNS Filter
 ||agrep.reneecosmetics.in^
+! AdGuard DNS Filter, EasyList
+||agrestcamus.com^
 ! HaGeZi Normal
 ||agrial-culture.com^
 ! HaGeZi Normal
@@ -76734,6 +76750,8 @@ wykop.pl$badfilter
 ||akegb.trinitymeds.com^
 ! HaGeZi Normal
 ||akenor.com^
+! AdGuard DNS Filter, EasyList
+||akepiroflaunchanguis.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||akercyprid.click^
 ! HaGeZi Normal
@@ -104638,6 +104656,8 @@ wykop.pl$badfilter
 ||anoianeeders.rest^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||anomaloustinge.com^
+! AdGuard DNS Filter, EasyList
+||anomitelipides.cfd^
 ! HaGeZi Normal
 ||anon-analytics.data.ashampoo.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
@@ -112711,6 +112731,10 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||app.reelcin.org^
 ! EasyPrivacy
+||app.refericon.pl/api/campaigns/*/event
+! EasyPrivacy
+||app.refericon.pl/api/campaigns/*/visit
+! EasyPrivacy
 ||app.renozee.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||app.reply.perkinelmer.com^
@@ -116450,6 +116474,8 @@ wykop.pl$badfilter
 ||artofile.homes^
 ! HaGeZi Normal
 ||artoflivingfaridabad.org^
+! AdGuard DNS Filter, EasyList
+||artose.xyz^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||artoumemo.cyou^
 ! HaGeZi Normal
@@ -119788,6 +119814,8 @@ wykop.pl$badfilter
 ||atrtijojcrif.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||atrunjgdjfyku.space^
+! AdGuard DNS Filter, EasyList
+||atrypaelohism.rest^
 ! EasyPrivacy, HaGeZi Normal
 ||ats.alot.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -121364,7 +121392,7 @@ wykop.pl$badfilter
 ||autoaffiliatenetwork.com^
 ! EasyPrivacy
 ||autoaffiliatenetwork.com^$third-party
-! EasyPrivacy
+! AdGuard DNS Filter, EasyPrivacy
 ||autoanew.com^
 ! HaGeZi Normal
 ||autoankauf-y.de^
@@ -121422,6 +121450,8 @@ wykop.pl$badfilter
 ||autodisco.de^
 ! HaGeZi Normal
 ||autodrim.pl^
+! AdGuard DNS Filter, EasyPrivacy
+||autoeffort.com^
 ! HaGeZi Normal
 ||autoentrpreneur.fr^
 ! HaGeZi Normal
@@ -122496,6 +122526,8 @@ wykop.pl$badfilter
 ||awarebeam.mobi^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||awarecatching.com^
+! EasyList
+||awarecrown.com^
 ! HaGeZi Normal
 ||awarenessexhibition.com^
 ! HaGeZi Normal
@@ -124628,6 +124660,8 @@ wykop.pl$badfilter
 ||b2.mail.ru^
 ! AdGuard DNS Filter, EasyPrivacy
 ||b20p6lt350nt.app.polymersearch.com^
+! AdGuard DNS Filter, EasyList
+||b22beb2zuqi9i9btp.cfd^
 ! AdGuard DNS Filter
 ||b23.ykqzev86xzywce3jty.cyou^
 ! HaGeZi Normal
@@ -130396,6 +130430,8 @@ wykop.pl$badfilter
 ||beead.net^$third-party
 ! HaGeZi Normal
 ||beecase.com^
+! AdGuard DNS Filter, EasyList
+||beedomebons.cfd^
 ! HaGeZi Normal
 ||beedomstalags.com^
 ! HaGeZi Normal
@@ -144406,6 +144442,8 @@ wykop.pl$badfilter
 ||bravotube.net/cc/
 ! EasyList
 ||bravotube.net/js/clickback.js
+! AdGuard DNS Filter, EasyList
+||brawestcustommensual.cfd^
 ! HaGeZi Normal
 ||brawlstras.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -144888,6 +144926,8 @@ wykop.pl$badfilter
 ||brgroupeollandini.eccocar.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||brgrwd.dansko.com^
+! AdGuard DNS Filter, EasyList
+||brhbuqutroprw.website^
 ! EasyPrivacy
 ||brhellorentacar.eccocar.com^
 ! EasyPrivacy
@@ -145346,6 +145386,8 @@ wykop.pl$badfilter
 ||britonsmuskat.com^
 ! HaGeZi Normal
 ||britsinocasino.fr^
+! uBO Quick Fixes
+||brittanytotalunder.com^$badfilter
 ! HaGeZi Normal
 ||brittlebelievesdolly.com^
 ! HaGeZi Normal
@@ -148858,6 +148900,8 @@ wykop.pl$badfilter
 ||bvog.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||bvot9hruq9h2i39gi35h35hk.cfd^
+! AdGuard DNS Filter, EasyList
+||bvoxzbjaaxbkz.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||bvpicpsbasens.site^
 ! AdGuard DNS Filter
@@ -157786,6 +157830,8 @@ wykop.pl$badfilter
 ||catcut.net^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||categorysort.com^
+! AdGuard DNS Filter, EasyList
+||cateredinsea.com^
 ! HaGeZi Normal
 ||catererdiarrhoeaapproach.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -158060,6 +158106,8 @@ wykop.pl$badfilter
 ||cavissimo.com^
 ! HaGeZi Normal
 ||cavomhlupa.com^
+! AdGuard DNS Filter, EasyList
+||cavortstob.cfd^
 ! HaGeZi Normal
 ||cavrontelyx.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -159876,7 +159924,7 @@ wykop.pl$badfilter
 ||cdn.dfsdk.com^
 ! uBO Privacy
 ||cdn.digg.com/fragments/homepage/static/view-frontpage.js
-! AdGuard DNS Filter, HaGeZi Normal
+! HaGeZi Normal
 ||cdn.diginetica.net^
 ! AdAway
 ||cdn.digitru.st^
@@ -161698,6 +161746,8 @@ wykop.pl$badfilter
 ||cdu.cc^
 ! AdGuard DNS Filter
 ||cduxqw.afrika-safari.dk^
+! EasyList
+||cdvhamxszurvh.website^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||cdvnogrvt.com^
 ! AdGuard DNS Filter
@@ -162696,6 +162746,8 @@ wykop.pl$badfilter
 ||cesid.com.co^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||cesioussweats.cyou^
+! AdGuard DNS Filter, EasyList
+||cesiumcauld.com^
 ! HaGeZi Normal
 ||ceska-lekarna.com^
 ! HaGeZi Normal
@@ -167272,6 +167324,8 @@ wykop.pl$badfilter
 ||cjwyon-launches.appsflyersdk.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||cjwyzhzjwmzmf.site^
+! EasyList
+||cjxojplbtcuro.online^
 ! HaGeZi Normal
 ||cjxomyilmv.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -173996,6 +174050,8 @@ wykop.pl$badfilter
 ||cohesionapps.com^$third-party
 ! EasyPrivacy
 ||cohesive.actonservice.com^
+! AdGuard DNS Filter, EasyPrivacy
+||cohesivemind.com^
 ! AdGuard DNS Filter
 ||cohfp.chairish.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -176516,6 +176572,8 @@ wykop.pl$badfilter
 ||collserve.com^$third-party
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||colludemonghol.qpon^
+! EasyList
+||collybabowbentchumpy.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||collyreliner.com^
 ! HaGeZi Normal
@@ -189574,6 +189632,8 @@ wykop.pl$badfilter
 ||cugoxnkpmryfe.space^
 ! HaGeZi Normal
 ||cugq.com^
+! EasyList
+||cuhafanidqkzz.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||cuhtgextakvil.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -214344,6 +214404,8 @@ wykop.pl$badfilter
 ||dcfjbeg.uspixget.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dcfnihzg81pa.com^
+! AdGuard DNS Filter, EasyList
+||dcfpwralvayak.website^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||dcfxk68sp2.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -215478,6 +215540,8 @@ wykop.pl$badfilter
 ||debutknee.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||debutpoignantsudden.com^
+! AdGuard DNS Filter, EasyList
+||dec494a96a.com^
 ! HaGeZi Normal
 ||decacopy.com^
 ! HaGeZi Normal
@@ -219324,6 +219388,8 @@ wykop.pl$badfilter
 ||dfw.bakerbrothersplumbing.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dfwbfr2blhmr5.cloudfront.net^
+! EasyList
+||dfwortqfzbrxb.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dfwp6qatulz0p.cloudfront.net^
 ! AdGuard DNS Filter, EasyList
@@ -221598,6 +221664,8 @@ wykop.pl$badfilter
 ||diminishfearsomecivilian.com^
 ! HaGeZi Normal
 ||diminutionhealingsoviet.com^
+! AdGuard DNS Filter, EasyList
+||dimissgangan.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dimitydirks.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -225482,6 +225550,8 @@ wykop.pl$badfilter
 ||doggieruvulasenforth.cyou^
 ! AdGuard DNS Filter
 ||doggy.digitalninjas.com^
+! AdGuard DNS Filter, EasyPrivacy
+||doghunter.net^
 ! HaGeZi Normal
 ||dogiweb.webnode.it^
 ! HaGeZi Normal
@@ -226570,6 +226640,8 @@ wykop.pl$badfilter
 ||dotsterdotsteraug08.112.2o7.net^
 ! HaGeZi Normal
 ||dottilyjerky.com^
+! AdGuard DNS Filter, EasyList
+||dottlergweducs.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dottlesraggyabitibi.qpon^
 ! EasyPrivacy
@@ -227540,12 +227612,16 @@ wykop.pl$badfilter
 ||dqefxd.kaigoworker.jp^
 ! AdGuard DNS Filter, EasyList
 ||dqeiwvlkvdqrdg.com^
+! AdGuard DNS Filter, EasyList
+||dqeoclposlaqr.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dqeozccymwpqw.online^
 ! AdGuard DNS Filter
 ||dqfhxv.paulcamper.de^
 ! AdGuard DNS Filter
 ||dqfre.helloadorn.com^
+! AdGuard DNS Filter, EasyList
+||dqgbdsnezxfaq.site^
 ! AdGuard DNS Filter
 ||dqgcbjxw.relazionisane.net^
 ! AdGuard DNS Filter
@@ -230074,6 +230150,8 @@ wykop.pl$badfilter
 ||dsygrxfwrlatx.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dsyhha.com^
+! AdGuard DNS Filter, EasyList
+||dsyloljtpfhsj.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dsyqua.com^
 ! AdGuard DNS Filter
@@ -231816,6 +231894,8 @@ wykop.pl$badfilter
 ||dvw22rk.c2dat.shop^
 ! AdGuard DNS Filter
 ||dvwkvo.atmarktrade.com^
+! AdGuard DNS Filter, EasyList
+||dvwotgehcmhei.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dvwovxmqzrnsb.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -233124,6 +233204,8 @@ wykop.pl$badfilter
 ||dzbuad.dr505.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dzbxzjxlmqdom.website^
+! AdGuard DNS Filter, EasyList
+||dzcjsgiopgmic.site^
 ! HaGeZi Normal
 ||dzcx04lyk9hjp.cloudfront.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -234402,6 +234484,10 @@ wykop.pl$badfilter
 ||e7d104c4f5.com^
 ! HaGeZi Normal
 ||e7d6055ce047.godaddysites.com^
+! AdGuard DNS Filter, EasyList
+||e7mbjepw1guexoit.rest^
+! AdGuard DNS Filter, EasyList
+||e7wytlnrw4fycipipcmt1z6i.rest^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||e7x2ccuv9.com^
 ! HaGeZi Normal
@@ -235530,6 +235616,8 @@ wykop.pl$badfilter
 ||eauspauld.qpon^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||eauvvknrrdvxv.space^
+! AdGuard DNS Filter, EasyList
+||eauwfbbobrpze.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||eavesdropbogusye.com^
 ! HaGeZi Normal
@@ -238764,6 +238852,8 @@ wykop.pl$badfilter
 ||efji4wl5ouowgv1r.cfd^
 ! AdGuard DNS Filter
 ||efjsvt.patyka.com^
+! AdGuard DNS Filter, EasyList
+||efjxaystvdybe.site^
 ! AdGuard DNS Filter
 ||eflbundles.*.com.tr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -239096,6 +239186,8 @@ wykop.pl$badfilter
 ||egt091102207euc.click^
 ! AdGuard DNS Filter
 ||egtpf.freshcleantees.com^
+! EasyList
+||egtzswjubrtks.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||eguegbovignqw.site^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -245498,6 +245590,8 @@ wykop.pl$badfilter
 ||epaaab.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||epacash.com^
+! AdGuard DNS Filter, EasyList
+||epactpsf.com^
 ! AdGuard DNS Filter
 ||epaej.cortazu.com^
 ! HaGeZi Normal
@@ -248246,6 +248340,8 @@ wykop.pl$badfilter
 ||etpay.edge41.testandtarget.omniture.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||etphoneme.com^
+! AdGuard DNS Filter, EasyList
+||etpnxjtrcieqi.site^
 ! EasyPrivacy
 ||etppmr.luko.eu^
 ! AdGuard DNS Filter
@@ -249478,6 +249574,8 @@ wykop.pl$badfilter
 ||ev1w0k-launches.appsflyersdk.com^
 ! AdGuard DNS Filter
 ||ev2.api.bdg.com^
+! EasyList
+||ev486yv9hgp1zxlt9lnlngwiypy69w.rest^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||eva-ad.24hstatic.com^
 ! AdGuard DNS Filter
@@ -255586,6 +255684,8 @@ wykop.pl$badfilter
 ||falkenbergtorget.se/sc.gif?
 ! HaGeZi Normal
 ||falkenstahl.de^
+! AdGuard DNS Filter, EasyList
+||falklinon.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||falkwo.com^
 ! AdGuard DNS Filter
@@ -257926,6 +258026,8 @@ wykop.pl$badfilter
 ||fdcgobvx.searchmind.dk^
 ! AdGuard DNS Filter
 ||fdchhx.medipeel.co.kr^
+! AdGuard DNS Filter, EasyList
+||fddjjtmhcnwsi.space^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||fddmimp37.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -258048,6 +258150,8 @@ wykop.pl$badfilter
 ||fdxm0h-launches.appsflyersdk.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||fdxtbs.meeters.org^
+! EasyList
+||fdyiuhecaqxzg.site^
 ! AdGuard DNS Filter
 ||fdyqre.pormadeonline.com.br^
 ! HaGeZi Normal
@@ -259650,6 +259754,8 @@ wykop.pl$badfilter
 ||fgujp.whataroom.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||fgupjlgtehnpp.space^
+! AdGuard DNS Filter, EasyList
+||fguujydtuygbs.website^
 ! AdGuard DNS Filter
 ||fgvdd.nectarsleep.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -259838,6 +259944,8 @@ wykop.pl$badfilter
 ||fhvmf.apmex.com^
 ! AdGuard DNS Filter
 ||fhwnmuoe.danskehospitalsklovne.dk^
+! AdGuard DNS Filter, EasyList
+||fhwtqmkkxqxfq.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||fhxolhfopegyp.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -262966,6 +263074,8 @@ wykop.pl$badfilter
 ||fitselect.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||fitseuphory.cfd^
+! AdGuard DNS Filter, EasyList
+||fittilyascentsnaukrar.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||fitting-value.pro^
 ! HaGeZi Normal
@@ -266954,6 +267064,8 @@ wykop.pl$badfilter
 ||forzhemen.com^
 ! HaGeZi Normal
 ||fosight.com^
+! AdGuard DNS Filter, EasyList
+||fosjbopwndlgd.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||foskbohuqbwbe.site^
 ! HaGeZi Normal
@@ -283666,6 +283778,8 @@ wykop.pl$badfilter
 ||glxta.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||glxtest.site^
+! AdGuard DNS Filter, EasyList
+||glycansanticuspappies.cfd^
 ! HaGeZi Normal
 ||glycorium-fr.fr^
 ! AdGuard DNS Filter, EasyList
@@ -283744,6 +283858,8 @@ wykop.pl$badfilter
 ||gmbh2go.de^
 ! uBO Badware
 ||gmboxx.com^
+! AdGuard DNS Filter, EasyList
+||gmbyplzrbpsii.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||gmbzzbmqjeitv.website^
 ! AdGuard DNS Filter
@@ -291049,9 +291165,13 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||gridder.co^
 ! EasyList
+||gridinsoft.com/assets/*/report-entry.js
+! EasyList
 ||gridinsoft.com/assets/js/report-ad-frequency.js
 ! EasyList
 ||gridinsoft.com/assets/js/report-ads.js
+! EasyList
+||gridinsoft.com/assets/js/trojan-scanner-report-banner.js
 ! HaGeZi Normal
 ||gridiogrid.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
@@ -306998,6 +307118,8 @@ wykop.pl$badfilter
 ||gtoeru-cdn-settings.appsflyersdk.com^
 ! HaGeZi Normal
 ||gtoeru-launches.appsflyersdk.com^
+! EasyList
+||gtofxpyziicet.online^
 ! AdGuard DNS Filter
 ||gtoksm.fennec.co.kr^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -312430,6 +312552,8 @@ wykop.pl$badfilter
 ||hdfrhnozpxpuf.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hdfspnhjnjaf.com^
+! AdGuard DNS Filter, EasyList
+||hdfuzcftklilf.online^
 ! HaGeZi Normal
 ||hdgftk-cdn-settings.appsflyersdk.com^
 ! HaGeZi Normal
@@ -316094,6 +316218,8 @@ wykop.pl$badfilter
 ||hipmalafwrk.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hipnessinsol.click^
+! AdGuard DNS Filter, EasyList
+||hippabaignet.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hippedsonnets.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -317108,6 +317234,8 @@ wykop.pl$badfilter
 ||hkyaazbddokub.site^
 ! AdGuard DNS Filter, EasyList
 ||hkyhswnkqihmtl.com^
+! AdGuard DNS Filter, EasyList
+||hkykkiazmhh.de^
 ! HaGeZi Normal
 ||hl-feishu.com.cn^
 ! HaGeZi Normal
@@ -326800,6 +326928,8 @@ wykop.pl$badfilter
 ||iexfibdglnsxh.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||iexgekxdoqlcn.website^
+! AdGuard DNS Filter, EasyList
+||ieyivtwppvzvp.space^
 ! AdGuard DNS Filter
 ||ieypu9nunw.jnefecgfqx7hq14h8figrgjtw6y.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -330168,14 +330298,14 @@ wykop.pl$badfilter
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=20min.ch
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=4gtv.tv,important
+! uBO Quick Fixes
+||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=brittanytotalunder.com,important
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=etonline.com,important
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=fox5sandiego.com
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=infiny.live
-! uBO Quick Fixes
-||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=juliaeachsomeone.com,important
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=kraloyun.com
 ! uBO Unbreak
@@ -342682,6 +342812,8 @@ wykop.pl$badfilter
 ||iy.stayyoungpt.com^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||iy0keh7qj7.com^
+! AdGuard DNS Filter, EasyList
+||iyacorzhawjjs.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||iyazotbnfrqoy.site^
 ! HaGeZi Normal
@@ -347408,6 +347540,8 @@ wykop.pl$badfilter
 ||jmfbfjcsyqqth.online^
 ! AdGuard DNS Filter
 ||jmfgxq.vitalsleep.com^
+! AdGuard DNS Filter, EasyList
+||jmfihsxofcjut.website^
 ! AdGuard DNS Filter
 ||jmfjw.paige.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -348760,6 +348894,8 @@ wykop.pl$badfilter
 ||joyfullybarn.com^
 ! HaGeZi Normal
 ||joyfulxx.com^
+! AdGuard DNS Filter, EasyList
+||joyhkbopgmscu.website^
 ! Dan Pollock
 ||joyjak.st^
 ! HaGeZi Normal
@@ -348772,6 +348908,8 @@ wykop.pl$badfilter
 ||joyourself.com^$third-party
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||joyousbead.biz^
+! AdGuard DNS Filter, EasyList
+||joyouscanoe.mobi^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||joyouschalk.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -350892,8 +351030,6 @@ wykop.pl$badfilter
 ||julgfzdftsxxd.space^
 ! AdGuard DNS Filter
 ||julia001help.net.mydays.de^
-! uBO Quick Fixes
-||juliaeachsomeone.com^$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||julianoalvaroz12.com^
 ! HaGeZi Normal
@@ -351132,6 +351268,8 @@ wykop.pl$badfilter
 ||juneworewyjyna.com^
 ! HaGeZi Normal
 ||junexclkmid.com^
+! AdGuard DNS Filter, EasyList
+||junfavvism.in^
 ! HaGeZi Normal
 ||jungbauermodellbau.de^
 ! HaGeZi Normal
@@ -351916,6 +352054,8 @@ wykop.pl$badfilter
 ||jxwaghvsdx.com^
 ! AdGuard DNS Filter
 ||jxwjla.breville-romania.ro^
+! AdGuard DNS Filter, EasyList
+||jxxaeeeapmtgi.website^
 ! EasyPrivacy
 ||jxy6.evobanco.es^
 ! HaGeZi Normal
@@ -356056,6 +356196,8 @@ wykop.pl$badfilter
 ||khjujj.hearnet.kr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||khkcfyabrmicl.website^
+! AdGuard DNS Filter, EasyList
+||khkomskbcqcij.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||khlbkjorztzxs.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -362018,6 +362160,8 @@ wykop.pl$badfilter
 ||kxbqbq.amicafarmacia.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||kxbrtoqentjgd.site^
+! AdGuard DNS Filter, EasyList
+||kxbyxuczywpds.website^
 ! EasyPrivacy
 ||kxcdn.com/actor/$third-party
 ! EasyPrivacy
@@ -363652,6 +363796,8 @@ wykop.pl$badfilter
 ||lagazette-dgi.fr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lagendyankton.cfd^
+! AdGuard DNS Filter, EasyList
+||laggarremora.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lagidrjabwcej.online^
 ! AdGuard DNS Filter
@@ -364390,6 +364536,8 @@ wykop.pl$badfilter
 ||lanpeatced.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lansingregush.com^
+! AdGuard DNS Filter, EasyList
+||lansingspaviet.rest^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lansingtirlingkations.cyou^
 ! EasyPrivacy
@@ -364764,6 +364912,8 @@ wykop.pl$badfilter
 ||lasportivaschuhe.at^
 ! HaGeZi Normal
 ||lasportivaworld.com^
+! AdGuard DNS Filter, EasyList
+||lasquetorrens.com^
 ! HaGeZi Normal
 ||lassampy.com^
 ! HaGeZi Normal
@@ -365216,6 +365366,8 @@ wykop.pl$badfilter
 ||laxwht.122.2o7.net^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||layarotaku.id^
+! AdGuard DNS Filter, EasyList
+||layawayyowling.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||laybiaxaway.com^
 ! HaGeZi Normal
@@ -366174,6 +366326,8 @@ wykop.pl$badfilter
 ||ldlyaohsraosg.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||ldnkepcuqetum.online^
+! EasyList
+||ldnltwfbgjucx.site^
 ! EasyPrivacy, HaGeZi Normal
 ||ldnlyap.com^
 ! AdGuard DNS Filter
@@ -369204,6 +369358,8 @@ wykop.pl$badfilter
 ||lhqhv.kitted.shop^
 ! AdGuard DNS Filter
 ||lhqkgz.mggolf.com^
+! AdGuard DNS Filter, EasyList
+||lhqqycowxeeql.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lhqxnszailjrk.website^
 ! AdGuard DNS Filter
@@ -370172,6 +370328,8 @@ wykop.pl$badfilter
 ||lihdn.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lihitulagawenu.com^
+! AdGuard DNS Filter, EasyList
+||lihsemgfsxawy.website^
 ! HaGeZi Normal
 ||liiaannwhite.com^
 ! AdGuard DNS Filter, EasyList
@@ -373330,6 +373488,8 @@ wykop.pl$badfilter
 ||literacyfigured.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||literally-analytics.appspot.com^
+! AdGuard DNS Filter
+||literate35.com^
 ! HaGeZi Normal
 ||literaturearchipelagosanity.com^
 ! HaGeZi Normal
@@ -374706,6 +374866,8 @@ wykop.pl$badfilter
 ||lloveonline.com^
 ! HaGeZi Normal
 ||llovesgreat.com^
+! AdGuard DNS Filter, EasyList
+||lloxoctbpnnau.site^
 ! HaGeZi Normal
 ||lloydfrance.fr^
 ! HaGeZi Normal
@@ -395354,6 +395516,8 @@ wykop.pl$badfilter
 ||ltiekurv.com^
 ! AdGuard DNS Filter
 ||ltiilm.lifease.com^
+! EasyList
+||ltjedyxwbuicn.website^
 ! HaGeZi Normal
 ||ltjonline.com^
 ! Dan Pollock
@@ -397864,6 +398028,8 @@ wykop.pl$badfilter
 ||lzdxkstfottwm.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lzegjbhetdfak.site^
+! AdGuard DNS Filter, EasyList
+||lzeguykqxjxcn.space^
 ! AdGuard DNS Filter
 ||lzfgzs.acmedelavie.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -399242,6 +399408,8 @@ wykop.pl$badfilter
 ||macecuttyscallom.qpon^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||macescampy.com^
+! AdGuard DNS Filter, EasyList
+||macesour.cfd^
 ! HaGeZi Normal
 ||macfilecloud.info^
 ! HaGeZi Normal
@@ -421596,6 +421764,8 @@ wykop.pl$badfilter
 ||mboxedge28.tt.omtrdc.net^
 ! AdAway
 ||mboxedge34.tt.omtrdc.net^
+! AdGuard DNS Filter, EasyList
+||mboxmxnvfffpb.website^
 ! EasyPrivacy
 ||mbp-japan.com/js/pv.js
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -425726,6 +425896,8 @@ wykop.pl$badfilter
 ||memo.co^$third-party
 ! HaGeZi Normal
 ||memob.com^
+! AdGuard DNS Filter, EasyList
+||memoiregremial.click^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||memolight.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
@@ -426714,6 +426886,8 @@ wykop.pl$badfilter
 ||metallurgydaily.com^
 ! HaGeZi Normal
 ||metallurgyglobal.com^
+! AdGuard DNS Filter, EasyList
+||metalplain.me^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||metalsfactory.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -426724,6 +426898,8 @@ wykop.pl$badfilter
 ||metamarket.com.ua^
 ! uBO Badware
 ||metamask*.webflow.io^$doc
+! AdGuard DNS Filter, EasyList
+||metamerbourgs.com^
 ! HaGeZi Normal
 ||metaminer.vip^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -438004,6 +438180,8 @@ wykop.pl$badfilter
 ||mftnsjsenkwau.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mfttqgbrerczx.site^
+! EasyList
+||mfualzfripfhl.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mfuqmubyjlktg.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -439517,7 +439695,7 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||millhouses.com^
 ! Dan Pollock
-||millida.net/^
+||millida.net^
 ! AdGuard DNS Filter
 ||millie.algidcards.co.uk^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -453947,6 +454125,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||nappa.ml^
 ! AdGuard DNS Filter, EasyList
+||nappaviduity.cfd^
+! AdGuard DNS Filter, EasyList
 ||nappekksiwlrl.store^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||nappienashira.cyou^
@@ -460554,6 +460734,8 @@ wykop.pl$badfilter
 ||nkyavipvkfxgo.online^
 ! AdGuard DNS Filter
 ||nkydma.newbuild.studio^
+! AdGuard DNS Filter, EasyList
+||nkykbekeqsogv.site^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||nkzpdrzccbpztg.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -463010,6 +463192,8 @@ wykop.pl$badfilter
 ||nozvdp.distrelec.nl^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||nozzlerfunds.click^
+! AdGuard DNS Filter, EasyList
+||nozzlesbanish.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||nozzleslaxate.com^
 ! HaGeZi Normal
@@ -470756,6 +470940,8 @@ wykop.pl$badfilter
 ||ohpera.at^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||ohpfnxpyyrydv.space^
+! AdGuard DNS Filter, EasyList
+||ohphlauwewusx.site^
 ! HaGeZi Normal
 ||ohpolly-france.fr^
 ! HaGeZi Normal
@@ -470786,6 +470972,8 @@ wykop.pl$badfilter
 ||ohrdsplu.com^$popup
 ! AdGuard DNS Filter
 ||ohrec.shiticoolers.com^
+! AdGuard DNS Filter, EasyList
+||ohrjrtptwlwcg.website^
 ! AdGuard DNS Filter, EasyList
 ||ohrkasgzia.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -471404,6 +471592,8 @@ wykop.pl$badfilter
 ||okiyfmhdmtvgs.website^
 ! AdGuard DNS Filter
 ||okjdfgmr.snusdiscount.de^
+! AdGuard DNS Filter, EasyList
+||okjkwvadetyjs.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||okjlteobj.com^
 ! AdGuard DNS Filter, EasyList
@@ -471840,6 +472030,8 @@ wykop.pl$badfilter
 ||olopruy.com^
 ! EasyList
 ||olopruy.com^$document
+! AdGuard DNS Filter, EasyList
+||olpcvijberfpi.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||olplbqlbwvxik.space^
 ! EasyPrivacy
@@ -472264,6 +472456,8 @@ wykop.pl$badfilter
 ||omffkwbb.shopito.rs^
 ! AdGuard DNS Filter
 ||omfghellobrosjda38.org^
+! AdGuard DNS Filter, EasyList
+||omflpnmdxwfki.website^
 ! AdGuard DNS Filter, EasyPrivacy
 ||omfoom.thepoolfactory.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -474898,6 +475092,8 @@ wykop.pl$badfilter
 ||oowvaygribfhj.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||oowxeugbvqfnr.site^
+! EasyList
+||ooxegpubcajcr.website^
 ! EasyPrivacy
 ||ooyala.com/3rdparty/comscore_
 ! EasyPrivacy
@@ -477294,6 +477490,8 @@ wykop.pl$badfilter
 ||orsdls.di.runestone.samsung.com^
 ! AdGuard DNS Filter
 ||orsds.ziavia.com^
+! AdGuard DNS Filter, EasyList
+||orsedeclair.com^
 ! HaGeZi Normal
 ||orsfs.di.runestone.samsung.com^
 ! HaGeZi Normal
@@ -479072,6 +479270,8 @@ wykop.pl$badfilter
 ||outils2.worldoo.info^
 ! HaGeZi Normal
 ||outinfo.ru^
+! AdGuard DNS Filter, EasyList
+||outishlungyis.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||outkickfetchermatch.cyou^
 ! HaGeZi Normal
@@ -479728,6 +479928,8 @@ wykop.pl$badfilter
 ||owabgxis.wp.pl^
 ! HaGeZi Normal
 ||owabia.com^
+! AdGuard DNS Filter, EasyList
+||owadtdpsjgzyt.site^
 ! HaGeZi Normal
 ||owala.com.de^
 ! HaGeZi Normal
@@ -479906,6 +480108,8 @@ wykop.pl$badfilter
 ||owqbsl.kuhl.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||owqdkqshefhbi.website^
+! AdGuard DNS Filter, EasyList
+||owqeqrsdkdyhj.online^
 ! HaGeZi Normal
 ||owqvwz-attr.appsflyersdk.com^
 ! HaGeZi Normal
@@ -486230,6 +486434,8 @@ wykop.pl$badfilter
 ||pbjs.digitalmatter.services^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||pbkbdwcqvirjx.site^
+! AdGuard DNS Filter, EasyList
+||pbkenihuvubfs.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||pbkexxgndyysd.online^
 ! AdGuard DNS Filter
@@ -487158,6 +487364,8 @@ wykop.pl$badfilter
 ||pdwrsrmjjrvvj.space^
 ! AdAway, HaGeZi Normal
 ||pdx-col.eum-appdynamics.com^
+! AdGuard DNS Filter
+||pdzbn1oe3.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||pdzmkymbyhqsu.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -494370,6 +494578,8 @@ wykop.pl$badfilter
 ||pjbflpayqjtzb.website^
 ! AdGuard DNS Filter, EasyPrivacy
 ||pjbncv.ode.co.kr^
+! AdGuard DNS Filter, EasyList
+||pjcfrlznnsuht.space^
 ! HaGeZi Normal
 ||pjcn.org^
 ! AdGuard DNS Filter
@@ -494518,6 +494728,8 @@ wykop.pl$badfilter
 ||pjvcbvjfrzniy.site^
 ! AdGuard DNS Filter
 ||pjvwf.roseanvil.com^
+! AdGuard DNS Filter, EasyList
+||pjwnhdhmkycwz.online^
 ! AdGuard DNS Filter
 ||pjxjbs.krueger-dirndl.at^
 ! AdGuard DNS Filter, EasyList
@@ -502568,6 +502780,8 @@ wykop.pl$badfilter
 ||prasserie.openapp.link^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||pratalripple.click^
+! AdGuard DNS Filter, EasyList
+||prategybes.cfd^
 ! HaGeZi Normal
 ||praterage-colled.com^
 ! uBO Badware
@@ -510888,6 +511102,8 @@ wykop.pl$badfilter
 ||pypwebapp.de^
 ! HaGeZi Normal
 ||pypwxvo.cn^
+! AdGuard DNS Filter, EasyList
+||pyqebcokqcyvk.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||pyqezmcomuayf.website^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -511588,6 +511804,8 @@ wykop.pl$badfilter
 ||qakfzutan.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||qakojzobd.de^
+! EasyList
+||qakpnizykpvca.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||qaktrrxdgoqik.website^
 ! AdGuard DNS Filter
@@ -516686,6 +516904,8 @@ wykop.pl$badfilter
 ||qypaizhuo.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||qypgnzjkoawpe.online^
+! AdGuard DNS Filter, EasyList
+||qypgqsfebajzc.online^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||qyplvnzcm1.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -521890,6 +522110,8 @@ wykop.pl$badfilter
 ||reduceddiscresolute.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||reducedoverturn.com^
+! AdGuard DNS Filter, EasyList
+||reducedpigeons.cyou^
 ! HaGeZi Normal
 ||reduceplan.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -522106,10 +522328,8 @@ wykop.pl$badfilter
 ||referer.pixplug.in^
 ! EasyPrivacy
 ||referforex.com^$third-party
-! AdGuard DNS Filter, HaGeZi Normal
+! HaGeZi Normal
 ||refericon.pl^
-! EasyPrivacy
-||refericon.pl^$third-party
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||refernumb.com^
 ! EasyPrivacy
@@ -527112,6 +527332,8 @@ wykop.pl$badfilter
 ||richeryawp.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||richescrumplekame.qpon^
+! AdGuard DNS Filter, EasyList
+||richesepirot.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||richeshumpies.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -530862,6 +531084,8 @@ wykop.pl$badfilter
 ||rrhtosrokmrps.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||rridkfosngbvw.website^
+! AdGuard DNS Filter, EasyList
+||rrihylxfibgxm.online^
 ! AdGuard DNS Filter
 ||rriijh.itsco.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -530928,6 +531152,8 @@ wykop.pl$badfilter
 ||rrvllvxqfobil.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||rrvzwokfyhwzd.space^
+! AdGuard DNS Filter, EasyList
+||rrwpkcipjmtml.online^
 ! HaGeZi Normal
 ||rrxjmloqctbgn.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -542316,6 +542542,8 @@ wykop.pl$badfilter
 ||satarget.npubank.com.au^
 ! AdGuard DNS Filter, EasyPrivacy
 ||satarget.southaustralia.com^
+! AdGuard DNS Filter, EasyList
+||satdconkinginlook.cfd^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||satgt.grafana.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -593630,6 +593858,8 @@ wykop.pl$badfilter
 ||smoggystation.com^
 ! HaGeZi Normal
 ||smokeapi.com^
+! AdGuard DNS Filter, EasyList
+||smokecirusesgalena.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||smokerglum.com^
 ! HaGeZi Normal
@@ -597920,6 +598150,8 @@ wykop.pl$badfilter
 ||sotelsystems.actonservice.com^
 ! uBO Ads
 ||sotemnovinhas.com/*.gif$image
+! AdGuard DNS Filter, EasyList
+||soterfudge.com^
 ! HaGeZi Normal
 ||sothebys.com.102.122.2o7.net^
 ! HaGeZi Normal
@@ -599626,6 +599858,8 @@ wykop.pl$badfilter
 ||spicevikings.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||spicewaxworks.com^
+! AdGuard DNS Filter, EasyList
+||spichufzarhiu.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||spicy-effect.com^
 ! AdGuard DNS Filter
@@ -600456,6 +600690,8 @@ wykop.pl$badfilter
 ||spoolspelage.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, Peter Lowe
 ||spoonballoon.com^
+! AdGuard DNS Filter, EasyList
+||spooneyagamous.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||spoonfulzine.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
@@ -601984,6 +602220,8 @@ wykop.pl$badfilter
 ||srqponmd.carte-gr.total.fr^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||srqxnvjdd.com^
+! EasyList
+||srrahaaaskfnu.online^
 ! EasyPrivacy
 ||srratl.mona-mode.at^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -660310,6 +660548,8 @@ wykop.pl$badfilter
 ||svside.trilogo.com.br^
 ! AdGuard DNS Filter
 ||svsjjf.inkpixi.com^
+! AdGuard DNS Filter, EasyList
+||svslttektlbbp.site^
 ! AdGuard DNS Filter
 ||svst.pubandgo.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -661560,6 +661800,8 @@ wykop.pl$badfilter
 ||sxgbnjmbqacpw.space^
 ! HaGeZi Normal
 ||sxgeo.city^
+! AdGuard DNS Filter, EasyList
+||sxgrlpsptwjrs.online^
 ! HaGeZi Normal
 ||sxguowei.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -676948,6 +677190,8 @@ wykop.pl$badfilter
 ||tfvzkwcckixuu.online^
 ! AdGuard DNS Filter
 ||tfwloy.perene.fr^
+! AdGuard DNS Filter, EasyList
+||tfwmdeepntxox.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||tfxipmcetrqiu.website^
 ! HaGeZi Normal
@@ -681739,6 +681983,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||tkgml.jessicalondon.com^
 ! AdGuard DNS Filter, EasyList
+||tkhoipwyfzdxq.space^
+! AdGuard DNS Filter, EasyList
 ||tkiacmhhaob.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||tkisgextlkzce.site^
@@ -681826,6 +682072,8 @@ wykop.pl$badfilter
 ||tknjwonueowwc.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||tknnawozqehad.online^
+! AdGuard DNS Filter, EasyList
+||tkoozmsagpi.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||tkouaelagdzhx.space^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -683454,6 +683702,8 @@ wykop.pl$badfilter
 ||tnnugxbvcszsn.site^
 ! AdGuard DNS Filter
 ||tnpfv.iconiclondoninc.com^
+! AdGuard DNS Filter, EasyList
+||tnpkgrannam.com^
 ! AdGuard DNS Filter
 ||tnpubr.trendhim.ie^
 ! AdGuard DNS Filter
@@ -705750,6 +706000,8 @@ wykop.pl$badfilter
 ||truepush.com^
 ! EasyPrivacy
 ||truepush.com^$third-party
+! AdGuard DNS Filter, EasyList
+||truercrock.click^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||trueroas.io^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
@@ -710854,6 +711106,8 @@ wykop.pl$badfilter
 ||uarpzajluulqp.online^
 ! AdGuard DNS Filter, EasyPrivacy
 ||uarrdg.landsofamerica.com^
+! AdGuard DNS Filter, EasyList
+||uarsccjydrltw.space^
 ! AdGuard DNS Filter
 ||uascj.bchurunway.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -716228,6 +716482,8 @@ wykop.pl$badfilter
 ||unfussyvivax.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||unfylmjytbkic.space^
+! AdGuard DNS Filter, EasyList
+||ungaiteosellescissil.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||ungarokitabileewill.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -716738,6 +716994,8 @@ wykop.pl$badfilter
 ||unjnxrzonftrw.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||unjoyedsnugify.cfd^
+! AdGuard DNS Filter, EasyList
+||unjqgacwfcwjm.space^
 ! AdGuard DNS Filter
 ||unjqhk.lashkaraa.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -719800,6 +720058,8 @@ wykop.pl$badfilter
 ||ushererwarling.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||usherjusticefalling.com^
+! AdGuard DNS Filter, EasyList
+||ushersena.cfd^
 ! HaGeZi Normal
 ||ushimairi.com^
 ! HaGeZi Normal
@@ -724034,6 +724294,8 @@ wykop.pl$badfilter
 ||vas-hl-x.snssdk.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||vasebasin.info^
+! AdGuard DNS Filter, EasyList
+||vaseletabidebespurt.cfd^
 ! HaGeZi Normal
 ||vasilybrabusterrinsulias.firebaseapp.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -733430,6 +733692,8 @@ wykop.pl$badfilter
 ||vqbrvsizdcxzv.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||vqdqbloehwafw.online^
+! AdGuard DNS Filter, EasyList
+||vqduranokzgek.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||vqdxejiolkutu.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -733858,6 +734122,8 @@ wykop.pl$badfilter
 ||vsfius.aranzulla.it^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||vsftuxqhmhuax.space^
+! AdGuard DNS Filter, EasyList
+||vsftwdeiohoxr.space^
 ! AdGuard DNS Filter
 ||vsgermh.juvenon.com^
 ! AdGuard DNS Filter
@@ -735308,6 +735574,8 @@ wykop.pl$badfilter
 ||vyxtukcjahscdgxkryfhgad-khgfyr1tuqjewvgdcfxry.teemill.com^
 ! AdGuard DNS Filter
 ||vyxw.cn^
+! AdGuard DNS Filter, EasyList
+||vyyaghlaigteb.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||vyyhinacimzih.online^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -736278,6 +736546,8 @@ wykop.pl$badfilter
 ||w9g7dlhw3kaank.www.eldorado.gg^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||w9kcl4q8umguc4.cfd^
+! AdGuard DNS Filter
+||w9ogmsbey.com^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||w9p70nort.com^
 ! HaGeZi Normal
@@ -746338,6 +746608,8 @@ wykop.pl$badfilter
 ||wkmg.co.kr^
 ! AdGuard DNS Filter
 ||wkmgb.skatie.com^
+! AdGuard DNS Filter, EasyList
+||wkmiktmeqmpqe.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||wkmotajasmrof.website^
 ! AdGuard DNS Filter
@@ -746912,6 +747184,8 @@ wykop.pl$badfilter
 ||wneprfkzrpnfs.space^
 ! AdGuard DNS Filter, EasyPrivacy
 ||wnfwzx.panpacific.com^
+! AdGuard DNS Filter, EasyList
+||wnggkilvzdvfz.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||wngphwgajdaek.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -747124,6 +747398,8 @@ wykop.pl$badfilter
 ||wogglenift.com^
 ! HaGeZi Normal
 ||wogoods.com^
+! AdGuard DNS Filter, EasyList
+||wohgezrtcyrgq.site^
 ! HaGeZi Normal
 ||wohlivia.de^
 ! HaGeZi Normal
@@ -747414,6 +747690,8 @@ wykop.pl$badfilter
 ||woodfrost.info^
 ! HaGeZi Normal
 ||woodheadconsulting.co.uk^
+! AdGuard DNS Filter, EasyList
+||woodinesinopis.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||woodishrhaphes.click^
 ! HaGeZi Normal
@@ -749348,6 +749626,8 @@ wykop.pl$badfilter
 ||wtjtvkrwdyett.site^
 ! EasyPrivacy
 ||wtk.pl/js/WTKStats.js
+! AdGuard DNS Filter, EasyList
+||wtkwvpmfylpqj.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||wtlfrlrhzwtru.site^
 ! HaGeZi Normal
@@ -758560,6 +758840,8 @@ wykop.pl$badfilter
 ||xbcpcn.com^
 ! EasyList
 ||xbdeals.net/assets/js/google-ads.
+! EasyList
+||xbdmvpfzwwklf.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||xbdthxmpmygwd.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -758952,6 +759234,8 @@ wykop.pl$badfilter
 ||xdiwbc.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||xdjrubbfsyrzq.site^
+! AdGuard DNS Filter, EasyList
+||xdklqmmhpwijh.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||xdklsrkyciave.site^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -759556,6 +759840,8 @@ wykop.pl$badfilter
 ||xgpdevelfeeea.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||xgpjfodcgotct.site^
+! EasyList
+||xgqdhdfonieol.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||xgqdiziizrqcn.website^
 ! AdGuard DNS Filter
@@ -760438,6 +760724,8 @@ wykop.pl$badfilter
 ||xk.bucksvougeot.cyou^
 ! AdGuard DNS Filter, EasyList
 ||xkavrcwjklaitf.com^
+! AdGuard DNS Filter, EasyList
+||xkavsyatutfuo.online^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||xkblzuz.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -765654,6 +765942,8 @@ wykop.pl$badfilter
 ||xyridgoemot.cyou^
 ! AdGuard DNS Filter
 ||xyripw.korendy.com.tr^
+! AdGuard DNS Filter, EasyList
+||xyrisgambes.cyou^
 ! AdGuard DNS Filter
 ||xyrnhn.dresdner-jobanzeiger.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -768362,6 +768652,8 @@ wykop.pl$badfilter
 ||yiyang-solar.com^
 ! EasyPrivacy
 ||yiyemail.branch.rocks^
+! EasyList
+||yiyewzxrxpbqj.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||yiyfzwzlpxbym.site^
 ! HaGeZi Normal
@@ -770390,7 +770682,7 @@ wykop.pl$badfilter
 ||yrgpgaqspzbmk.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||yrgpmrvuwhoqb.site^
-! EasyList
+! AdGuard DNS Filter, EasyList
 ||yrhrbtksremej.site^
 ! AdGuard DNS Filter
 ||yritfq.polo-motorrad.com^
@@ -770682,6 +770974,8 @@ wykop.pl$badfilter
 ||ytetlz.ixina.be^
 ! AdGuard DNS Filter
 ||ytewch.gakujo.ne.jp^
+! AdGuard DNS Filter, EasyList
+||ytgb2ttbgpygl1b.cfd^
 ! HaGeZi Normal
 ||ytgfrgffgf.com^
 ! uBO Badware
@@ -770834,6 +771128,8 @@ wykop.pl$badfilter
 ||yueqal.glassesusa.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||yuexqbnmooqne.site^
+! EasyList
+||yueynhebnrown.website^
 ! HaGeZi Normal
 ||yueyuego.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -771540,6 +771836,8 @@ wykop.pl$badfilter
 ||yxqfkm.24mx.de^
 ! HaGeZi Normal
 ||yxrcr.com^
+! AdGuard DNS Filter, EasyList
+||yxrcsyxepbbpn.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||yxrlvfirqiave.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -773880,6 +774178,8 @@ wykop.pl$badfilter
 ||zestyalto.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||zestybass.com^
+! AdGuard DNS Filter, EasyList
+||zestybrick.me^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||zestycreek.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal

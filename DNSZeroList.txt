@@ -1,8 +1,8 @@
 ! Title: Zero Unified Blocklist
 ! Description: Deduplicated merge of multiple ad/tracker/malware lists for AdGuard Home.
-! Last modified: 2026-12-22 18:32:31 UTC
+! Last modified: 2026-12-23 04:08:46 UTC
 ! Sources: 15 included
-! Total rules: 503463 (blocks: 499556, exceptions: 3907)
+! Total rules: 503608 (blocks: 499701, exceptions: 3907)
 ! Cosmetic/scriptlet rules are stripped (not usable by DNS-level filtering).
 ! Each rule is preceded by a comment listing its source list(s).
 !
@@ -321,13 +321,13 @@ $removeparam=ysclid
 ! uBO Quick Fixes
 $script,1p,replace=/(?:(?<=([\w\x24]+)=[\w\x24]+\[[\w\x24]+\];[\w\x24]+\[[\w\x24]+\]=!!\[\];)(?=if\(\1\)return;)|(?=if\([\w\x24]+\[([\w\x24]+)\]\)return;[\w\x24]+\[\2\]=!!\[\],))/return 1;/g,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
 ! uBO Quick Fixes
-$script,1p,replace=/(?=try\{window\['_(?:'\+')?_(?:'\+')?t(?:'\+')?l(?:'\+')?m'\]=window\[)/return;/g,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/(?<=[;}])(?=(?:\w+ \w+=)?(?:window\[\w+\]=)?\(function\(\)\{var (\w+)=\{\};return \1\['_(?:'\+')?_)/return;/g,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 ! uBO Quick Fixes
 $script,1p,replace=/JSON\.parse\(decodeURIComponent\([\w\x24]+\)\)(?=,[\w\x24]+=[\w\x24]+,[\w\x24]+=[\w\x24]+\.currentScript\b)/[]/,domain=intercelestial.com|pahe.plus
 ! uBO Quick Fixes
-$script,1p,replace=/^.{1,3}function.*window.document.{1,4}\s*$//s,domain=intercelestial.com|pahe.plus
+$script,1p,replace=/\;\s*try.{200,1200}window\[\'\w+\'\].*(arguments:|\?\[\]:arguments).{200,600}catch.*?\}/;/sg,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
 ! uBO Quick Fixes
-$script,1p,replace=/try.{1,20}function.{40,520}([0-9x]+\,){4,}.*arguments:.{200,600}catch.*?\}//sg,domain=clksz.com|srnky.com|intercelestial.com|pahe.plus|aii.sh|lnbzi.com|tpi.li|oii.la
+$script,1p,replace=/^.{1,3}function.*window.document.{1,4}\s*$//s,domain=intercelestial.com|pahe.plus
 ! uBO Ads
 $script,domain=zdnet.fr,3p
 ! EasyList
@@ -21109,8 +21109,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||00k456wyh.com^
 ! OISD Big
-||00kt3s53i-zmmjjxpjm-bhpyceg-vuixqwrprr.pages.dev^
-! OISD Big
 ||00loo0j.weebly.com^
 ! HaGeZi Normal
 ||00name.com^
@@ -21166,8 +21164,6 @@ wykop.pl$badfilter
 ||01234movies.net^
 ! OISD Big
 ||01310012455959.com^
-! OISD Big
-||0137637-vmtvtau-mxzurdee-aimtddydh.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||014092798f.3d721db5a7.com^
 ! HaGeZi Normal
@@ -21258,8 +21254,6 @@ wykop.pl$badfilter
 ||01zcuu-launches.appsflyersdk.com^
 ! HaGeZi Normal
 ||01zcuu-register.appsflyersdk.com^
-! OISD Big
-||02-facebook-login-page.vercel.app^
 ! HaGeZi Normal
 ||0203.info^
 ! HaGeZi Normal, OISD Big
@@ -21288,8 +21282,6 @@ wykop.pl$badfilter
 ||024news.com^
 ! HaGeZi Normal
 ||024trip.com^
-! OISD Big
-||0254677-rdq81cvvv-e0pz4djy-q9w01d6i.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||0256d2ea99.com^
 ! HaGeZi Normal
@@ -21476,8 +21468,6 @@ wykop.pl$badfilter
 ||055479b29b.9a57160d5c.com^
 ! OISD Big
 ||055b0a9rnge.netlify.com^
-! OISD Big
-||05620d86d8647023.panicirc.net^
 ! HaGeZi Normal, OISD Big
 ||0571hy.com^
 ! OISD Big
@@ -21774,8 +21764,6 @@ wykop.pl$badfilter
 ||0971pkw.com^
 ! OISD Big
 ||0987657890.weebly.com^
-! OISD Big
-||0987665446446.weebly.com^
 ! OISD Big
 ||0987890.weebly.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -22968,8 +22956,6 @@ wykop.pl$badfilter
 ||10mintimer.com^$doc
 ! OISD Big
 ||10mmlive.com^
-! OISD Big
-||10ne1.square.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||10q6e9ne5.de^
 ! HaGeZi Normal
@@ -23304,6 +23290,8 @@ wykop.pl$badfilter
 ||1217.cc^
 ! OISD Big
 ||121ae4.rialona.at^
+! OISD Big
+||121ae5.rialona.at^
 ! Dan Pollock, HaGeZi Normal, OISD Big
 ||121media.com^
 ! HaGeZi Normal
@@ -24641,8 +24629,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||156.233.32.123^
 ! OISD Big
-||1561airway.com^
-! OISD Big
 ||15688c.com^
 ! HaGeZi Normal
 ||156eee.com^
@@ -24684,7 +24670,7 @@ wykop.pl$badfilter
 ||15an4maz1n9d4y.xyz^
 ! OISD Big
 ||15c8d9e0f1a2.activegym.nl^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||15exnk2ph6bfrzn3zkne2.cfd^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||15f3ecdff9.21c69b70bc.com^
@@ -25086,6 +25072,8 @@ wykop.pl$badfilter
 ||1800tlowers.com^
 ! EasyPrivacy
 ||18052925.im.intermiles.com^
+! OISD Big
+||180745685-csazlqpl-6926603-ua84qqa.pages.dev^
 ! HaGeZi Normal, OISD Big, Peter Lowe
 ||180hits.de^
 ! HaGeZi Normal, OISD Big, Peter Lowe
@@ -25248,8 +25236,6 @@ wykop.pl$badfilter
 ||189tutors.com^
 ! OISD Big
 ||189tyesy.vercel.app^
-! OISD Big
-||189yuu-8i0-qxi7n-djd62-d20p.pages.dev^
 ! OISD Big
 ||189zj.cn^
 ! AdGuard DNS Filter, EasyList
@@ -25698,6 +25684,8 @@ wykop.pl$badfilter
 ||1c.9tzeie61jyjnqtt.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||1c0fbd6768.com^
+! OISD Big
+||1c1-ujl-4gh-n5n53-42kk-fp8rz.pages.dev^
 ! HaGeZi Normal
 ||1c11b00c-sz3ynfbf.cname.ebis.ne.jp^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -25996,6 +25984,8 @@ wykop.pl$badfilter
 ||1hmklj60i.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||1hotu9uyll.com^
+! EasyList
+||1hul7zez7bq1box653.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||1hvccubn4465g2k.cfd^
 ! HaGeZi Normal, OISD Big
@@ -27428,6 +27418,8 @@ wykop.pl$badfilter
 ||20tracks.com^
 ! HaGeZi Normal
 ||20tz34.mimo.run^
+! OISD Big
+||20yncbz-586834995-ewuavgzbv-ttyrrxuk.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||21-bets.fr^
 ! HaGeZi Normal, OISD Big
@@ -28588,6 +28580,8 @@ wykop.pl$badfilter
 ||2983308.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||298fb33b69.c51722c218.com^
+! OISD Big
+||2993692-hyrvfhyf5f-08600187-6u45i7mf.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||29apfjmg2.de^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -29256,8 +29250,6 @@ wykop.pl$badfilter
 ||2p3ebtxsp.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||2p63il4ecrnpt8k9vwmrcjuewg.cfd^
-! OISD Big
-||2p91bb8z-dzyrteng-ukv2i9yt-hpvxwvurda.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||2parale.ro^
 ! EasyPrivacy
@@ -29346,8 +29338,6 @@ wykop.pl$badfilter
 ||2s5rm8cz8p.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||2s834jr0a.com^
-! OISD Big
-||2s9t1eabf-163783221-5518072820-riftsac.pages.dev^
 ! HaGeZi Normal
 ||2sc7zx-cdn-settings.appsflyersdk.com^
 ! OISD Big
@@ -29508,8 +29498,6 @@ wykop.pl$badfilter
 ||2wk4zpv.casa^
 ! OISD Big
 ||2wk9zpn.casa^
-! OISD Big
-||2wkngb66h-49maga8h-6501093520-q8quxu78s.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||2wqs6d2gp.com^
 ! OISD Big
@@ -29752,8 +29740,6 @@ wykop.pl$badfilter
 ||31528c02be.com^
 ! OISD Big
 ||315gg.com^
-! OISD Big
-||3161076360-49196493-zwzwp40opu-dnxlpeo.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||316feq0nc.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -29819,6 +29805,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||32.huanqiu.com^
 ! OISD Big
+||320120g-g409d2.buzz^
+! OISD Big
 ||320719.help^
 ! HaGeZi Normal
 ||320kyle.com^
@@ -29848,6 +29836,8 @@ wykop.pl$badfilter
 ||325702.eu.cc^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||3258994ce4.com^
+! OISD Big
+||326576236-8nifqe1ez2-6b0p9q89q-1jb6xg1b7e.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||32711d677a.com^
 ! HaGeZi Normal
@@ -29886,8 +29876,6 @@ wykop.pl$badfilter
 ||33.autohome.com.cn^
 ! Dan Pollock
 ||33.merivonview33.cc^
-! OISD Big
-||33039497-90182592-e39a1fiouk-r826iusdzo.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||331f7bf198.com^
 ! HaGeZi Normal, OISD Big
@@ -30016,10 +30004,10 @@ wykop.pl$badfilter
 ||3400.org^
 ! OISD Big
 ||340549j5.shop^
-! OISD Big
-||3412007-2x8f6rix-vn7dsscf-74947399.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||34148m9pq.com^
+! OISD Big
+||3425575-sflrkvrb-cokbbtkd-pkifoyxb.pages.dev^
 ! AdAway
 ||3426.api.swrve.com^
 ! HaGeZi Normal
@@ -30034,10 +30022,6 @@ wykop.pl$badfilter
 ||345ddz.com^
 ! HaGeZi Normal, OISD Big
 ||345hc.com^
-! OISD Big
-||3460656653-reotrxzpnc-kologqdwdw-ploygdu.pages.dev^
-! OISD Big
-||34615886-uwjgfamss-vwxddffnl-851165354.pages.dev^
 ! OISD Big
 ||348wd7etbann.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -30064,8 +30048,6 @@ wykop.pl$badfilter
 ||34dcvgw197.com^
 ! OISD Big
 ||34e127b2acf56a344457e1537dce906d-dot-w-opqwerrr.appspot.com^
-! OISD Big
-||34ea42rmst-7266965820-5125545038-3bsbb679jp.pages.dev^
 ! OISD Big
 ||34erfdxbc.firebaseapp.com^
 ! OISD Big
@@ -30291,6 +30273,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, OISD Big
 ||365bet.shop^
 ! OISD Big
+||365bet9.com^
+! OISD Big
 ||365bibi.com^
 ! OISD Big
 ||365bul.com^
@@ -30416,8 +30400,6 @@ wykop.pl$badfilter
 ||37371489bd.com^
 ! OISD Big
 ||37422.eu.cc^
-! OISD Big
-||3746566444.weebly.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||375ba732b4.e3a9997095.com^
 ! HaGeZi Normal
@@ -30517,7 +30499,7 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||3875c07b61.a94a20f718.com^
 ! OISD Big
-||3886159504-knmzdtaf-25295597-447245176.pages.dev^
+||38770778-ao7n5p9-xqzlrkrc-54uwdf8.pages.dev^
 ! EasyPrivacy
 ||3889082.dev.att.llabs.io^
 ! HaGeZi Normal, OISD Big
@@ -30612,6 +30594,8 @@ wykop.pl$badfilter
 ||39m.net^
 ! OISD Big
 ||39mob.com^
+! AdGuard DNS Filter, EasyList
+||39nru3tz3vn4m9e.rest^
 ! HaGeZi Normal
 ||39o.ru^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -30973,6 +30957,8 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||3g7tkf-launches.appsflyersdk.com^
 ! OISD Big
+||3g7vau2sag-79794051-046cbbl6-aqkpomw.pages.dev^
+! OISD Big
 ||3g9fu20.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||3gbqdci2.de^
@@ -31272,8 +31258,6 @@ wykop.pl$badfilter
 ||3p-udc.yahoo.com^
 ! HaGeZi Normal
 ||3p.ampproject.net^
-! OISD Big
-||3p2yu48z-44gup99uoo-biklrpxkn-952336967.pages.dev^
 ! AdAway
 ||3p3x.adj.st^
 ! HaGeZi Normal, OISD Big
@@ -31732,6 +31716,8 @@ wykop.pl$badfilter
 ||404e.com^
 ! AdAway, OISD Big
 ||404mobi.com^
+! OISD Big
+||4055585-p6pta8ep-svriqlca-jewdfwzcgh.pages.dev^
 ! HaGeZi Normal
 ||405kk.com^
 ! HaGeZi Normal, OISD Big
@@ -31900,6 +31886,8 @@ wykop.pl$badfilter
 ||42jdbcb.de^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||42mu2c4akt.com^
+! OISD Big
+||42sgd-n7s-oufc-ng8yv-02-11-2026-aa.pages.dev^
 ! AdGuard DNS Filter, OISD Big
 ||42tio.xck5bp32ue7lk4rn.cyou^
 ! HaGeZi Normal, OISD Big
@@ -32004,8 +31992,6 @@ wykop.pl$badfilter
 ||4422.content.swrve.com^
 ! OISD Big
 ||442fe7151fb1e9b5.com^
-! OISD Big
-||4437928-mdmiqp4s3m-0349581925-kpqknceuq.pages.dev^
 ! HaGeZi Normal
 ||443908.xyz^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -32088,8 +32074,6 @@ wykop.pl$badfilter
 ||452tapgn.de^
 ! OISD Big
 ||4537654.click^
-! OISD Big
-||454453009-4dw933c6w-mjjlkqyew-hppjfivyn.pages.dev^
 ! HaGeZi Normal
 ||454c6615-hd5f4dhg.cname.ebis.ne.jp^
 ! HaGeZi Normal
@@ -32250,8 +32234,6 @@ wykop.pl$badfilter
 ||48583ed9cf.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||4863232c.xyz^
-! OISD Big
-||4863718100-oabpyr9-63571132-6gacgfk4.pages.dev^
 ! HaGeZi Normal
 ||486bb.com^
 ! OISD Big
@@ -32312,12 +32294,12 @@ wykop.pl$badfilter
 ||49.275l9k8gt6hiip9nu948.cyou^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||490i1rrbd.com^
-! OISD Big
-||491104913-ybzzlaebh-vekexme-8ojy82qo.pages.dev^
 ! HaGeZi Normal
 ||49192d62ae75aadb31db945156e50aa9.ovh^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||491fc418d1.bdab733421.com^
+! OISD Big
+||4920749444-51o6tm3-5031935-dhtm70rn.pages.dev^
 ! OISD Big
 ||49209.eu.cc^
 ! EasyPrivacy
@@ -32521,8 +32503,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||4e5902f95e.com^
 ! OISD Big
-||4e7iuyxx-zohwaqu-rndlbw45d-39bwuc8.pages.dev^
-! OISD Big
 ||4eclient.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||4ef55c331f.6dca8ddc4d.com^
@@ -32706,8 +32686,6 @@ wykop.pl$badfilter
 ||4i2390230f239.help^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||4i2q0y9wv.com^
-! OISD Big
-||4i8bb5ab8-iqfxicimd-24059552-430bgl0vz.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||4ieghiufb.website^
 ! HaGeZi Normal, OISD Big
@@ -33018,8 +32996,6 @@ wykop.pl$badfilter
 ||4strokemedia.com^$3p,badfilter
 ! HaGeZi Normal, OISD Big
 ||4t-niagara.com^
-! OISD Big
-||4t523efeo-szmzpvnihl-5db39txn-5507wdhv93.pages.dev^
 ! EasyPrivacy
 ||4taps.me/analytics/
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -33366,6 +33342,8 @@ wykop.pl$badfilter
 ||5101c555fc.com^
 ! OISD Big
 ||5104748-dot-oaao-274308.uc.r.appspot.com^
+! OISD Big
+||51097655-e0tmkd1bm-m1yb0ey13o-7195010.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||510a62f1a2.com^
 ! OISD Big
@@ -33597,8 +33575,6 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||52uo5k3t73ypjije.pop81.com^
 ! OISD Big
-||52v9fujm-z8yvu9vy4-sfzzykdtr-q9x132tm.pages.dev^
-! OISD Big
 ||52z.com^
 ! OISD Big
 ||52zdm.com^
@@ -33684,8 +33660,6 @@ wykop.pl$badfilter
 ||5436f7p.5436f7ee08f9a95e72c87dc2c145524c246f42e5.com^
 ! HaGeZi Normal
 ||543c99ed-th0o4wui.cname.ebis.ne.jp^
-! OISD Big
-||54454649-nx5c7elgux-hnigiutfz-3272315102.pages.dev^
 ! OISD Big
 ||546782d6.sibforms.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -34826,8 +34800,6 @@ wykop.pl$badfilter
 ||5w1lw7z61lttzp.cyou^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||5w31xv1a2.com^
-! OISD Big
-||5w335c4-588492353-ejqstfqan-d8ldp8l5.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||5w3i1mcpy73fcv8iit7kjhv7fu4ez.cfd^
 ! HaGeZi Normal
@@ -35228,8 +35200,6 @@ wykop.pl$badfilter
 ||6366d69e41.6a3c31f670.com^
 ! OISD Big
 ||637341.8b.io^
-! OISD Big
-||6374858-179808827-3f9cv0s5-2771491.pages.dev^
 ! OISD Big
 ||637654.8b.io^
 ! AdAway
@@ -35925,8 +35895,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||6forge.team^
 ! OISD Big
-||6ftt36il-lljmnjoejd-17uu8kym1-gap4v33v.pages.dev^
-! OISD Big
 ||6fx2ua.shet.eveshamairporttransfers.co.uk^
 ! HaGeZi Normal, OISD Big
 ||6fxtpu64lxyt.com^
@@ -36469,8 +36437,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||7011.stia.cn^
 ! OISD Big
-||703386862-mgeuaphah-3kn9lvb-qcbyzzd.pages.dev^
-! OISD Big
 ||7045904-dot-oaao-274308.uc.r.appspot.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||704g8xh7qfzx.www.intercity.technology^
@@ -36582,8 +36548,6 @@ wykop.pl$badfilter
 ||7230b342-gwbfzy7a.cname.ebis.ne.jp^
 ! OISD Big
 ||72331.weebly.com^
-! OISD Big
-||7239005-bipkoootip-mle1c46q-221175311.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||7246ae5b07.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -36776,8 +36740,6 @@ wykop.pl$badfilter
 ||75012paris.fr^
 ! HaGeZi Normal, OISD Big
 ||75013paris.fr^
-! OISD Big
-||7501429-ruwzzyavo-zsglokcoqz-vuamhbglwx.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||75014paris.fr^
 ! HaGeZi Normal, OISD Big
@@ -36890,6 +36852,8 @@ wykop.pl$badfilter
 ||76768hwj.cn^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||7685b282b1.com^
+! OISD Big
+||769286.us28.myftpupload.com^
 ! AdGuard DNS Filter
 ||76996.co^
 ! OISD Big
@@ -37648,6 +37612,8 @@ wykop.pl$badfilter
 ||7kqn7qz4g4.com^
 ! HaGeZi Normal
 ||7krp8kcn-analytics.convkit.com^
+! OISD Big
+||7kvv9wg-uzqqysclln-g4bfray23-qizshcgchf.pages.dev^
 ! AdGuard DNS Filter, OISD Big
 ||7kyqz7yew.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -38078,8 +38044,6 @@ wykop.pl$badfilter
 ||801.tianya.cn^
 ! EasyPrivacy
 ||8020solutions.net^$third-party
-! OISD Big
-||8026037616-n1j7kn0-99231519-9769aldcp.pages.dev^
 ! OISD Big
 ||8026793-dot-oaao-274308.uc.r.appspot.com^
 ! HaGeZi Normal
@@ -38543,10 +38507,6 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||85qzom7qel7uv5c6h.cyou^
 ! OISD Big
-||8620308716-3rezgn8prl-avn6tzao-mmme9glf.pages.dev^
-! OISD Big
-||86244activejkl22web.weebly.com^
-! OISD Big
 ||863my.com^
 ! HaGeZi Normal, OISD Big
 ||863vn.com^
@@ -38890,6 +38850,8 @@ wykop.pl$badfilter
 ||896cf3d1ed.e336cd5f3c.com^
 ! OISD Big
 ||896rg86d.weebly.com^
+! OISD Big
+||8973424-2bkr1uuf-7691989-3ja6pv1yh.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||89757.net^
 ! HaGeZi Normal
@@ -40194,6 +40156,8 @@ wykop.pl$badfilter
 ||9712446644.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||9715e7fea4.com^
+! OISD Big
+||9722149-3pun3v1mof-3qfma24-6562627915.pages.dev^
 ! OISD Big
 ||973.com^
 ! EasyPrivacy
@@ -42478,7 +42442,7 @@ wykop.pl$badfilter
 ||a.rohde-schwarz.com^
 ! AdGuard DNS Filter
 ||a.rowlandspharmacy.co.uk^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||a.rs6.net^
 ! AdGuard DNS Filter, OISD Big
 ||a.rule34.porn^
@@ -54056,6 +54020,8 @@ wykop.pl$badfilter
 ||abstortvarna.com^
 ! HaGeZi Normal
 ||abstortwowwows.com^
+! OISD Big
+||abstract-zone-46tn5qg.shipstatic.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||abstractedamount.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big, Peter Lowe
@@ -55134,6 +55100,8 @@ wykop.pl$badfilter
 ||accordpackrat.cfd^
 ! OISD Big
 ||accorinter.casa^
+! AdGuard DNS Filter, EasyList
+||accostsprimacy.com^
 ! OISD Big
 ||accounnt-otnetfllix.165-154-255-231.cpanel.site^
 ! OISD Big
@@ -55146,8 +55114,6 @@ wykop.pl$badfilter
 ||account-access-view.web.app^
 ! OISD Big
 ||account-att-com-0.webflow.io^
-! OISD Big
-||account-att-com-8bd718.webflow.io^
 ! OISD Big
 ||account-core.base44.app^
 ! HaGeZi Normal
@@ -55190,6 +55156,8 @@ wykop.pl$badfilter
 ||account-validation.services^
 ! OISD Big
 ||account-verification-gateway.netlify.app^
+! OISD Big
+||account.apple.com.tlmco.org^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||account.beauty^
 ! HaGeZi Normal, OISD Big
@@ -55298,8 +55266,6 @@ wykop.pl$badfilter
 ||accounts-cfc51ca4.marketinglacocoa3.workers.dev^
 ! HaGeZi Normal, OISD Big
 ||accounts-cp85.webprestashop.com^
-! OISD Big
-||accounts-e58773c1.ghapsiingapore.workers.dev^
 ! OISD Big
 ||accounts-gocgle.com^
 ! AdGuard DNS Filter
@@ -55650,8 +55616,6 @@ wykop.pl$badfilter
 ||acessochat.vercel.app^
 ! OISD Big
 ||acessoclientespj.com^
-! OISD Big
-||acessoibpj.digital^
 ! Dan Pollock
 ||acessoires-electromenager.fr^
 ! OISD Big
@@ -56046,6 +56010,8 @@ wykop.pl$badfilter
 ||acornbreeze.mobi^
 ! HaGeZi Normal, OISD Big
 ||acornfarmerconnate.com^
+! AdGuard DNS Filter, EasyList
+||acornharbor.me^
 ! OISD Big
 ||acornhazel.click^
 ! HaGeZi Normal, OISD Big
@@ -63820,6 +63786,8 @@ wykop.pl$badfilter
 ||addmoves.com^
 ! OISD Big
 ||addmoviesnow.com^
+! OISD Big
+||addocterra.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||addoer.com^
 ! OISD Big
@@ -64356,7 +64324,7 @@ wykop.pl$badfilter
 ||adex2.fwmrm.net^
 ! Dan Pollock, HaGeZi Normal, OISD Big
 ||adexc.net^
-! HaGeZi Normal
+! HaGeZi Normal, OISD Big
 ||adexchange.connatix.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||adexchangeclear.com^
@@ -67104,6 +67072,8 @@ wykop.pl$badfilter
 ||adobe.comex.galicia.ar^
 ! AdGuard DNS Filter, EasyPrivacy
 ||adobe.dynamic.ca^
+! OISD Big
+||adobe.excelsoftcorp.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||adobe.falabella.com.ar^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -67520,8 +67490,12 @@ wykop.pl$badfilter
 ||adorableold.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||adorableorchid.com^
+! AdGuard DNS Filter, EasyList
+||adorableplate.me^
 ! HaGeZi Normal, OISD Big
 ||adorableplate.org^
+! EasyList
+||adorableplate.pro^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||adorablequestion.pro^
 ! HaGeZi Normal, OISD Big
@@ -75492,7 +75466,7 @@ wykop.pl$badfilter
 ||adserver.com^
 ! HaGeZi Normal
 ||adserver.commerce-mediabuying.com^
-! HaGeZi Normal
+! HaGeZi Normal, OISD Big
 ||adserver.connatix.com^
 ! Dan Pollock
 ||adserver.corusradionetwork.com^
@@ -80503,6 +80477,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||aerowisp.pages.dev^
 ! OISD Big
+||aerqavion.shop^
+! OISD Big
 ||aerqomelvix.shop^
 ! AdAway, HaGeZi Normal, OISD Big, Peter Lowe
 ||aerserv.com^
@@ -80718,6 +80694,8 @@ wykop.pl$badfilter
 ||aeyoi.shop^
 ! AdGuard DNS Filter
 ||aeyutd.baerbel-drexel.de^
+! AdGuard DNS Filter, EasyList, OISD Big
+||aeyvhrfwpcbaj.site^
 ! HaGeZi Normal
 ||aeza.network^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -82645,6 +82623,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||afrisynapseai-tech.com^
 ! OISD Big
+||afrisynapseai.cfd^
+! OISD Big
 ||afrisynapseai.digital^
 ! OISD Big
 ||afrisynapseaisoft.com^
@@ -83734,6 +83714,8 @@ wykop.pl$badfilter
 ||agreingretches.qpon^
 ! AdGuard DNS Filter
 ||agrep.reneecosmetics.in^
+! AdGuard DNS Filter, EasyList
+||agrestcamus.com^
 ! OISD Big
 ||agri-mobile4.bolt.host^
 ! OISD Big
@@ -83964,6 +83946,8 @@ wykop.pl$badfilter
 ||agxwhz.bloomingdales.sa^
 ! HaGeZi Normal, OISD Big
 ||agyahooag.112.2o7.net^
+! OISD Big
+||agyjbz09x-tu9ywcn-5222724766-c367wmvia.pages.dev^
 ! HaGeZi Normal
 ||agynarylanose.shop^
 ! AdGuard DNS Filter
@@ -85560,10 +85544,6 @@ wykop.pl$badfilter
 ||airbet.fr^
 ! HaGeZi Normal
 ||airblueuhren.de^
-! OISD Big
-||airbnb-1869ae.webflow.io^
-! OISD Big
-||airbnb-clone-tawny-ten.vercel.app^
 ! HaGeZi Normal, OISD Big
 ||airbnb-pi-three.vercel.app^
 ! uBO Badware
@@ -86690,8 +86670,6 @@ wykop.pl$badfilter
 ||ak2yy.com^
 ! HaGeZi Normal, OISD Big
 ||ak555.cc^
-! OISD Big
-||ak6eh-xpb-pxkx-y1bpd-12122026-aa.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||ak7ko01zs.com^
 ! HaGeZi Normal, OISD Big
@@ -86912,6 +86890,8 @@ wykop.pl$badfilter
 ||akenor.com^
 ! OISD Big
 ||akenterprisesgroup.com^
+! AdGuard DNS Filter, EasyList
+||akepiroflaunchanguis.cyou^
 ! OISD Big
 ||akeplpro.digital^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -87258,6 +87238,8 @@ wykop.pl$badfilter
 ||aktiv-mit-ms.fr^
 ! HaGeZi Normal
 ||aktivanzug.com^
+! OISD Big
+||aktivasi-dana-paylaterloan.jjz0.my.id^
 ! OISD Big
 ||aktivatirgvars.com^
 ! OISD Big
@@ -90061,8 +90043,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||allegro-lokalnie.3940503498g4.shop^
 ! OISD Big
-||allegro-lokalnie.52gao3828f.cc^
-! OISD Big
 ||allegro-lokalnie.81283120hj45j.shop^
 ! OISD Big
 ||allegro-lokalnie.forzaprodukcja.pl^
@@ -90176,6 +90156,8 @@ wykop.pl$badfilter
 ||allegro.1202smar91290.click^
 ! OISD Big
 ||allegro.1203012-g349.help^
+! OISD Big
+||allegro.12030120h.forum^
 ! OISD Big
 ||allegro.1203102past9291.qpon^
 ! OISD Big
@@ -90443,6 +90425,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||allegro.offer9859201.shop^
 ! OISD Big
+||allegro.oficialnyzakup.cyou^
+! OISD Big
 ||allegro.op23899992.qpon^
 ! OISD Big
 ||allegro.oppshi3820102-g843.surf^
@@ -90496,6 +90480,8 @@ wykop.pl$badfilter
 ||allegro.pl74356323.shop^
 ! OISD Big
 ||allegro.po81291291.surf^
+! OISD Big
+||allegro.po898590f0ff.skin^
 ! OISD Big
 ||allegro.ppp2000299.surf^
 ! OISD Big
@@ -90558,6 +90544,8 @@ wykop.pl$badfilter
 ||allegro.qbeck392838.casa^
 ! OISD Big
 ||allegro.qi-ofertainpost974310.rest^
+! OISD Big
+||allegro.qo88930058.beer^
 ! OISD Big
 ||allegro.r81289d2h.forum^
 ! OISD Big
@@ -90648,8 +90636,6 @@ wykop.pl$badfilter
 ||allegro.sorze7128h945.casa^
 ! OISD Big
 ||allegro.spaosi238829.click^
-! OISD Big
-||allegro.spom38299.casa^
 ! OISD Big
 ||allegro.stari328992-h5.casa^
 ! OISD Big
@@ -90782,6 +90768,8 @@ wykop.pl$badfilter
 ||allegrolokalnie.879652.top^
 ! OISD Big
 ||allegrolokalnie.8897587181.click^
+! OISD Big
+||allegrolokalnie.8f5rezerwacji4vb.top^
 ! OISD Big
 ||allegrolokalnie.98oferta3846zxe399.forum^
 ! OISD Big
@@ -91514,6 +91502,8 @@ wykop.pl$badfilter
 ||allegrolokalnie.rezerwacja8529.click^
 ! OISD Big
 ||allegrolokalnie.rezerwacja8669.click^
+! OISD Big
+||allegrolokalnie.sd-offer43608.sbs^
 ! OISD Big
 ||allegrolokalnie.sd-offer82749.sbs^
 ! OISD Big
@@ -94343,12 +94333,6 @@ wykop.pl$badfilter
 ! Dan Pollock
 ||amayaresorts.fr^
 ! OISD Big
-||amaz0n.com-verification-need-update.162-222-205-219.cpanel.site^
-! OISD Big
-||amaz0n.com-verification-need-updateam4r.162-222-205-219.cpanel.site^
-! OISD Big
-||amaz0n.com-verification-need-updateouay.162-222-205-219.cpanel.site^
-! OISD Big
 ||amazbaidu.serveftp.com^
 ! HaGeZi Normal, OISD Big
 ||amazbo.com^
@@ -94486,8 +94470,6 @@ wykop.pl$badfilter
 ||amazon-security-info.lnk.to^
 ! HaGeZi Normal, OISD Big
 ||amazon-shop.fr^
-! OISD Big
-||amazon-shopping-website.vercel.app^
 ! OISD Big
 ||amazon-signin.ddns.net^
 ! OISD Big
@@ -94674,8 +94656,6 @@ wykop.pl$badfilter
 ||amazonl3.com^
 ! AdGuard DNS Filter
 ||amazonl4.com^
-! OISD Big
-||amazonn.com-verification-needed.162-222-205-219.cpanel.site^
 ! HaGeZi Normal, OISD Big
 ||amazonparis.fr^
 ! EasyPrivacy
@@ -94812,8 +94792,6 @@ wykop.pl$badfilter
 ||amberwater.com.my^
 ! OISD Big
 ||amberzyskawa-ai.com^
-! OISD Big
-||ambev-comercios.vercel.app^
 ! OISD Big
 ||ambiancesheffield.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -95524,6 +95502,8 @@ wykop.pl$badfilter
 ||amlwerifex.onl^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ammankalians.qpon^
+! OISD Big
+||ammanperti.casa^
 ! OISD Big
 ||ammdhesivesterol.info^
 ! OISD Big
@@ -118233,6 +118213,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||anchorequimere.net^
 ! OISD Big
+||anchorone-ai.com^
+! OISD Big
 ||anchorone.pl^
 ! HaGeZi Normal, OISD Big
 ||anchorrespitefire.com^
@@ -119386,7 +119368,7 @@ wykop.pl$badfilter
 ||annakacishop.com^
 ! OISD Big
 ||annakovaleva.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||annalelemmata.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||annalgraffer.qpon^
@@ -119602,6 +119584,8 @@ wykop.pl$badfilter
 ||anola.io^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||anomaloustinge.com^
+! AdGuard DNS Filter, EasyList
+||anomitelipides.cfd^
 ! OISD Big
 ||anon-57.github.io^
 ! HaGeZi Normal
@@ -121628,6 +121612,8 @@ wykop.pl$badfilter
 ||apfelzwerg.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||apfjzhkkbguoc.site^
+! OISD Big
+||apfotgjdf.freehosting.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||apfqoakmqrpqv.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -127090,8 +127076,6 @@ wykop.pl$badfilter
 ||app.arts.kent.edu^
 ! AdGuard DNS Filter, EasyPrivacy
 ||app.arts.uci.edu^
-! OISD Big
-||app.assistenciacliente.live^
 ! EasyPrivacy
 ||app.atlasmission.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -128236,8 +128220,6 @@ wykop.pl$badfilter
 ||app.livechatoo.com^
 ! EasyPrivacy
 ||app.liven.com.au^
-! OISD Big
-||app.loanspq.com^
 ! AdGuard DNS Filter
 ||app.longbeachstate.com^
 ! EasyPrivacy
@@ -128736,6 +128718,10 @@ wykop.pl$badfilter
 ||app.redretarget.com^
 ! AdGuard DNS Filter
 ||app.reelcin.org^
+! EasyPrivacy
+||app.refericon.pl/api/campaigns/*/event
+! EasyPrivacy
+||app.refericon.pl/api/campaigns/*/visit
 ! EasyPrivacy
 ||app.renozee.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -129410,6 +129396,8 @@ wykop.pl$badfilter
 ||appads.in^
 ! HaGeZi Normal
 ||appaincloud.com^
+! OISD Big
+||appakt.pl^
 ! Dan Pollock
 ||appale.fr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -133572,6 +133560,8 @@ wykop.pl$badfilter
 ||artdealergarments.net^
 ! OISD Big
 ||artdesignweb.com^
+! OISD Big
+||artdirect.pl^
 ! HaGeZi Normal, OISD Big
 ||artduomo.es^
 ! EasyPrivacy
@@ -133826,6 +133816,8 @@ wykop.pl$badfilter
 ||artofile.homes^
 ! HaGeZi Normal, OISD Big
 ||artoflivingfaridabad.org^
+! AdGuard DNS Filter, EasyList
+||artose.xyz^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||artoumemo.cyou^
 ! OISD Big
@@ -135838,7 +135830,7 @@ wykop.pl$badfilter
 ||assets.aboutads.info^
 ! Dan Pollock
 ||assets.adnuntius.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||assets.adobe.com^
 ! uBO Unbreak
 ||assets.adobedtm.com/*/satelliteLib$script,redirect=noopjs,domain=8world.com
@@ -136710,6 +136702,8 @@ wykop.pl$badfilter
 ||astrahorizon.com^
 ! HaGeZi Normal, OISD Big
 ||astraia.co.za^
+! OISD Big
+||astrainvestissement.cc^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||astrainwauf.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
@@ -138182,6 +138176,8 @@ wykop.pl$badfilter
 ||atrunjgdjfyku.space^
 ! OISD Big
 ||atry65tyy0pol9l.godaddysites.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||atrypaelohism.rest^
 ! EasyPrivacy, HaGeZi Normal, OISD Big
 ||ats.alot.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -139757,6 +139753,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||aukcja-75238341.cfd^
 ! OISD Big
+||aukcja-78451147.cfd^
+! OISD Big
 ||aukcja-78461384.cfd^
 ! OISD Big
 ||aukcja112.shop^
@@ -140561,6 +140559,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||aurumarkets.net^
 ! OISD Big
+||aurumcapital-ai.com^
+! OISD Big
 ||aurumexaibotpro.com^
 ! OISD Big
 ||aurumfinthra.club^
@@ -141192,7 +141192,7 @@ wykop.pl$badfilter
 ||autoamenities.com^
 ! OISD Big
 ||autoandpredictivedialers.com^
-! EasyPrivacy
+! AdGuard DNS Filter, EasyPrivacy, OISD Big
 ||autoanew.com^
 ! HaGeZi Normal
 ||autoankauf-y.de^
@@ -141274,6 +141274,8 @@ wykop.pl$badfilter
 ||autodrim.pl^
 ! OISD Big
 ||autoechori.casa^
+! AdGuard DNS Filter, EasyPrivacy, OISD Big
+||autoeffort.com^
 ! HaGeZi Normal, OISD Big
 ||autoentrpreneur.fr^
 ! HaGeZi Normal, OISD Big
@@ -141500,7 +141502,7 @@ wykop.pl$badfilter
 ||autonomous.online^
 ! OISD Big
 ||autonomoustradingai.live^
-! AdGuard DNS Filter, EasyPrivacy
+! AdGuard DNS Filter, EasyPrivacy, OISD Big
 ||autoowns.com^
 ! OISD Big
 ||autoparking1.wpenginepowered.com^
@@ -143006,6 +143008,8 @@ wykop.pl$badfilter
 ||awarebrookfield.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||awarecatching.com^
+! EasyList
+||awarecrown.com^
 ! HaGeZi Normal, OISD Big
 ||awarenessexhibition.com^
 ! HaGeZi Normal, OISD Big
@@ -143190,6 +143194,8 @@ wykop.pl$badfilter
 ||awgsaxnzev.in^
 ! HaGeZi Normal, OISD Big
 ||awgutqp.cc^
+! OISD Big
+||awh25jew89-e5pxdin5-bckrf07-326355464.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||awheftdbl.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -143710,6 +143716,8 @@ wykop.pl$badfilter
 ||axientrade.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||axiferaponica.rest^
+! OISD Big
+||axilonp-ai.com^
 ! OISD Big
 ||axilonp.digital^
 ! OISD Big
@@ -144861,8 +144869,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||azulena.shop^
 ! OISD Big
-||azulform-sc7j399b.manus.space^
-! OISD Big
 ||azumadre.com^
 ! HaGeZi Normal, OISD Big
 ||azur-cas1no.fr^
@@ -145628,6 +145634,8 @@ wykop.pl$badfilter
 ||b2.mail.ru^
 ! AdGuard DNS Filter, EasyPrivacy
 ||b20p6lt350nt.app.polymersearch.com^
+! AdGuard DNS Filter, EasyList
+||b22beb2zuqi9i9btp.cfd^
 ! AdGuard DNS Filter, OISD Big
 ||b23.ykqzev86xzywce3jty.cyou^
 ! OISD Big
@@ -146162,8 +146170,6 @@ wykop.pl$badfilter
 ||ba69a24a2a.com^
 ! AdGuard DNS Filter
 ||ba6b45do.eulerian.io^
-! OISD Big
-||ba7gh-0qw-w1no-38d7a-12122026-aa.pages.dev^
 ! HaGeZi Normal
 ||ba862930-6pusefyf.cname.ebis.ne.jp^
 ! OISD Big
@@ -146578,8 +146584,6 @@ wykop.pl$badfilter
 ||backlinks.com^$third-party
 ! Dan Pollock
 ||backlusjumpdur.club^
-! OISD Big
-||backmarketeu.vipishop.com^
 ! HaGeZi Normal, OISD Big
 ||backmerriment.com^
 ! HaGeZi Normal, OISD Big
@@ -146889,8 +146893,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||bafkreibeyykwgcztu75t7jipqbjliizpkwlkpdaqarxgmph35coirknoxu.ipfs.dweb.link^
 ! OISD Big
-||bafkreibf6mx7li6y5bwb42cvyv5xyhfdbqah32wxmkfoatpjbgyuzmh4pu.ipfs.dweb.link^
-! OISD Big
 ||bafkreibfrnsxjxquhulmbtbztmoadplcwamczziuqn2a7qnrum3ldqhpie.ipfs.inbrowser.link^
 ! OISD Big
 ||bafkreibozmjgglrc6g2oau2j4ttx2akmu4x5wakbot2lj6rhxvrcbxxvgy.ipfs.inbrowser.link^
@@ -146898,10 +146900,6 @@ wykop.pl$badfilter
 ||bafkreic4c7u5oaqjvm3r2em7ugc2pnf4aqnxhb2h57dhl7w4risoadyym4.ipfs.inbrowser.link^
 ! OISD Big
 ||bafkreic7572lnt6fesu67iooaoubzt4ydqeeg3lfekigs5mxlimi6lq574.ipfs.dweb.link^
-! OISD Big
-||bafkreicajjdnh5i4cm7uvvfed7umme526dlodwfq4epts72g2g3inwggge.ipfs.dweb.link^
-! OISD Big
-||bafkreicf3ir3tswfpviab3yuy7kncbmzwo3zqn2ik3d4qzjo4j77bchnky.ipfs.dweb.link^
 ! OISD Big
 ||bafkreicf7u63fffew5buejmxwltgkvnsyqbnkbcrbrx2bfvw72j2hqy3gu.ipfs.dweb.link^
 ! OISD Big
@@ -146918,8 +146916,6 @@ wykop.pl$badfilter
 ||bafkreicro2whebnx7l7spq5lljamkp2gmfshanufz4vdskn3a3i7gr6ec4.ipfs.inbrowser.link^
 ! OISD Big
 ||bafkreictz7kpacg2tfuze7grweuinuc52akknqh2wko53odwelfaqef4xq.ipfs.inbrowser.link^
-! OISD Big
-||bafkreicvq2khbgparyt2mmltuq2b663kvjiom46vpfyglbhttphxa752pe.ipfs.dweb.link^
 ! OISD Big
 ||bafkreicwajvmday2addti7dhtdtdhs62ust7kuetm7n32ftij7jmxnnfyi.ipfs.dweb.link^
 ! OISD Big
@@ -147033,11 +147029,7 @@ wykop.pl$badfilter
 ! OISD Big
 ||bafkreihdyif2aalfpln3hkdhwfa2thnh4vaitzodya67fghesabjskulgq.ipfs.inbrowser.link^
 ! OISD Big
-||bafkreihitaduxmdqk3n72qdzcqjuds2jbl3zahhib6kdp233tm35zkxl34.ipfs.dweb.link^
-! OISD Big
 ||bafkreihjymdqtitupcjqoqwalaxrure2durwnfimgn4t64u5wglgxugiea.ipfs.inbrowser.link^
-! OISD Big
-||bafkreihkcrtjklg5bwvdjdfedig6knoclvrmcvx4cks7hutftm4qxma5ou.ipfs.inbrowser.link^
 ! OISD Big
 ||bafkreihmdhypsmoquydwxxl6takzwne63rldqiphkgcmtztfvpx3yzmfpq.ipfs.dweb.link^
 ! OISD Big
@@ -147080,8 +147072,6 @@ wykop.pl$badfilter
 ||bafybeifo6ghz5fnesxeeh64fgbpmkzx7ian56j7y573ielg7rp4tqjpc7u.ipfs.inbrowser.link^
 ! OISD Big
 ||bafybeigft5pnwg4fqdbdcxrew7sheys2hhi4u63dnzqyocmyzuicl54r7u.ipfs.inbrowser.link^
-! OISD Big
-||bafybeigmtnio5oqn4jiccbgwgara5lhzl56jgh7x7ly7jctu4rsvxijsby.ipfs.dweb.link^
 ! OISD Big
 ||bafybeigv44a7kqakeljsghvofodhaekf2mlx6uruehtzqzft4obuub2nem.ipfs.inbrowser.link^
 ! OISD Big
@@ -147674,10 +147664,6 @@ wykop.pl$badfilter
 ||balkanbetcasino.fr^
 ! Dan Pollock
 ||balkanwide-assistance.rs^
-! OISD Big
-||balkavi-zurmelo-cu20.pages.dev^
-! OISD Big
-||balkeri-zumvani-cu19.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||balkersestian.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -147701,15 +147687,7 @@ wykop.pl$badfilter
 ! OISD Big
 ||balkore.shop^
 ! OISD Big
-||balkori-vazdumi-cu19.pages.dev^
-! OISD Big
-||balkori-zendumo-cu20.pages.dev^
-! OISD Big
 ||balkumi.shop^
-! OISD Big
-||balkumo-ravzari-cu20.pages.dev^
-! OISD Big
-||balkumo-zernavi-cu19.pages.dev^
 ! HaGeZi Normal
 ||balkunstrom.com^
 ! OISD Big
@@ -147840,6 +147818,8 @@ wykop.pl$badfilter
 ||balsamykinkier.qpon^
 ! OISD Big
 ||balsapier.live^
+! OISD Big
+||baltex.co.com^
 ! OISD Big
 ||balthazar-airdrop.pages.dev^
 ! OISD Big
@@ -148418,8 +148398,6 @@ wykop.pl$badfilter
 ||bankmengoaves.com^
 ! OISD Big
 ||banknestora.top^
-! OISD Big
-||banknig-apps.91-218-65-223.plesk.page^
 ! HaGeZi Normal, OISD Big
 ||bankobet.fr^
 ! HaGeZi Normal, OISD Big
@@ -149212,7 +149190,7 @@ wykop.pl$badfilter
 ||banxso.com^
 ! OISD Big
 ||banyanfundholt.net^
-! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
+! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||banyanweb.com^
 ! HaGeZi Normal, OISD Big
 ||banzai-1.fr^
@@ -149260,8 +149238,6 @@ wykop.pl$badfilter
 ||banzaiicasino.fr^
 ! HaGeZi Normal, OISD Big
 ||banzaislot.fr^
-! OISD Big
-||banzari-kelmuko-cu20.pages.dev^
 ! AdGuard DNS Filter
 ||bao-moi.pro^
 ! OISD Big
@@ -149696,16 +149672,12 @@ wykop.pl$badfilter
 ||barluq.shop^
 ! OISD Big
 ||barmanonymity.shop^
-! OISD Big
-||barmelo-zavdari-cu20.pages.dev^
 ! HaGeZi Normal
 ||barmfellists.com^
 ! OISD Big
 ||barmfkvuq.dermals.org^
 ! OISD Big
 ||barmitzvahswag.com^
-! OISD Big
-||barmuko-zeldari-cu20.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||barnabaslinger.com^
 ! AdGuard DNS Filter, OISD Big
@@ -150542,10 +150514,6 @@ wykop.pl$badfilter
 ||bavaroylocker.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bavbfmokxwqtn.space^
-! OISD Big
-||bavdari-morkumo-cu20.pages.dev^
-! OISD Big
-||bavdelo-zernuko-cu19.pages.dev^
 ! AdGuard DNS Filter
 ||bavea.denisealbright.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -150557,18 +150525,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||bavirastiop.blogspot.com^
 ! OISD Big
-||bavkelo-zurmavi-cu20.pages.dev^
-! OISD Big
-||bavlori-kendumo-cu20.pages.dev^
-! OISD Big
-||bavlori-zandeko-cu20.pages.dev^
-! OISD Big
-||bavluko-zerdani-cu20.pages.dev^
-! OISD Big
-||bavmori-kurzelo-cu19.pages.dev^
-! OISD Big
-||bavmori-zulkelo-cu20.pages.dev^
-! OISD Big
 ||bavnor.shop^
 ! OISD Big
 ||bavrixa.shop^
@@ -150576,16 +150532,6 @@ wykop.pl$badfilter
 ||bavursathew.lovable.app^
 ! EasyPrivacy
 ||bavvgo.zingat.com^
-! OISD Big
-||bavzari-lenduko-cu19.pages.dev^
-! OISD Big
-||bavzari-zenduko-cu20.pages.dev^
-! OISD Big
-||bavzelo-kormari-cu19.pages.dev^
-! OISD Big
-||bavzelo-mundari-cu20.pages.dev^
-! OISD Big
-||bavzuko-kermari-cu20.pages.dev^
 ! HaGeZi Normal
 ||bawag.com.102.122.2o7.net^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -153154,6 +153100,8 @@ wykop.pl$badfilter
 ||beautyonthebrink.net^
 ! HaGeZi Normal
 ||beautypinup.com^
+! OISD Big
+||beautyplzhw.shop^
 ! HaGeZi Normal
 ||beautyrest-me.com^
 ! HaGeZi Normal, OISD Big
@@ -153490,6 +153438,8 @@ wykop.pl$badfilter
 ||beechccdrops.info^
 ! OISD Big
 ||beechhall.london^
+! AdGuard DNS Filter, EasyList
+||beedomebons.cfd^
 ! HaGeZi Normal
 ||beedomstalags.com^
 ! HaGeZi Normal
@@ -154055,10 +154005,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||belcoregptbot.live^
 ! OISD Big
-||beldari-rumzuko-cu20.pages.dev^
-! OISD Big
-||beldari-zurmuko-cu20.pages.dev^
-! OISD Big
 ||beldavo.shop^
 ! OISD Big
 ||beldiplomcom.75.com1.ru^
@@ -154070,8 +154016,6 @@ wykop.pl$badfilter
 ||beldrix.shop^
 ! OISD Big
 ||beldru.shop^
-! OISD Big
-||beldumo-zavkari-cu20.pages.dev^
 ! OISD Big
 ||belduravox.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -154393,8 +154337,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||belmareoakdale.com^
 ! OISD Big
-||belmelo-vazkori-cu19.pages.dev^
-! OISD Big
 ||belmont-btc365.live^
 ! OISD Big
 ||belmontwealthstone.click^
@@ -154402,10 +154344,6 @@ wykop.pl$badfilter
 ||belmorax-app.com^
 ! OISD Big
 ||belmorax.shop^
-! OISD Big
-||belmuko-rizdavo-cu19.pages.dev^
-! OISD Big
-||belmuko-vazdelo-cu20.pages.dev^
 ! OISD Big
 ||belnavantis.com^
 ! OISD Big
@@ -154934,8 +154872,6 @@ wykop.pl$badfilter
 ||benytv.nomadeshop.com^
 ! HaGeZi Normal, OISD Big
 ||benyuanbaina.com^
-! OISD Big
-||benzari-voldumi-cu19.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||benzeinmitts.click^
 ! OISD Big
@@ -155782,12 +155718,16 @@ wykop.pl$badfilter
 ||bestcchange.ru^
 ! HaGeZi Normal, OISD Big
 ||bestcena.pl^
+! OISD Big
+||bestchage.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||bestchainconnection.com^
 ! EasyList
 ||bestchainconnection.com^$document
 ! EasyList
 ||bestchainconnection.com^$popup
+! OISD Big
+||bestchane.com^
 ! OISD Big
 ||bestchange-aml-scam.com^
 ! OISD Big
@@ -156479,9 +156419,9 @@ wykop.pl$badfilter
 ! EasyPrivacy
 ||bet365.de/Members/*&affiliate=$subdocument,third-party
 ! OISD Big
-||bet3651.fr^
+||bet365.riconvention2016.org^
 ! OISD Big
-||bet365361.vip^
+||bet3651.fr^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||bet365affiliates.com^
 ! EasyList
@@ -158977,6 +158917,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bgxdlffrwixvl.online^
 ! OISD Big
+||bgxdvtqkkv-dlf7bb6-jl08s96w52-m75zh59g4h.pages.dev^
+! OISD Big
 ||bgxe4q.broz.northerndishedends.co^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bgxywynpesqlj.site^
@@ -159115,8 +159057,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||bhdenlinea2026.lovable.app^
 ! OISD Big
-||bhdleon2025.webcindario.com^
-! OISD Big
 ||bhdwebpage.vercel.app^
 ! OISD Big
 ||bheabfdfug.com^
@@ -159174,6 +159114,8 @@ wykop.pl$badfilter
 ||bhhsg.superstarcarwashaz.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bhhvaweewcrdj.space^
+! OISD Big
+||bhhvgetzwk-7fbvs9ap3-7298651-lgt9ky0.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||bhhybt.icu^
 ! OISD Big
@@ -161794,8 +161736,12 @@ wykop.pl$badfilter
 ||binance-it.net^
 ! HaGeZi Normal
 ||binance-kp.hl.cn^
+! OISD Big
+||binance-psi-eosin.vercel.app^
 ! HaGeZi Normal
 ||binance-qy.hl.cn^
+! OISD Big
+||binance-square-portal.vercel.app^
 ! OISD Big
 ||binance-support.fr^
 ! OISD Big
@@ -163752,8 +163698,6 @@ wykop.pl$badfilter
 ||bittensorgov.web.app^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||bitter-committee.pro^
-! OISD Big
-||bitter-lab-10ae.5599-432.workers.dev^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||bitter-sick.pro^
 ! OISD Big
@@ -165947,8 +165891,6 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||blockchain-casino.fr^
 ! OISD Big
-||blockchain-com-clone.gercel.app^
-! OISD Big
 ||blockchain-mainnet.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||blockchain-support.fr^
@@ -166492,7 +166434,7 @@ wykop.pl$badfilter
 ||bloomsbasket.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||bloomsend.com^
-! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
+! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||bloomsfair.com^
 ! HaGeZi Normal
 ||bloomszone.com^
@@ -166572,6 +166514,8 @@ wykop.pl$badfilter
 ||bloxlink.asia^
 ! OISD Big
 ||bloxlink.bot^
+! OISD Big
+||bloxlink.cl^
 ! OISD Big
 ||bloxlink.co^
 ! OISD Big
@@ -168756,6 +168700,8 @@ wykop.pl$badfilter
 ||bobi-bobi.info^
 ! AdGuard DNS Filter
 ||bobi-mobi.info^
+! OISD Big
+||bobinsnaps.casa^
 ! HaGeZi Normal, OISD Big
 ||bobjackpot.fr^
 ! OISD Big
@@ -170161,8 +170107,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||bookcaseremorse.com^
 ! OISD Big
-||bookchins.com^
-! OISD Big
 ||bookdentalturkey.com^
 ! OISD Big
 ||bookedspace.com^
@@ -170592,7 +170536,7 @@ wykop.pl$badfilter
 ||booster.webtradecenter.com^
 ! OISD Big
 ||boostercentral.com^
-! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
+! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||boosterfunnel.com^
 ! OISD Big
 ||boosterology.com^
@@ -172507,6 +172451,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bpqdwnklzaklg.site^
 ! OISD Big
+||bpraa28-43pp9fk9t-0opzrvayrs-xla3v8c.pages.dev^
+! OISD Big
 ||bprem-69c16.firebaseapp.com^
 ! HaGeZi Normal, OISD Big
 ||bprem-69c16.web.app^
@@ -172945,10 +172891,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||bradesco.atualizaclienteempresa.click^
 ! OISD Big
-||bradesco.atualizaclienteempresa.digital^
-! OISD Big
-||bradesco.atualizaclienteempresa.live^
-! OISD Big
 ||bradesco.atualizarclienteempresas.app^
 ! OISD Big
 ||bradesco.atualizarnetempresa.app^
@@ -172959,8 +172901,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||bradesco.canaljuridiconetempresas.com^
 ! OISD Big
-||bradesco.centraldeatendimento.digital^
-! OISD Big
 ||bradesco.centraljuridicanetempresa.com^
 ! OISD Big
 ||bradesco.chatacessojuridico.click^
@@ -172968,8 +172908,6 @@ wykop.pl$badfilter
 ||bradesco.chatclientes.com^
 ! OISD Big
 ||bradesco.clienteatualizaempresa.info^
-! OISD Big
-||bradesco.clienteatualizaempresa.pro^
 ! OISD Big
 ||bradesco.clientenet.digital^
 ! OISD Big
@@ -173004,8 +172942,6 @@ wykop.pl$badfilter
 ||bradesco.netsuportenetempresa.digital^
 ! OISD Big
 ||bradesco.pj-cliente-juridico.live^
-! OISD Big
-||bradesco.pjatendimento.click^
 ! OISD Big
 ||bradesco.pjnetempresarial.com^
 ! OISD Big
@@ -173968,6 +173904,8 @@ wykop.pl$badfilter
 ||bravundelio.shop^
 ! OISD Big
 ||bravvalorinta.com^
+! AdGuard DNS Filter, EasyList
+||brawestcustommensual.cfd^
 ! HaGeZi Normal
 ||brawlstras.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -174405,6 +174343,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||brelaforionixtrade.com^
 ! OISD Big
+||brelexocoin.net^
+! OISD Big
 ||brelixoinvestki.de^
 ! OISD Big
 ||brelliozoia.net^
@@ -174783,6 +174723,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||brezzarendivanza.live^
 ! OISD Big
+||brezzarivo.com^
+! OISD Big
 ||brf--b2cdev.sandbox.my.site.com^
 ! HaGeZi Normal, OISD Big
 ||brf5235kt5i6vz.cyou^
@@ -174812,6 +174754,8 @@ wykop.pl$badfilter
 ||brgroupeollandini.eccocar.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||brgrwd.dansko.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||brhbuqutroprw.website^
 ! EasyPrivacy
 ||brhellorentacar.eccocar.com^
 ! EasyPrivacy
@@ -174872,6 +174816,8 @@ wykop.pl$badfilter
 ||brickbaybeachcondos.com^
 ! OISD Big
 ||brickbottles.com^
+! OISD Big
+||bricklink.id54322.shop^
 ! OISD Big
 ||bricklink.procedureprocess.com^
 ! OISD Big
@@ -175688,6 +175634,8 @@ wykop.pl$badfilter
 ||britstrade.net^
 ! OISD Big
 ||britstrade67-ai.com^
+! uBO Quick Fixes
+||brittanytotalunder.com^$badfilter
 ! HaGeZi Normal, OISD Big
 ||brittlebelievesdolly.com^
 ! OISD Big
@@ -177435,8 +177383,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bt-fr-cl.com^
 ! OISD Big
-||bt-internet-106744.weeblysite.com^
-! OISD Big
 ||bt-internet-mail-106245.weeblysite.com^
 ! OISD Big
 ||bt-s-school8.teachable.com^
@@ -177444,8 +177390,6 @@ wykop.pl$badfilter
 ||bt-service.plutio.com^
 ! HaGeZi Normal
 ||bt-telegram.com.cn^
-! OISD Big
-||bt-tiarenetb.bolt.host^
 ! OISD Big
 ||bt-voiceeee.weebly.com^
 ! AdGuard DNS Filter
@@ -178127,6 +178071,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||btc600lurotix.digital^
 ! OISD Big
+||btc650eliva.com^
+! OISD Big
 ||btc7-3novellon.com^
 ! OISD Big
 ||btc720-neriva.pro^
@@ -178732,6 +178678,8 @@ wykop.pl$badfilter
 ||btctruevance365.com^
 ! HaGeZi Normal, OISD Big
 ||btctrust.xyz^
+! OISD Big
+||btcunitary177v-ai.com^
 ! OISD Big
 ||btcunitoni780.com^
 ! OISD Big
@@ -179524,7 +179472,7 @@ wykop.pl$badfilter
 ||buddyhacker.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||buddyhold.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||buddyxdiv.com^
 ! OISD Big
 ||budegeru.click^
@@ -179548,8 +179496,6 @@ wykop.pl$badfilter
 ||budgetrearsailing.com^
 ! HaGeZi Normal, OISD Big
 ||budgingtusseh.qpon^
-! OISD Big
-||budi.gurumengajar.id^
 ! AdGuard DNS Filter, EasyPrivacy
 ||budibu.saksfifthavenue.com^
 ! HaGeZi Normal
@@ -179564,6 +179510,8 @@ wykop.pl$badfilter
 ||budowaffen.de^
 ! OISD Big
 ||budowagips.com^
+! OISD Big
+||budowapl.pl^
 ! OISD Big
 ||budrani.shop^
 ! OISD Big
@@ -181972,6 +181920,8 @@ wykop.pl$badfilter
 ||bvondaruven.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bvot9hruq9h2i39gi35h35hk.cfd^
+! AdGuard DNS Filter, EasyList
+||bvoxzbjaaxbkz.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||bvpicpsbasens.site^
 ! AdGuard DNS Filter
@@ -182480,6 +182430,8 @@ wykop.pl$badfilter
 ||bxsamqzllnjvx.website^
 ! HaGeZi Normal, OISD Big
 ||bxsnews.com^
+! OISD Big
+||bxt6l-r32wx10y-es4d3077j-2225509393-yn2tegjd2p.pages.dev^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
 ||bxtag.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -185048,6 +185000,8 @@ wykop.pl$badfilter
 ||caben-de.web.app^
 ! OISD Big
 ||cabesp.com^
+! OISD Big
+||cabez5ro9p-sneanj3x-ynlqabmo-hx0qaz5p4h4h.pages.dev^
 ! OISD Big
 ||cabezonefrrricassees.info^
 ! OISD Big
@@ -189583,6 +189537,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||capitalxsouthafrica.digital^
 ! OISD Big
+||capitandra-ai-br.com^
+! OISD Big
 ||capitanomido.com^
 ! OISD Big
 ||capitanza.pro^
@@ -190780,8 +190736,6 @@ wykop.pl$badfilter
 ||carlos-corona.com^
 ! OISD Big
 ||carlosindiceslouder.com^
-! OISD Big
-||carlosteranz.github.io^
 ! HaGeZi Normal, OISD Big
 ||carlozigzag.com^
 ! AdGuard DNS Filter
@@ -193794,6 +193748,8 @@ wykop.pl$badfilter
 ||categorysort.com^
 ! OISD Big
 ||catenarius.com^
+! AdGuard DNS Filter, EasyList
+||cateredinsea.com^
 ! HaGeZi Normal, OISD Big
 ||catererdiarrhoeaapproach.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -194180,8 +194136,6 @@ wykop.pl$badfilter
 ||cautionteethsquat.com^
 ! OISD Big
 ||cautious-parakeet-dp8m7ealq3k4.edgeone.dev^
-! OISD Big
-||cautious-takeaways-967320.framer.app^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||cautious60.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
@@ -194276,6 +194230,8 @@ wykop.pl$badfilter
 ||cavorqueno.it^
 ! OISD Big
 ||cavorqueno.org^
+! AdGuard DNS Filter, EasyList
+||cavortstob.cfd^
 ! OISD Big
 ||cavqeli.shop^
 ! OISD Big
@@ -194852,8 +194808,6 @@ wykop.pl$badfilter
 ||cc.adingo.jp^
 ! AdGuard DNS Filter
 ||cc.afina.com^
-! OISD Big
-||cc.aprovado.men^
 ! uBO Ads
 ||cc.ashemaletube.com/*/black-header.jpg$image
 ! uBO Ads
@@ -195692,7 +195646,7 @@ wykop.pl$badfilter
 ||cdlxty.com^
 ! HaGeZi Normal
 ||cdm-analytics.com^
-! HaGeZi Normal
+! HaGeZi Normal, OISD Big
 ||cdm.connatix.com^
 ! OISD Big
 ||cdmcostruzioni.com^
@@ -196426,7 +196380,7 @@ wykop.pl$badfilter
 ||cdn.dfsdk.com^
 ! uBO Privacy
 ||cdn.digg.com/fragments/homepage/static/view-frontpage.js
-! AdGuard DNS Filter, HaGeZi Normal, OISD Big
+! HaGeZi Normal, OISD Big
 ||cdn.diginetica.net^
 ! AdAway
 ||cdn.digitru.st^
@@ -197920,6 +197874,8 @@ wykop.pl$badfilter
 ||cdn6.emediate.eu^
 ! OISD Big
 ||cdn61962044.ahacdn.me^
+! OISD Big
+||cdn62542989.ahacdn.me^
 ! HaGeZi Normal
 ||cdn65.com^
 ! OISD Big
@@ -198390,6 +198346,8 @@ wykop.pl$badfilter
 ||cduu2k.gow.englishwoodlands.co.uk^
 ! AdGuard DNS Filter
 ||cduxqw.afrika-safari.dk^
+! EasyList
+||cdvhamxszurvh.website^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||cdvnogrvt.com^
 ! AdGuard DNS Filter
@@ -199442,8 +199400,6 @@ wykop.pl$badfilter
 ||centimetresnappeddock.com^
 ! OISD Big
 ||centindicator.com^
-! OISD Big
-||centinelanalytica.com^
 ! AdGuard DNS Filter, OISD Big
 ||centipede.davimug.com^
 ! HaGeZi Normal
@@ -199488,8 +199444,6 @@ wykop.pl$badfilter
 ||centralbankofcoin.com^
 ! HaGeZi Normal, OISD Big
 ||centralcorona.com^
-! OISD Big
-||centraldasconsultasonline.space^
 ! HaGeZi Normal, OISD Big
 ||centraldc.net^
 ! HaGeZi Normal, OISD Big
@@ -199758,8 +199712,6 @@ wykop.pl$badfilter
 ||ceramalmapachmayweed.cfd^
 ! OISD Big
 ||ceramic-tile-floor.info^
-! OISD Big
-||ceramicasaosebastiao.com.br^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||ceramicturtleremnant.com^
 ! EasyList
@@ -200172,6 +200124,8 @@ wykop.pl$badfilter
 ||cesigarage.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||cesioussweats.cyou^
+! AdGuard DNS Filter, EasyList
+||cesiumcauld.com^
 ! HaGeZi Normal
 ||ceska-lekarna.com^
 ! HaGeZi Normal, OISD Big
@@ -202062,7 +202016,7 @@ wykop.pl$badfilter
 ||charvier-ophtalmo.fr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||charysicer.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||chase-acess.vercel.app^
 ! OISD Big
 ||chase-banking-service.theimblueprint.com^
@@ -202256,8 +202210,6 @@ wykop.pl$badfilter
 ||chatcore-whatsapp.com^
 ! uBO Badware
 ||chatcore-whatsapp.com^$doc
-! OISD Big
-||chatdigitalapp.com^
 ! HaGeZi Normal
 ||chatdlm.com^
 ! OISD Big
@@ -202564,6 +202516,8 @@ wykop.pl$badfilter
 ||chd93jds.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||chdelbdljersf.online^
+! OISD Big
+||chdelivero.com^
 ! HaGeZi Normal
 ||chdezxp.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -203674,8 +203628,6 @@ wykop.pl$badfilter
 ||chienvoyageur.fr^
 ! OISD Big
 ||chifocapital.com^
-! OISD Big
-||chigbw.cc^
 ! HaGeZi Normal
 ||chihiro-nostalgie-fr-cddc.at-o.net^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -206376,8 +206328,6 @@ wykop.pl$badfilter
 ||cizuso-kuyaxa.info^
 ! AdGuard DNS Filter, EasyPrivacy
 ||cizzvi.beldona.com^
-! OISD Big
-||cj-localfriend-travel.gitbook.io^
 ! AdGuard DNS Filter
 ||cj.alpinecompare.ch^
 ! Peter Lowe
@@ -206588,6 +206538,8 @@ wykop.pl$badfilter
 ||cjwyzhzjwmzmf.site^
 ! OISD Big
 ||cjxgcinln.firebaseapp.com^
+! EasyList
+||cjxojplbtcuro.online^
 ! HaGeZi Normal
 ||cjxomyilmv.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -206906,8 +206858,6 @@ wykop.pl$badfilter
 ||cl.ortho-healthy.com^
 ! AdGuard DNS Filter
 ||cl.orthohealthful.com^
-! OISD Big
-||cl.s13.exct.net^
 ! AdGuard DNS Filter, OISD Big
 ||cl.sexstories-all.com^
 ! OISD Big
@@ -207808,6 +207758,8 @@ wykop.pl$badfilter
 ||claude-exporter-license.nikogdanekupluslona.workers.dev^
 ! OISD Big
 ||claude-flare-verification.vercel.app^
+! OISD Big
+||claude-request.com^
 ! HaGeZi Normal
 ||claude-telemetry.ai.ssp.sonicwall.com^
 ! OISD Big
@@ -210327,8 +210279,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||clientengagement.ehpartners.com^
 ! OISD Big
-||clientes-banamex.webcindario.com^
-! OISD Big
 ||clientesbnc.onrender.com^
 ! HaGeZi Normal, OISD Big
 ||clientesservicios.com^
@@ -210484,8 +210434,6 @@ wykop.pl$badfilter
 ||clim-prodestock.fr^
 ! OISD Big
 ||climaoutletonline.fr^
-! OISD Big
-||climaself.com^
 ! Dan Pollock
 ||climate-actionpayment.com^
 ! OISD Big
@@ -215106,6 +215054,8 @@ wykop.pl$badfilter
 ||cohesive-beach-232417.wl.r.appspot.com^
 ! EasyPrivacy
 ||cohesive.actonservice.com^
+! AdGuard DNS Filter, EasyPrivacy
+||cohesivemind.com^
 ! AdGuard DNS Filter
 ||cohfp.chairish.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -218000,6 +217950,8 @@ wykop.pl$badfilter
 ||colludemonghol.qpon^
 ! OISD Big
 ||collwwigationmethodising.info^
+! EasyList
+||collybabowbentchumpy.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||collyreliner.com^
 ! HaGeZi Normal, OISD Big
@@ -218422,8 +218374,6 @@ wykop.pl$badfilter
 ||combsortiverebeck.cfd^
 ! HaGeZi Normal, OISD Big
 ||combustiblestarkjerk.com^
-! OISD Big
-||comcact.weebly.com^
 ! OISD Big
 ||comcast-3-2.vercel.app^
 ! OISD Big
@@ -218856,8 +218806,6 @@ wykop.pl$badfilter
 ||commonwealthgroovemadam.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||commonwealthproficient.com^
-! OISD Big
-||commrcssasvhv.weebly.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||comms.adss.com^
 ! EasyPrivacy, HaGeZi Normal, OISD Big
@@ -219124,7 +219072,7 @@ wykop.pl$badfilter
 ||commutofin.com^
 ! OISD Big
 ||commutotrade.com^
-! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
+! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||commzen.com^
 ! OISD Big
 ||comnocoai.com^
@@ -219682,6 +219630,8 @@ wykop.pl$badfilter
 ||comviewcorp.actonservice.com^
 ! OISD Big
 ||comxast.weebly.com^
+! OISD Big
+||con-reserva-id.com^
 ! Dan Pollock
 ||con-trnroayl.online^
 ! AdGuard DNS Filter
@@ -220630,6 +220580,8 @@ wykop.pl$badfilter
 ||connect-bridge-en.hashnode.dev^
 ! HaGeZi Normal, OISD Big
 ||connect-captcha.pages.dev^
+! OISD Big
+||connect-check.vercel.app^
 ! HaGeZi Normal
 ||connect-dre.hispace.hicloud.com^
 ! HaGeZi Normal
@@ -221644,7 +221596,7 @@ wykop.pl$badfilter
 ||consent.nitrocnct.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||consent.online.paodeacucar.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||consent.orange.fr^
 ! OISD Big
 ||consent.podplay.com^
@@ -222418,6 +222370,8 @@ wykop.pl$badfilter
 ||content-square.net^$third-party
 ! AdAway, OISD Big
 ||content-thumbnail.cxpublic.com^
+! OISD Big
+||content-use27.padlet.cc^
 ! uBO Badware
 ||content-voilation-$doc
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -223030,8 +222984,6 @@ wykop.pl$badfilter
 ||contrarymeeting.com^
 ! OISD Big
 ||contratclairsystem.shop^
-! OISD Big
-||contration.freehosting.dev^
 ! OISD Big
 ||contribuinte-detranes.vercel.app^
 ! HaGeZi Normal, OISD Big
@@ -224216,8 +224168,6 @@ wykop.pl$badfilter
 ||copitinamon.com^
 ! OISD Big
 ||copium.org^
-! OISD Big
-||coplohty.freehosting.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||copm.mayflower.de^
 ! OISD Big
@@ -224282,6 +224232,8 @@ wykop.pl$badfilter
 ||copy-mastery.com^
 ! OISD Big
 ||copy.social^
+! OISD Big
+||copyalgo.digital^
 ! OISD Big
 ||copyalgo.shop^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big, Peter Lowe
@@ -232303,6 +232255,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||cronetrium-system.digital^
 ! OISD Big
+||cronetrium-tech.com^
+! OISD Big
 ||cronetrium.net^
 ! OISD Big
 ||cronetriumplatform.com^
@@ -233004,6 +232958,8 @@ wykop.pl$badfilter
 ||crykue.muckbootcompany.co.uk^
 ! OISD Big
 ||crylef.click^
+! OISD Big
+||cryndorwave.com^
 ! OISD Big
 ||cryntamax-3.com^
 ! OISD Big
@@ -234128,8 +234084,6 @@ wykop.pl$badfilter
 ||cshog.casio.com^
 ! HaGeZi Normal, OISD Big
 ||csht.ru^
-! OISD Big
-||cshuazi.com^
 ! HaGeZi Normal
 ||csi-stock-analytics-dev.codelayer.io^
 ! EasyPrivacy
@@ -235533,8 +235487,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||cuentaalertaa.blogspot.com^
 ! OISD Big
-||cuentajamarcom-pagos-colombia.vercel.app^
-! OISD Big
 ||cuentavala.com^
 ! AdGuard DNS Filter
 ||cueohf.125attitude.com^
@@ -235698,6 +235650,8 @@ wykop.pl$badfilter
 ||cugpt.com^
 ! HaGeZi Normal, OISD Big
 ||cugq.com^
+! EasyList
+||cuhafanidqkzz.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||cuhtgextakvil.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -235754,6 +235708,8 @@ wykop.pl$badfilter
 ||cukierniasowa.com.pl^
 ! Dan Pollock
 ||cukierniatylczynscy.lh.pl^
+! OISD Big
+||cukoinlognn.gitbook.io^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||cukpfmeuozyow.site^
 ! HaGeZi Normal, OISD Big
@@ -235952,6 +235908,8 @@ wykop.pl$badfilter
 ||cumc-hmb.com^
 ! HaGeZi Normal, OISD Big
 ||cumcrazedcoeds.com^
+! OISD Big
+||cumeprosperalvo.pro^
 ! OISD Big
 ||cumetradebitgpt-ai.com^
 ! OISD Big
@@ -238454,8 +238412,6 @@ wykop.pl$badfilter
 ||cyprien.goatcounter.com^
 ! OISD Big
 ||cypril.com^
-! OISD Big
-||cyprucacsirerisnor.weebly.com^
 ! HaGeZi Normal, OISD Big
 ||cyprusrentalvilla.co.uk^
 ! OISD Big
@@ -238720,8 +238676,6 @@ wykop.pl$badfilter
 ||czarishtampans.com^
 ! OISD Big
 ||czarmilosci.pl^
-! OISD Big
-||czarnetvhd4k.pl^
 ! OISD Big
 ||czarownica-online-pl.5v.pl^
 ! OISD Big
@@ -245516,8 +245470,6 @@ wykop.pl$badfilter
 ||dailyprizehub.com^$all
 ! HaGeZi Normal
 ||dailypromotion.biz^
-! OISD Big
-||dailyritual.discount-eur.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||dailyrumor-jp.co.in^
 ! HaGeZi Normal
@@ -261668,6 +261620,8 @@ wykop.pl$badfilter
 ||davyselect.solutions^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dawac.com^
+! OISD Big
+||dawad.sbs^
 ! HaGeZi Normal
 ||dawahandel.de^
 ! EasyList
@@ -261901,7 +261855,7 @@ wykop.pl$badfilter
 ! OISD Big
 ||dazhonghua.cn^
 ! OISD Big
-||dazkelo-vurmavi-cu19.pages.dev^
+||dazkari-mavluko-velzelo.pages.dev^
 ! OISD Big
 ||dazkori.shop^
 ! OISD Big
@@ -261922,8 +261876,6 @@ wykop.pl$badfilter
 ||daznpfkkuujek.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dazu57wmpm14b.cloudfront.net^
-! OISD Big
-||dazvani-kelmuro-cu20.pages.dev^
 ! OISD Big
 ||dazvoro.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -262640,6 +262592,8 @@ wykop.pl$badfilter
 ||dcfjbeg.uspixget.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dcfnihzg81pa.com^
+! AdGuard DNS Filter, EasyList
+||dcfpwralvayak.website^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||dcfxk68sp2.com^
 ! OISD Big
@@ -264078,6 +264032,8 @@ wykop.pl$badfilter
 ||debutknee.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||debutpoignantsudden.com^
+! AdGuard DNS Filter, EasyList
+||dec494a96a.com^
 ! HaGeZi Normal, OISD Big
 ||decacopy.com^
 ! HaGeZi Normal
@@ -265923,13 +265879,9 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||dellveroo.fr^
 ! OISD Big
-||delmari-zurkelo-cu19.pages.dev^
-! OISD Big
 ||delmoravantelio.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||delmovip.com^
-! OISD Big
-||delmuko-zavkari-cu19.pages.dev^
 ! HaGeZi Normal
 ||delo-teh.ru^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -266338,8 +266290,6 @@ wykop.pl$badfilter
 ||demkc32bq01ah.cloudfront.net^
 ! HaGeZi Normal
 ||demo-analytic.jumpupfest.ch^
-! OISD Big
-||demo-bzq.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||demo-casino.fr^
 ! AdGuard DNS Filter
@@ -267585,6 +267535,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||desktopcorreoshowcase.net.mydays.de^
 ! OISD Big
+||desktopro.freehosting.dev^
+! OISD Big
 ||desktp-livelegg.wixstudio.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||deskunfortunate.com^
@@ -267628,8 +267580,6 @@ wykop.pl$badfilter
 ||desportivo-sk-server-side-tagging-6mdi5zbmba-lm.a.run.app^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||despoteavesdropblazing.com^
-! OISD Big
-||desptitod.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||desrypalqovrc.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -267708,6 +267658,8 @@ wykop.pl$badfilter
 ||destrave.bonzaki.com.br^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||destroyedspear.com^
+! OISD Big
+||destroyerrobke.github.io^
 ! OISD Big
 ||destroykitchen.net^
 ! OISD Big
@@ -268234,6 +268186,8 @@ wykop.pl$badfilter
 ||dev-bhdseguremain.pantheonsite.io^
 ! EasyPrivacy
 ||dev-business.stc.com.sa^
+! OISD Big
+||dev-c2.lnc-live.com^
 ! AdGuard DNS Filter
 ||dev-careers-1.0tfsd2rwwu3xjstb.edge41.testandtarget.omniture.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -269504,6 +269458,8 @@ wykop.pl$badfilter
 ||dfw.bakerbrothersplumbing.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dfwbfr2blhmr5.cloudfront.net^
+! EasyList
+||dfwortqfzbrxb.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dfwp6qatulz0p.cloudfront.net^
 ! OISD Big
@@ -272490,6 +272446,8 @@ wykop.pl$badfilter
 ||diminishfearsomecivilian.com^
 ! HaGeZi Normal, OISD Big
 ||diminutionhealingsoviet.com^
+! AdGuard DNS Filter, EasyList
+||dimissgangan.com^
 ! OISD Big
 ||dimitriv.duckdns.org^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -272622,8 +272580,6 @@ wykop.pl$badfilter
 ||dinepalli.com^
 ! OISD Big
 ||diner-tag-thermos.ngrok-free.dev^
-! OISD Big
-||dinerclub-ec.webcindario.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dinernicknamestopwatch.com^
 ! OISD Big
@@ -273876,6 +273832,8 @@ wykop.pl$badfilter
 ||discount-autosport.fr^
 ! HaGeZi Normal
 ||discount-baustoff.de^
+! OISD Big
+||discount-eur.com^
 ! HaGeZi Normal
 ||discount-lightingshop.com^
 ! OISD Big
@@ -275484,6 +275442,8 @@ wykop.pl$badfilter
 ||dk11863350763.activehosted.com^
 ! OISD Big
 ||dk11863356269.activehosted.com^
+! OISD Big
+||dk26281fk.sbs^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||dk45agakx3yfl.cloudfront.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -277901,6 +277861,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||documentstock.com^
 ! OISD Big
+||documentviewonline.com^
+! OISD Big
 ||documentyx.com^
 ! OISD Big
 ||documentz.vercel.app^
@@ -277942,6 +277904,8 @@ wykop.pl$badfilter
 ||docuviewse.com^
 ! OISD Big
 ||docviewprocess.bplaced.net^
+! OISD Big
+||docx.amplify.app^
 ! HaGeZi Normal, OISD Big
 ||docxreview.myportfolio.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -278120,6 +278084,8 @@ wykop.pl$badfilter
 ||doggymanpower.com^
 ! OISD Big
 ||doggyumunwa.ddns.net^
+! AdGuard DNS Filter, EasyPrivacy
+||doghunter.net^
 ! HaGeZi Normal
 ||dogiweb.webnode.it^
 ! OISD Big
@@ -278338,6 +278304,8 @@ wykop.pl$badfilter
 ||dolcenord.com^
 ! AdGuard DNS Filter
 ||dolcevivere.tlingos.com^
+! OISD Big
+||dolcishamr.casa^
 ! OISD Big
 ||dole-co.uk^
 ! HaGeZi Normal
@@ -278694,8 +278662,6 @@ wykop.pl$badfilter
 ||domappcheckomeg23.firebaseapp.com^
 ! OISD Big
 ||domappcheckomeg23.web.app^
-! OISD Big
-||domappcheckomeg24.web.app^
 ! OISD Big
 ||domappcheckomeg27.web.app^
 ! OISD Big
@@ -279713,9 +279679,11 @@ wykop.pl$badfilter
 ! OISD Big
 ||dorivoinvestment.live^
 ! OISD Big
-||dorkavi-velnari-cu19.pages.dev^
+||dorkari-zulkelo-kervzani.pages.dev^
 ! OISD Big
-||dorkelo-vazmuri-cu19.pages.dev^
+||dorkelo-mavzuko-velzari.pages.dev^
+! OISD Big
+||dorkelo-velkari-kavzani.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dorkexspffjmk.online^
 ! HaGeZi Normal, OISD Big
@@ -279732,10 +279700,6 @@ wykop.pl$badfilter
 ||dorktrack.com^
 ! OISD Big
 ||dorkumi.shop^
-! OISD Big
-||dorkumo-velzari-cu19.pages.dev^
-! OISD Big
-||dorkumo-zavlani-cu19.pages.dev^
 ! AdGuard DNS Filter
 ||dorli.thehealthclique.co^
 ! OISD Big
@@ -280102,6 +280066,8 @@ wykop.pl$badfilter
 ||dottiea.shop^
 ! HaGeZi Normal, OISD Big
 ||dottilyjerky.com^
+! AdGuard DNS Filter, EasyList
+||dottlergweducs.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||dottlesraggyabitibi.qpon^
 ! EasyPrivacy
@@ -281438,6 +281404,8 @@ wykop.pl$badfilter
 ||dqefxd.kaigoworker.jp^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||dqeiwvlkvdqrdg.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||dqeoclposlaqr.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dqeozccymwpqw.online^
 ! AdGuard DNS Filter
@@ -281446,6 +281414,8 @@ wykop.pl$badfilter
 ||dqfpdnskrwx.com^
 ! AdGuard DNS Filter
 ||dqfre.helloadorn.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||dqgbdsnezxfaq.site^
 ! AdGuard DNS Filter
 ||dqgcbjxw.relazionisane.net^
 ! AdGuard DNS Filter
@@ -282916,8 +282886,6 @@ wykop.pl$badfilter
 ||drmgsqxgfhgtf.website^
 ! AdGuard DNS Filter
 ||drmjwmkg.salonpro.lt^
-! OISD Big
-||drmk16uy-stbteni-pqrvbzzv-np71hkj9.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||drmmc.edu.bd^
 ! OISD Big
@@ -284880,6 +284848,8 @@ wykop.pl$badfilter
 ||dsygrxfwrlatx.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dsyhha.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||dsyloljtpfhsj.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dsyqua.com^
 ! AdGuard DNS Filter
@@ -285392,8 +285362,6 @@ wykop.pl$badfilter
 ||dtgul.bugmd.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dtgwcj.com^
-! OISD Big
-||dthf2xbyyp-am7j39w-8981575999-rgxsjuqdr.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dthfwbykakuby.online^
 ! AdGuard DNS Filter
@@ -286574,7 +286542,7 @@ wykop.pl$badfilter
 ||duplichecker.com/qari/$image,1p
 ! AdGuard DNS Filter
 ||dupocktb.hotelzinhodafran.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||duppabergall.com^
 ! OISD Big
 ||dupqeli.shop^
@@ -287138,6 +287106,8 @@ wykop.pl$badfilter
 ||dvw22rk.c2dat.shop^
 ! AdGuard DNS Filter
 ||dvwkvo.atmarktrade.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||dvwotgehcmhei.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dvwovxmqzrnsb.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -288752,6 +288722,8 @@ wykop.pl$badfilter
 ||dzbuad.dr505.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||dzbxzjxlmqdom.website^
+! AdGuard DNS Filter, EasyList
+||dzcjsgiopgmic.site^
 ! HaGeZi Normal, OISD Big
 ||dzcx04lyk9hjp.cloudfront.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -289896,6 +289868,8 @@ wykop.pl$badfilter
 ||e10.verticurl.com^
 ! HaGeZi Normal
 ||e10666p.e1066633be8da64fd31af472a09259546051cee1.com^
+! OISD Big
+||e12zto4w7-absqmpt-bjcexfg-823692142.pages.dev^
 ! AdAway
 ||e1345286.api.splkmobile.com^
 ! OISD Big
@@ -290238,8 +290212,12 @@ wykop.pl$badfilter
 ||e7d6055ce047.godaddysites.com^
 ! OISD Big
 ||e7f86e3a-8d09-4ac9-90c8-442998a6d84f.apikuaishou.com^
+! AdGuard DNS Filter, EasyList
+||e7mbjepw1guexoit.rest^
 ! OISD Big
 ||e7n02.codesandbox.io^
+! AdGuard DNS Filter, EasyList
+||e7wytlnrw4fycipipcmt1z6i.rest^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||e7x2ccuv9.com^
 ! HaGeZi Normal
@@ -291610,6 +291588,8 @@ wykop.pl$badfilter
 ||eauspauld.qpon^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||eauvvknrrdvxv.space^
+! AdGuard DNS Filter, EasyList
+||eauwfbbobrpze.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||eavesdropbogusye.com^
 ! HaGeZi Normal, OISD Big
@@ -293004,6 +292984,8 @@ wykop.pl$badfilter
 ||ecohabitsy.com^
 ! HaGeZi Normal
 ||ecoimpactpro.com^
+! OISD Big
+||ecoin.sg^
 ! HaGeZi Normal, OISD Big
 ||ecole-centrale-toulouse.fr^
 ! OISD Big
@@ -294856,7 +294838,7 @@ wykop.pl$badfilter
 ||educationalroot.com^
 ! OISD Big
 ||educationalsquirt.com^
-! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
+! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||educationbyte.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||educationcar.com^
@@ -295110,7 +295092,7 @@ wykop.pl$badfilter
 ||ee.hl.cn^
 ! EasyPrivacy
 ||ee.impactextend.dk^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||ee.kobotoolbox.org^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||ee.nukido.net^
@@ -295617,6 +295599,8 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||effedupmovie.com^
 ! OISD Big
+||effemminuz.casa^
+! OISD Big
 ||effers.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||effervescentcoral.com^
@@ -295758,6 +295742,8 @@ wykop.pl$badfilter
 ||efji4wl5ouowgv1r.cfd^
 ! AdGuard DNS Filter
 ||efjsvt.patyka.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||efjxaystvdybe.site^
 ! OISD Big
 ||eflanalytic.akbank.com^
 ! AdGuard DNS Filter
@@ -296156,6 +296142,8 @@ wykop.pl$badfilter
 ||egt091102207euc.click^
 ! AdGuard DNS Filter
 ||egtpf.freshcleantees.com^
+! EasyList
+||egtzswjubrtks.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||eguegbovignqw.site^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -303809,6 +303797,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||enterthesearch.com^
 ! OISD Big
+||enterwickbot.click^
+! OISD Big
 ||enthalpiezzs.info^
 ! EasyPrivacy, HaGeZi Normal
 ||enthusiastgaming.net^
@@ -304040,8 +304030,6 @@ wykop.pl$badfilter
 ||envistaplatform-soft-com.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||envlepcmsvhww.online^
-! OISD Big
-||envoi-retrait-confirmation-filiale.bolt.host^
 ! HaGeZi Normal, OISD Big
 ||envoi24pros.fr^
 ! OISD Big
@@ -304335,8 +304323,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||eorkmgovqyswa.website^
 ! OISD Big
-||eorpgsf.freehosting.dev^
-! OISD Big
 ||eos-token.org^
 ! OISD Big
 ||eos.ac^
@@ -304400,6 +304386,8 @@ wykop.pl$badfilter
 ||epac.to^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||epacash.com^
+! AdGuard DNS Filter, EasyList
+||epactpsf.com^
 ! AdGuard DNS Filter
 ||epaej.cortazu.com^
 ! HaGeZi Normal
@@ -304560,8 +304548,6 @@ wykop.pl$badfilter
 ||epfbzwz7ni.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||epfpjvxydyxux.website^
-! OISD Big
-||epgcoagmm-41964497-0zxy53jfps-915821133.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||epglwmppludtu.online^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -305814,6 +305800,8 @@ wykop.pl$badfilter
 ||eriegentsfse.info^
 ! OISD Big
 ||erieparoofers.net^
+! OISD Big
+||erigoing.freehosting.dev^
 ! HaGeZi Normal
 ||erigwn-cdn-settings.appsflyersdk.com^
 ! HaGeZi Normal
@@ -306920,8 +306908,6 @@ wykop.pl$badfilter
 ||espace-foot.fr^
 ! OISD Big
 ||espace-fr05.com^
-! OISD Big
-||espace-fr06.com^
 ! OISD Big
 ||espace-infodhl.fr^
 ! HaGeZi Normal, OISD Big
@@ -308420,6 +308406,8 @@ wykop.pl$badfilter
 ||etpay.edge41.testandtarget.omniture.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||etphoneme.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||etpnxjtrcieqi.site^
 ! EasyPrivacy
 ||etppmr.luko.eu^
 ! AdGuard DNS Filter
@@ -309964,6 +309952,8 @@ wykop.pl$badfilter
 ||ev1w0k-launches.appsflyersdk.com^
 ! AdGuard DNS Filter
 ||ev2.api.bdg.com^
+! EasyList
+||ev486yv9hgp1zxlt9lnlngwiypy69w.rest^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||eva-ad.24hstatic.com^
 ! AdGuard DNS Filter
@@ -312028,6 +312018,8 @@ wykop.pl$badfilter
 ||evmaff.trotec.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||evmdamxavzsgk.website^
+! OISD Big
+||evmi-paslaugos.lat^
 ! AdGuard DNS Filter
 ||evmua.getlumineye.com^
 ! OISD Big
@@ -315183,6 +315175,8 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||eze99.me^
 ! OISD Big
+||ezebra-rabat.shop^
+! OISD Big
 ||ezebra.clearanceon.shop^
 ! OISD Big
 ||ezebra.click^
@@ -315568,8 +315562,6 @@ wykop.pl$badfilter
 ||f.defenseunicorns.com^
 ! uBO Badware
 ||f.digital-*.com/igit/$doc
-! OISD Big
-||f.digital-sending.com^
 ! AdGuard DNS Filter, OISD Big
 ||f.dubaicarindex.com^
 ! EasyPrivacy
@@ -316172,7 +316164,7 @@ wykop.pl$badfilter
 ||f96296390e.553bce7071.com^
 ! AdGuard DNS Filter
 ||f97da2f102.6af88b680f.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||f98ev79e6f5gtx54gl.rest^
 ! HaGeZi Normal
 ||f9aa3ceb-qaud3usr.cname.ebis.ne.jp^
@@ -316489,6 +316481,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||facebook-case-business.com^
 ! OISD Big
+||facebook-clone-three-chi.vercel.app^
+! OISD Big
 ||facebook-color.5v.pl^
 ! OISD Big
 ||facebook-com-pl-profil.7m.pl^
@@ -316500,8 +316494,6 @@ wykop.pl$badfilter
 ||facebook-community-standards.com^
 ! Dan Pollock
 ||facebook-drm-server3.com^
-! OISD Big
-||facebook-login-center.vercel.app^
 ! OISD Big
 ||facebook-login-secured.online^
 ! OISD Big
@@ -316852,8 +316844,6 @@ wykop.pl$badfilter
 ||facilisoft.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||facilitatebreakfast.com^
-! OISD Big
-||faciliteagora.vercel.app^
 ! AdGuard DNS Filter
 ||facilities.ubm-events.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -317834,6 +317824,8 @@ wykop.pl$badfilter
 ||falkiron.shop^
 ! OISD Big
 ||falkkapitnas.net^
+! AdGuard DNS Filter, EasyList
+||falklinon.com^
 ! OISD Big
 ||falkoreniq.info^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -320982,6 +320974,8 @@ wykop.pl$badfilter
 ||fdcgobvx.searchmind.dk^
 ! AdGuard DNS Filter
 ||fdchhx.medipeel.co.kr^
+! AdGuard DNS Filter, EasyList, OISD Big
+||fddjjtmhcnwsi.space^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||fddmimp37.com^
 ! OISD Big
@@ -321138,6 +321132,8 @@ wykop.pl$badfilter
 ||fdxm0h-launches.appsflyersdk.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||fdxtbs.meeters.org^
+! EasyList
+||fdyiuhecaqxzg.site^
 ! OISD Big
 ||fdylkrdy.com^
 ! AdGuard DNS Filter
@@ -322350,6 +322346,8 @@ wykop.pl$badfilter
 ||ferlagimo.com^
 ! HaGeZi Normal
 ||ferlinwaffen.com^
+! OISD Big
+||ferm-deeliendom.club^
 ! OISD Big
 ||ferm-deeliendom.org^
 ! OISD Big
@@ -323568,8 +323566,6 @@ wykop.pl$badfilter
 ||fgpgwgrbsdprq.site^
 ! OISD Big
 ||fgphhwnd.shop^
-! OISD Big
-||fgprcrfko-0t03us7y79-1326442-fioadzy.pages.dev^
 ! AdGuard DNS Filter
 ||fgqcg.promixx.com^
 ! HaGeZi Normal
@@ -323614,6 +323610,8 @@ wykop.pl$badfilter
 ||fgujp.whataroom.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||fgupjlgtehnpp.space^
+! AdGuard DNS Filter, EasyList
+||fguujydtuygbs.website^
 ! AdGuard DNS Filter
 ||fgvdd.nectarsleep.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -323832,6 +323830,8 @@ wykop.pl$badfilter
 ||fhvmf.apmex.com^
 ! AdGuard DNS Filter
 ||fhwnmuoe.danskehospitalsklovne.dk^
+! AdGuard DNS Filter, EasyList, OISD Big
+||fhwtqmkkxqxfq.online^
 ! OISD Big
 ||fhx7gt.jrik.perforationmachinery.co.uk^
 ! OISD Big
@@ -326257,6 +326257,8 @@ wykop.pl$badfilter
 ! Dan Pollock
 ||finance-offer.com^
 ! OISD Big
+||finance-profit-bot-ai.net^
+! OISD Big
 ||finance-program.com^
 ! OISD Big
 ||finance-tipps.com^
@@ -327015,6 +327017,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||finelo-app.com^
 ! OISD Big
+||finelo-platform.com^
+! OISD Big
 ||fineloai-digital.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||finelotus.com^
@@ -327146,6 +327150,8 @@ wykop.pl$badfilter
 ||finharborika.info^
 ! OISD Big
 ||finhartenox.com^
+! OISD Big
+||finhyer.freehosting.dev^
 ! OISD Big
 ||fininvest-popolare.net^
 ! OISD Big
@@ -327382,6 +327388,8 @@ wykop.pl$badfilter
 ||finorimex.digital^
 ! OISD Big
 ||finorix-gptsoftware.digital^
+! OISD Big
+||finorixgptsolution.com^
 ! OISD Big
 ||finorixgpttech.com^
 ! OISD Big
@@ -328802,6 +328810,8 @@ wykop.pl$badfilter
 ||fitstravel.com^
 ! OISD Big
 ||fittestethffological.info^
+! AdGuard DNS Filter, EasyList
+||fittilyascentsnaukrar.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||fitting-value.pro^
 ! HaGeZi Normal
@@ -329590,7 +329600,7 @@ wykop.pl$badfilter
 ||flags.es^
 ! EasyPrivacy
 ||flags.es^$third-party
-! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal
+! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||flagsflyforever.com^
 ! HaGeZi Normal
 ||flagshipism.com^
@@ -333099,8 +333109,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||football.zp.ua^
 ! OISD Big
-||footballcomadderweb29.weebly.com^
-! OISD Big
 ||footballflags.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||footballmedal.com^
@@ -333194,6 +333202,8 @@ wykop.pl$badfilter
 ||foozrrli.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||fopduzolpqdue.space^
+! OISD Big
+||fopgkhelp.freehosting.dev^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||fopkit.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -334169,8 +334179,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||formulario-digital-aokm-2026.cr-web.workers.dev^
 ! OISD Big
-||formulario-tenda-casadio.vercel.app^
-! OISD Big
 ||formulary.dev^
 ! OISD Big
 ||formularzrejestracyjny.shop^
@@ -334890,6 +334898,8 @@ wykop.pl$badfilter
 ||foselpidas.com^
 ! HaGeZi Normal, OISD Big
 ||fosight.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||fosjbopwndlgd.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||foskbohuqbwbe.site^
 ! HaGeZi Normal, OISD Big
@@ -336638,8 +336648,6 @@ wykop.pl$badfilter
 ||fr-divaspin.fr^
 ! OISD Big
 ||fr-dragonia.fr^
-! OISD Big
-||fr-empty-voice-330d.2415054122105.workers.dev^
 ! HaGeZi Normal, OISD Big
 ||fr-ethamg.fr^
 ! OISD Big
@@ -337892,8 +337900,6 @@ wykop.pl$badfilter
 ||free-4paid.com^
 ! OISD Big
 ||free-5285816.webadorsite.com^
-! OISD Big
-||free-5453212.webadorsite.com^
 ! HaGeZi Normal, OISD Big
 ||free-5493597.webadorsite.com^
 ! OISD Big
@@ -341347,8 +341353,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||fukuoku.intelskiing.com^
 ! OISD Big
-||fukuoku.siweisubo.com^
-! OISD Big
 ||fukuoku.xianfeishu.com^
 ! OISD Big
 ||fukuoku.yyxhospital.com^
@@ -342416,8 +342420,6 @@ wykop.pl$badfilter
 ||fuskcituainlaw.cyou^
 ! OISD Big
 ||fuskphti.shop^
-! OISD Big
-||fuso-0.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||fusoidactuate.com^
 ! HaGeZi Normal, OISD Big
@@ -342754,6 +342756,8 @@ wykop.pl$badfilter
 ||fuyviz.com^
 ! AdGuard DNS Filter
 ||fuzaeg.secretcollagen.com^
+! OISD Big
+||fuzavel.sbs^
 ! OISD Big
 ||fuzawin.com^
 ! AdAway
@@ -343580,6 +343584,8 @@ wykop.pl$badfilter
 ||fyroza.digital^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||fyrsbckgi-c.global.ssl.fastly.net^
+! OISD Big
+||fyrtarnafkastora.net^
 ! HaGeZi Normal, OISD Big
 ||fyrtheupwyj.firebaseapp.com^
 ! OISD Big
@@ -344518,8 +344524,6 @@ wykop.pl$badfilter
 ||g4va.kdcad.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||g4z8712756.com^
-! OISD Big
-||g5.lu^
 ! HaGeZi Normal
 ||g501.kangasniemenlehti.fi^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -345404,6 +345408,8 @@ wykop.pl$badfilter
 ||gainmoneyfast.com^$third-party
 ! OISD Big
 ||gainocapestre.com^
+! OISD Big
+||gainor-capestre-ai.net^
 ! OISD Big
 ||gainorcapestre-ai.com^
 ! OISD Big
@@ -349919,8 +349925,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||gemini-app.click^
 ! OISD Big
-||gemini-exchanxe.gitbook.io^
-! OISD Big
 ||gemini-horoscope-astrologer.business.site^
 ! OISD Big
 ||gemini-usa.com^
@@ -351042,6 +351046,8 @@ wykop.pl$badfilter
 ||geralovod.link^
 ! OISD Big
 ||gerancedirect.fr^
+! OISD Big
+||geranexnode.net^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||geranium35.top^
 ! OISD Big
@@ -351102,8 +351108,6 @@ wykop.pl$badfilter
 ||gerente-chatempresa.app^
 ! OISD Big
 ||gerente.isentapj.digital^
-! OISD Big
-||gerer-prime-video.kimi.page^
 ! HaGeZi Normal, OISD Big
 ||gerhard-tremmel.de^
 ! OISD Big
@@ -353886,8 +353890,6 @@ wykop.pl$badfilter
 ||ghghgf.xuexiwa.com^
 ! OISD Big
 ||ghghghghghass123123123.start.page^
-! OISD Big
-||ghgjt.jimdofree.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ghgsdzfzzunmb.online^
 ! OISD Big
@@ -354260,6 +354262,8 @@ wykop.pl$badfilter
 ||giaohangtietkiemvn.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||giaolrkihpcit.site^
+! OISD Big
+||giaopc.com^
 ! AdGuard DNS Filter
 ||giaothuongvietnhat.org^
 ! OISD Big
@@ -355020,6 +355024,8 @@ wykop.pl$badfilter
 ||girasorteoficial.vercel.app^
 ! OISD Big
 ||girault.urge5783404.pro^
+! OISD Big
+||giravcomba.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||girbarosella.cfd^
 ! HaGeZi Normal, OISD Big
@@ -355134,6 +355140,8 @@ wykop.pl$badfilter
 ||gistbecause.com^
 ! OISD Big
 ||gistgithub.live^
+! OISD Big
+||gisthuber.freehosting.dev^
 ! OISD Big
 ||gistresolve.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -357406,6 +357414,8 @@ wykop.pl$badfilter
 ||glunet.shop^
 ! OISD Big
 ||gluntaro.net^
+! OISD Big
+||gluouudej-7766132739-xgvqvv25t-l5isnggjh.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||gluphordoweb.net^
 ! OISD Big
@@ -357520,6 +357530,8 @@ wykop.pl$badfilter
 ||glxta.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||glxtest.site^
+! AdGuard DNS Filter, EasyList
+||glycansanticuspappies.cfd^
 ! OISD Big
 ||glycobalance.click^
 ! OISD Big
@@ -357642,6 +357654,8 @@ wykop.pl$badfilter
 ||gmboree.com^
 ! OISD Big, uBO Badware
 ||gmboxx.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||gmbyplzrbpsii.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||gmbzzbmqjeitv.website^
 ! AdGuard DNS Filter
@@ -361534,6 +361548,8 @@ wykop.pl$badfilter
 ||goingsimmerfear.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||goingtabific.com^
+! OISD Big
+||goingtoer.freehosting.dev^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||goingup.com^
 ! EasyPrivacy
@@ -364899,6 +364915,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||gpt-invest.live^
 ! OISD Big
+||gpt-protocol.pro^
+! OISD Big
 ||gpt-trade-global.com^
 ! OISD Big
 ||gpt-trade.digital^
@@ -366991,9 +367009,13 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||gridder.co^
 ! EasyList
+||gridinsoft.com/assets/*/report-entry.js
+! EasyList
 ||gridinsoft.com/assets/js/report-ad-frequency.js
 ! EasyList
 ||gridinsoft.com/assets/js/report-ads.js
+! EasyList
+||gridinsoft.com/assets/js/trojan-scanner-report-banner.js
 ! HaGeZi Normal, OISD Big
 ||gridiogrid.com^
 ! OISD Big
@@ -383588,6 +383610,8 @@ wykop.pl$badfilter
 ||gtoeru-cdn-settings.appsflyersdk.com^
 ! HaGeZi Normal
 ||gtoeru-launches.appsflyersdk.com^
+! EasyList
+||gtofxpyziicet.online^
 ! AdGuard DNS Filter
 ||gtoksm.fennec.co.kr^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -383978,8 +384002,6 @@ wykop.pl$badfilter
 ||guassi.com^
 ! OISD Big
 ||guatafac.org^
-! OISD Big
-||guatarcreativityblocksnod.pages.dev^
 ! AdGuard DNS Filter
 ||guate.tiendaalasexpress.com^
 ! OISD Big
@@ -386795,8 +386817,6 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||h79xho6zgijze24hv94.cyou^
 ! OISD Big
-||h7e4m-2sq-5511-9xy3q-12122026-aa.pages.dev^
-! OISD Big
 ||h7fohw.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||h7fz84h7m2wmign5.cfd^
@@ -387524,8 +387544,6 @@ wykop.pl$badfilter
 ||haiwnagsapp.com^
 ! OISD Big
 ||haizhangs.com^
-! OISD Big
-||haizhiweisz.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hajiawakens.com^
 ! OISD Big
@@ -388222,7 +388240,7 @@ wykop.pl$badfilter
 ||handy-tab.com^
 ! AdGuard DNS Filter
 ||handy.starmobile.de^
-! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
+! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||handyalloy.info^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||handybottle.com^
@@ -389408,8 +389426,6 @@ wykop.pl$badfilter
 ||hashtechlimited.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hashtloftman.com^
-! OISD Big
-||hashvault.pro^
 ! EasyPrivacy
 ||hashvault.pro^$third-party
 ! OISD Big
@@ -389828,8 +389844,6 @@ wykop.pl$badfilter
 ||havamedia.net^
 ! OISD Big
 ||havan-capital.org^
-! OISD Big
-||havan-com-br.vercel.app^
 ! OISD Big
 ||havan-investimentos-sa.pro^
 ! OISD Big
@@ -391046,6 +391060,8 @@ wykop.pl$badfilter
 ||hdfrhnozpxpuf.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||hdfspnhjnjaf.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||hdfuzcftklilf.online^
 ! OISD Big
 ||hdgfhfhgkfhfuif.weebly.com^
 ! HaGeZi Normal
@@ -391268,6 +391284,8 @@ wykop.pl$badfilter
 ||hdwzzw53u0c6kg7v.s3.ap-south-1.amazonaws.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||hdxdhu.zumnorde.de^
+! OISD Big
+||hdxmc.pl^
 ! HaGeZi Normal, OISD Big
 ||hdxxpp.com^
 ! HaGeZi Normal, OISD Big
@@ -391318,7 +391336,7 @@ wykop.pl$badfilter
 ||headbidder.net^
 ! EasyList
 ||headbidder.net^$third-party
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||headbots.team^
 ! OISD Big
 ||headbreakingnews.com^
@@ -392921,8 +392939,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||help-base-start-sso.typedream.app^
 ! OISD Big
-||help-center.cv^
-! OISD Big
 ||help-contact-757643.vercel.app^
 ! HaGeZi Normal, OISD Big
 ||help-desk-number.com^
@@ -393211,6 +393227,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||helppolava.com^
 ! OISD Big
+||helprecoverydesk.my^
+! OISD Big
 ||helps-business.pages.dev^
 ! OISD Big
 ||helps-businesscenters.pages.dev^
@@ -393258,8 +393276,6 @@ wykop.pl$badfilter
 ||helqavero.shop^
 ! OISD Big
 ||helrantaholm.digital^
-! OISD Big
-||helsan.com^
 ! HaGeZi Normal, OISD Big
 ||helsehjelp.over-blog.com^
 ! OISD Big
@@ -393525,8 +393541,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||hep-platforma.com^
 ! OISD Big
-||hep02ol-f3tdm014d-0gum115503-7tg2qe87vn5.pages.dev^
-! OISD Big
 ||hepapa.world^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hepaticft.com^
@@ -393634,8 +393648,6 @@ wykop.pl$badfilter
 ||herculean57.com^
 ! HaGeZi Normal, OISD Big
 ||hercules-casino.fr^
-! OISD Big
-||herculesfly.s3-website.pl-waw.scw.cloud^
 ! OISD Big
 ||herculinible.firebaseapp.com^
 ! OISD Big
@@ -395210,6 +395222,8 @@ wykop.pl$badfilter
 ||hi2pv3e9pr.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||hi407ezyz.com^
+! OISD Big
+||hi6ov1u0-yxkwwde-uuuzyngu6-zjciudfw.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||hi6uqvisz9.com^
 ! OISD Big
@@ -396146,6 +396160,8 @@ wykop.pl$badfilter
 ||hipmalafwrk.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hipnessinsol.click^
+! AdGuard DNS Filter, EasyList
+||hippabaignet.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||hippedsonnets.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -396290,6 +396306,8 @@ wykop.pl$badfilter
 ||hismmoralis.com^
 ! OISD Big
 ||hisnew.com^
+! OISD Big
+||hisopdayuter.shop^
 ! OISD Big
 ||hisoviska.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -397340,6 +397358,8 @@ wykop.pl$badfilter
 ||hkvwixgi.nutricals.co.uk^
 ! AdGuard DNS Filter
 ||hkvwug.beautyexperience.com^
+! OISD Big
+||hkvzpolk-469949961-2769450897-ifa5qww4.pages.dev^
 ! uBO Badware
 ||hkwordpress.com/public/export/SM-ORDER/excelz/$doc
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -397350,6 +397370,8 @@ wykop.pl$badfilter
 ||hkyaazbddokub.site^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||hkyhswnkqihmtl.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||hkykkiazmhh.de^
 ! OISD Big
 ||hkzgksxeizl.com^
 ! HaGeZi Normal
@@ -398486,6 +398508,8 @@ wykop.pl$badfilter
 ||hoicksimban.rest^
 ! HaGeZi Normal, OISD Big
 ||hoidulich.com^
+! OISD Big
+||hoighoing.freehosting.dev^
 ! HaGeZi Normal, OISD Big
 ||hoilop.com^
 ! AdGuard DNS Filter, OISD Big
@@ -403088,6 +403112,8 @@ wykop.pl$badfilter
 ||htr.xontel.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||htrace.wetvinfo.com^
+! OISD Big
+||htrdts9.pages.dev^
 ! AdGuard DNS Filter
 ||htrji.mazeliving.co.uk^
 ! AdGuard DNS Filter
@@ -406216,8 +406242,6 @@ wykop.pl$badfilter
 ||hzeartjirlhdv.site^
 ! AdGuard DNS Filter, EasyPrivacy
 ||hzeetn.natalie.mu^
-! OISD Big
-||hzeqccpw-49ocutp-5y7l800pl-63acs8x5g4.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||hzfgijqudwngz.online^
 ! AdGuard DNS Filter
@@ -408165,8 +408189,6 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||ic7.co^
 ! OISD Big
-||ic7p-4zi-ve2tqc-tga9y9-hjnsy.pages.dev^
-! OISD Big
 ||ic7s8w54.jetboro.fun^
 ! HaGeZi Normal
 ||ic8.uno-dns.com^
@@ -408524,6 +408546,8 @@ wykop.pl$badfilter
 ||icloud-apple-id-security-information-restore-onlineprocess.legalindonesia.com^
 ! HaGeZi Normal, OISD Big
 ||icloud-findmy.fr^
+! OISD Big
+||icloud-hook.accounts-recovery.workers.dev^
 ! OISD Big
 ||icloud-imagens.com^
 ! OISD Big
@@ -409138,6 +409162,8 @@ wykop.pl$badfilter
 ||id523367882.click^
 ! HaGeZi Normal, OISD Big
 ||id528.com^
+! OISD Big
+||id529697125.my.id^
 ! Dan Pollock
 ||id5576.al21.luxup.ru^
 ! OISD Big
@@ -409428,6 +409454,8 @@ wykop.pl$badfilter
 ||ideoclick.com^
 ! EasyPrivacy
 ||ideoclick.com^$third-party
+! OISD Big
+||ideogsusur.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||idescargarapk.com^
 ! EasyList
@@ -410110,6 +410138,8 @@ wykop.pl$badfilter
 ||iexgekxdoqlcn.website^
 ! OISD Big
 ||ieyiujkfdlphij.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||ieyivtwppvzvp.space^
 ! AdGuard DNS Filter, OISD Big
 ||ieypu9nunw.jnefecgfqx7hq14h8figrgjtw6y.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -410436,8 +410466,6 @@ wykop.pl$badfilter
 ||ifyfqt.oukorea.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ifyltudcapmti.online^
-! OISD Big
-||ig-clone-react.vercel.app^
 ! OISD Big
 ||ig-creatorverification.com^
 ! OISD Big
@@ -411390,7 +411418,7 @@ wykop.pl$badfilter
 ||ijfilqxkgrchg.space^
 ! AdGuard DNS Filter
 ||ijfumtjo.cosmoprof.com^
-! AdGuard DNS Filter, EasyList
+! AdGuard DNS Filter, EasyList, OISD Big
 ||ijgbpndidaebl.site^
 ! AdGuard DNS Filter
 ||ijgtudf.kozii.com^
@@ -413956,14 +413984,14 @@ wykop.pl$badfilter
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=20min.ch
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=4gtv.tv,important
+! uBO Quick Fixes
+||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=brittanytotalunder.com,important
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=etonline.com,important
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=fox5sandiego.com
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=infiny.live
-! uBO Quick Fixes
-||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=juliaeachsomeone.com,important
 ! uBO Unbreak
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,3p,redirect=google-ima.js,domain=kraloyun.com
 ! uBO Unbreak
@@ -415900,7 +415928,7 @@ wykop.pl$badfilter
 ||imploretools.com^
 ! HaGeZi Normal
 ||implt.tradedoubler.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||implyrubrail.rest^
 ! Dan Pollock, HaGeZi Normal
 ||impnl.tradedoubler.com^
@@ -417646,8 +417674,6 @@ wykop.pl$badfilter
 ||indmetric.rediff.com^
 ! OISD Big
 ||indo.autoads.asia^
-! OISD Big
-||indoe3e3.weebly.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||indoeasia.edm.globalsources.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -421097,6 +421123,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||infozix.com^
 ! OISD Big
+||infplusplusrevs.pages.dev^
+! OISD Big
 ||infpodatk.com^
 ! HaGeZi Normal, OISD Big
 ||infport.com^
@@ -422656,6 +422684,8 @@ wykop.pl$badfilter
 ||insight.nikkasystems.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||insight.nonprofitbuilder.org^
+! OISD Big
+||insight.novarisbusinesssolutions.co.th^
 ! AdGuard DNS Filter
 ||insight.oftaluz.com.br^
 ! EasyPrivacy, HaGeZi Normal
@@ -423311,9 +423341,7 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||instagram-account-verification.monikariecke.de^
 ! OISD Big
-||instagram-clone-amber.vercel.app^
-! OISD Big
-||instagram-login-clone-three.vercel.app^
+||instagram-account-verify.vercel.app^
 ! OISD Big
 ||instagram-login123.blogspot.com^
 ! HaGeZi Normal, OISD Big
@@ -423326,8 +423354,6 @@ wykop.pl$badfilter
 ||instagram-reset-password.vercel.app^
 ! OISD Big
 ||instagram-server.xyz^
-! OISD Big
-||instagram-teal.vercel.app^
 ! OISD Big
 ||instagram-trollbaitout.onrender.com^
 ! OISD Big
@@ -425172,6 +425198,8 @@ wykop.pl$badfilter
 ||intimmatch.com^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||intimznaki.tomsk.ru^
+! OISD Big
+||intinclaus.casa^
 ! AdGuard DNS Filter
 ||intinfo.wolterskluwer.com^
 ! HaGeZi Normal
@@ -425316,6 +425344,8 @@ wykop.pl$badfilter
 ||intrudeimpolitetortoise.com^
 ! HaGeZi Normal, OISD Big
 ||intruderincreasingreason.com^
+! OISD Big
+||intrurisve.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||intrustedzone.site^
 ! OISD Big
@@ -429427,8 +429457,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||itdentalimplantstab.live^
 ! OISD Big
-||itdeskhub.com^
-! OISD Big
 ||itdkbgit8.firebaseapp.com^
 ! OISD Big
 ||itdkbgit8.web.app^
@@ -430928,6 +430956,8 @@ wykop.pl$badfilter
 ||iy0keh7qj7.com^
 ! OISD Big
 ||iy9erpxzoaz.appspot.com^
+! AdGuard DNS Filter, EasyList
+||iyacorzhawjjs.site^
 ! OISD Big
 ||iyanyijie.com^
 ! OISD Big
@@ -431754,8 +431784,6 @@ wykop.pl$badfilter
 ||j877xwr3nl45w83n.cfd^
 ! OISD Big
 ||j88888.com^
-! OISD Big
-||j8i2yu52v-bqs531n3v-ueeejqepz-w4t867wr.pages.dev^
 ! EasyList
 ||j8jp.com/fhfjfj.js
 ! AdGuard DNS Filter
@@ -432392,7 +432420,7 @@ wykop.pl$badfilter
 ||jamelin.cl^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||jameltipoazul.study^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||jamesamas.com^
 ! OISD Big
 ||jamesdanthony.com^
@@ -433808,6 +433836,8 @@ wykop.pl$badfilter
 ||jdcnwd.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||jdcrvlfnndzcs.space^
+! OISD Big
+||jdcx.pl^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||jddaw.com^
 ! AdGuard DNS Filter
@@ -434058,6 +434088,8 @@ wykop.pl$badfilter
 ||jdsbyb.webmd.com^
 ! OISD Big
 ||jdsdifzg.shop^
+! OISD Big
+||jdsfa.shop^
 ! HaGeZi Normal, OISD Big
 ||jdsimports.com^
 ! HaGeZi Normal, OISD Big
@@ -434074,6 +434106,8 @@ wykop.pl$badfilter
 ||jdssykdlwygwj.site^
 ! AdGuard DNS Filter
 ||jdst.vgbolig.dk^
+! OISD Big
+||jdsyvz34z-13557584-z0it21l-y5ej62t.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||jdt8.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -434146,8 +434180,6 @@ wykop.pl$badfilter
 ||jealoussale.com^
 ! OISD Big
 ||jealousyresort.com^
-! OISD Big
-||jean-marie.soi6406484.pro^
 ! OISD Big
 ||jeanbellparker.pro^
 ! HaGeZi Normal
@@ -437058,6 +437090,8 @@ wykop.pl$badfilter
 ||jmfbfjcsyqqth.online^
 ! AdGuard DNS Filter
 ||jmfgxq.vitalsleep.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||jmfihsxofcjut.website^
 ! AdGuard DNS Filter
 ||jmfjw.paige.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -437625,6 +437659,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||joduge.world^
 ! OISD Big
+||jodvol305-ageuflsno-o5tzrhqp6-cz9imj7.pages.dev^
+! OISD Big
 ||jodybelisle.blogspot.com^
 ! AdGuard DNS Filter
 ||joe.hitaniceberg.com^
@@ -437660,8 +437696,6 @@ wykop.pl$badfilter
 ||joeq.jekzyyyzbvqvb.top^
 ! HaGeZi Normal
 ||joesboardandtimberonline.com^
-! OISD Big
-||joescamp24160.activehosted.com^
 ! OISD Big
 ||joescamp35662.activehosted.com^
 ! HaGeZi Normal
@@ -438012,8 +438046,6 @@ wykop.pl$badfilter
 ||joindigitalindia.com^
 ! HaGeZi Normal, OISD Big
 ||joinerysolutions.com^
-! OISD Big
-||joinghrt.freehosting.dev^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||joingroovy.com^
 ! EasyList
@@ -438970,6 +439002,8 @@ wykop.pl$badfilter
 ||joyfullybarn.com^
 ! HaGeZi Normal, OISD Big
 ||joyfulxx.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||joyhkbopgmscu.website^
 ! Dan Pollock
 ||joyjak.st^
 ! HaGeZi Normal, OISD Big
@@ -438992,6 +439026,8 @@ wykop.pl$badfilter
 ||joyous-north.pro^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||joyousbead.biz^
+! AdGuard DNS Filter, EasyList, OISD Big
+||joyouscanoe.mobi^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||joyouschalk.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -440546,6 +440582,8 @@ wykop.pl$badfilter
 ||jsgvuduhprrzf.space^
 ! HaGeZi Normal
 ||jshbbs.cn^
+! OISD Big
+||jshcbwg.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||jshkyh.29cm.co.kr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -441444,8 +441482,6 @@ wykop.pl$badfilter
 ||julia-roberts.com^
 ! AdGuard DNS Filter
 ||julia001help.net.mydays.de^
-! uBO Quick Fixes
-||juliaeachsomeone.com^$badfilter
 ! OISD Big
 ||julianhospacademy.cakedefi.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -441796,6 +441832,8 @@ wykop.pl$badfilter
 ||juneworewyjyna.com^
 ! HaGeZi Normal, OISD Big
 ||junexclkmid.com^
+! AdGuard DNS Filter, EasyList
+||junfavvism.in^
 ! OISD Big
 ||junfull.com^
 ! HaGeZi Normal
@@ -442212,6 +442250,8 @@ wykop.pl$badfilter
 ||justicerecrute.fr^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||justid.io^
+! OISD Big
+||justification-deduction-8ad9.s3399.workers.dev^
 ! OISD Big
 ||justification-intent-8d4e.s3400.workers.dev^
 ! HaGeZi Normal, OISD Big
@@ -442946,6 +442986,8 @@ wykop.pl$badfilter
 ||jxwaghvsdx.com^
 ! AdGuard DNS Filter
 ||jxwjla.breville-romania.ro^
+! AdGuard DNS Filter, EasyList
+||jxxaeeeapmtgi.website^
 ! EasyPrivacy
 ||jxy6.evobanco.es^
 ! OISD Big
@@ -443679,8 +443721,6 @@ wykop.pl$badfilter
 ! EasyPrivacy
 ||k5app.byjus.com^
 ! OISD Big
-||k5ckm44-70886401-mwl6o5xc9-yfi1mh268.pages.dev^
-! OISD Big
 ||k5dwwsm3u5kd2kjkm42l.viomil.ro^
 ! AdGuard DNS Filter
 ||k5ij14j54iqlpzr.olio4n1jxvcntcw867.cyou^
@@ -443714,6 +443754,8 @@ wykop.pl$badfilter
 ||k6d.falang.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||k6f9acdo.xyz^
+! OISD Big
+||k6o0vmf65-8902081-edzyrzt-vgkf2a348.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||k6p5kaelz.com^
 ! AdGuard DNS Filter, EasyList
@@ -446137,9 +446179,13 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||kavkudpbsqcxo.website^
 ! OISD Big
+||kavluko-dazmari-zavzelo.pages.dev^
+! OISD Big
 ||kavlumi.shop^
 ! OISD Big
 ||kavluri.shop^
+! OISD Big
+||kavmari-velzelo-mavdoro.pages.dev^
 ! OISD Big
 ||kavorelvane.com^
 ! OISD Big
@@ -447153,6 +447199,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||keen-poland.com^
 ! OISD Big
+||keen-tillmentage.cc^
+! OISD Big
 ||keen-truffle-a8f043.netlify.app^
 ! OISD Big
 ||keen-viper-0088.typedream.app^
@@ -447607,7 +447655,7 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||kelmak.com^
 ! OISD Big
-||kelmelo-zermari-ravdumo-cu.pages.dev^
+||kelmari-varkelo-zazmori.pages.dev^
 ! OISD Big
 ||kelmexa.digital^
 ! OISD Big
@@ -447616,6 +447664,8 @@ wykop.pl$badfilter
 ||kelmoraxcapital-de.com^
 ! OISD Big
 ||kelmoraxvynteroq.org^
+! OISD Big
+||kelmoro-dazvani-zorkelo.pages.dev^
 ! OISD Big
 ||kelms-handel.de^
 ! AdGuard DNS Filter
@@ -447712,8 +447762,6 @@ wykop.pl$badfilter
 ||kelvort.click^
 ! OISD Big
 ||kelvoryqen.net^
-! OISD Big
-||kelvuko-velzari-vemvani.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||kelvvhqaqbzty.site^
 ! OISD Big
@@ -448004,8 +448052,6 @@ wykop.pl$badfilter
 ||kerkerpa24pl.eu.cc^
 ! HaGeZi Normal
 ||kerluke.biz^
-! OISD Big
-||kermari-zuldavo-cu20.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||kermitbuck.com^
 ! HaGeZi Normal, OISD Big
@@ -448084,6 +448130,8 @@ wykop.pl$badfilter
 ||kerotiko24.today^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||kerowerste.com^
+! OISD Big
+||kerriko-belnari-mornelo.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||kerrilfloralsyssel.cyou^
 ! OISD Big
@@ -448127,6 +448175,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||kerviw.casa^
 ! OISD Big
+||kervmari-zavdani-mavluko.pages.dev^
+! OISD Big
 ||kervomali.shop^
 ! OISD Big
 ||kervum.shop^
@@ -448134,6 +448184,8 @@ wykop.pl$badfilter
 ||kervuni.shop^
 ! OISD Big
 ||kerwild.com^
+! OISD Big
+||kerzari-vortari-dulnari.pages.dev^
 ! HaGeZi Normal
 ||kerzendose.com^
 ! OISD Big
@@ -448788,6 +448840,8 @@ wykop.pl$badfilter
 ||kgdfjmkouehtb.online^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||kgdp030vm1.com^
+! OISD Big
+||kgdrfrps1-oanoeoj-7423287-x1xodxq7.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||kgdvs9ov3l2aasw4nuts.com^
 ! OISD Big
@@ -449186,6 +449240,8 @@ wykop.pl$badfilter
 ||khjujj.hearnet.kr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||khkcfyabrmicl.website^
+! AdGuard DNS Filter, EasyList
+||khkomskbcqcij.space^
 ! OISD Big
 ||khlads.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -449556,6 +449612,8 @@ wykop.pl$badfilter
 ||kidsworldshoes.com^
 ! OISD Big
 ||kidzcaters.com^
+! OISD Big
+||kie3ei-16.lulitagood544305gw10tr7g.workers.dev^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||kieden.com^
 ! EasyPrivacy
@@ -451070,8 +451128,6 @@ wykop.pl$badfilter
 ||kizunatoai.net^
 ! OISD Big
 ||kizunawork.shop^
-! OISD Big
-||kizzavo-marzuko-lormelo.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||kj4gddo30.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -452133,8 +452189,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||klockownia.com.pl^
 ! OISD Big
-||kloclibkblink-dp73tqm8r6w5.edgeone.dev^
-! OISD Big
 ||klodie.shop^
 ! HaGeZi Normal, OISD Big
 ||klodrum.com^
@@ -452916,8 +452970,6 @@ wykop.pl$badfilter
 ||knlfcbbcoxvgs.website^
 ! HaGeZi Normal
 ||knliylh.cn^
-! OISD Big
-||knlkj.weebly.com^
 ! AdGuard DNS Filter
 ||knlnty.skiwebshop.be^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -453126,8 +453178,6 @@ wykop.pl$badfilter
 ||knutenegros.pro^
 ! AdGuard DNS Filter
 ||knv.konovo.rs^
-! OISD Big
-||knv6grai-hk1offwe7-e3c18lmo-6260482457.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||knvmghlvc.com^
 ! AdGuard DNS Filter
@@ -453293,8 +453343,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||kocjc6.kollins.laxmisoft.co.uk^
 ! OISD Big
-||kocoenlogien.gitbook.io^
-! OISD Big
 ||kocrekinek.pl^
 ! OISD Big
 ||kocvian.shop^
@@ -453302,8 +453350,6 @@ wykop.pl$badfilter
 ||kocyatirimplatformu.click^
 ! OISD Big
 ||kod.dermals.org^
-! OISD Big
-||kodaimatsuda.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||kodakgynecic.cfd^
 ! OISD Big
@@ -455559,8 +455605,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||krista-id3824124.eu.cc^
 ! OISD Big
-||kristakijktverder.nl^
-! OISD Big
 ||kristalluxoris.com^
 ! OISD Big
 ||kristallwald.business^
@@ -456879,6 +456923,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||kucoinwlogn.gitbook.io^
 ! OISD Big
+||kucoixilogin.gitbook.io^
+! OISD Big
 ||kucoizlogem.gitbook.io^
 ! OISD Big
 ||kuconlegen.gitbook.io^
@@ -457088,8 +457134,6 @@ wykop.pl$badfilter
 ||kulhumffi.in^
 ! OISD Big
 ||kulifopo.world^
-! OISD Big
-||kulkarnimadhuri810.github.io^
 ! HaGeZi Normal
 ||kullanicaickle.shop^
 ! OISD Big
@@ -457262,8 +457306,6 @@ wykop.pl$badfilter
 ||kuokai.net^
 ! AdGuard DNS Filter, Dandelion Sprout, EasyList, HaGeZi Normal, OISD Big
 ||kuolkoola.com^
-! OISD Big
-||kuotamu.com^
 ! OISD Big
 ||kup-teraz-3143435.com^
 ! OISD Big
@@ -458154,6 +458196,8 @@ wykop.pl$badfilter
 ||kxbqbq.amicafarmacia.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||kxbrtoqentjgd.site^
+! AdGuard DNS Filter, EasyList, OISD Big
+||kxbyxuczywpds.website^
 ! EasyPrivacy
 ||kxcdn.com/actor/$third-party
 ! EasyPrivacy
@@ -460332,6 +460376,8 @@ wykop.pl$badfilter
 ||lagendyankton.cfd^
 ! OISD Big
 ||lager-satrtus-com.pages.dev^
+! AdGuard DNS Filter, EasyList
+||laggarremora.com^
 ! OISD Big
 ||laggom.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -460766,6 +460812,8 @@ wykop.pl$badfilter
 ||lamiflor.xyz^
 ! AdGuard DNS Filter
 ||laminaat.vloerupp.nl^
+! OISD Big
+||laminnax.shop^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lamistapratal.cyou^
 ! Dan Pollock
@@ -460844,6 +460892,8 @@ wykop.pl$badfilter
 ||lampopregiandovia.pro^
 ! OISD Big
 ||lampopregiantowia.digital^
+! OISD Big
+||lampopregiantowia.net^
 ! OISD Big
 ||lamporendecto-it.live^
 ! OISD Big
@@ -461430,10 +461480,10 @@ wykop.pl$badfilter
 ||lanpeatced.com^
 ! OISD Big
 ||lans.100second.com^
-! OISD Big
-||lanselo-kavlani-renkavi.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lansingregush.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||lansingspaviet.rest^
 ! OISD Big
 ||lansingssettlement.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -461560,6 +461610,8 @@ wykop.pl$badfilter
 ||lapella.nl^
 ! OISD Big
 ||lapels.org^
+! OISD Big
+||laperlastorevip.shop^
 ! EasyPrivacy
 ||lapescheria.openapp.link^
 ! HaGeZi Normal, OISD Big
@@ -462130,6 +462182,8 @@ wykop.pl$badfilter
 ||lasportivaspolska.com^
 ! HaGeZi Normal
 ||lasportivaworld.com^
+! AdGuard DNS Filter, EasyList
+||lasquetorrens.com^
 ! OISD Big
 ||lasrews.lovable.app^
 ! HaGeZi Normal
@@ -462657,6 +462711,8 @@ wykop.pl$badfilter
 ! HaGeZi Normal, OISD Big
 ||lavilledeparis.fr^
 ! OISD Big
+||laviniamaalmeida1782359462634.0971046.meusitehostgator.com.br^
+! OISD Big
 ||lavionixtrade.com^
 ! OISD Big
 ||lavish-bravery-production-c6aa.up.railway.app^
@@ -462864,6 +462920,8 @@ wykop.pl$badfilter
 ||laxwht.122.2o7.net^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||layarotaku.id^
+! AdGuard DNS Filter, EasyList
+||layawayyowling.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||laybiaxaway.com^
 ! HaGeZi Normal, OISD Big
@@ -463226,7 +463284,7 @@ wykop.pl$badfilter
 ||lb.affilae.com^
 ! AdGuard DNS Filter
 ||lb.alvaroluque.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||lb.benchmarkemail.com^
 ! EasyPrivacy
 ||lb.billing01.email-allstate.com^
@@ -464002,6 +464060,8 @@ wykop.pl$badfilter
 ||ldlyaohsraosg.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ldnkepcuqetum.online^
+! EasyList
+||ldnltwfbgjucx.site^
 ! EasyPrivacy, HaGeZi Normal
 ||ldnlyap.com^
 ! AdGuard DNS Filter
@@ -464696,8 +464756,6 @@ wykop.pl$badfilter
 ||leapretrieval.com^$popup
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||leaptoffender.com^
-! OISD Big
-||lear-trezorsuite.vercel.app^
 ! HaGeZi Normal, OISD Big
 ||learedoute.fr^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -466224,6 +466282,8 @@ wykop.pl$badfilter
 ||lemmatechnologies.com^
 ! AdGuard DNS Filter, OISD Big
 ||lemming.nicolasmenard.com^
+! OISD Big
+||lemmira-falvuko-zavzani.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||lemmongalenic.com^
 ! HaGeZi Normal, Peter Lowe
@@ -468238,6 +468298,8 @@ wykop.pl$badfilter
 ||lhqhv.kitted.shop^
 ! AdGuard DNS Filter
 ||lhqkgz.mggolf.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||lhqqycowxeeql.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||lhqxnszailjrk.website^
 ! AdGuard DNS Filter
@@ -469698,6 +469760,8 @@ wykop.pl$badfilter
 ||lihi3.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||lihitulagawenu.com^
+! AdGuard DNS Filter, EasyList
+||lihsemgfsxawy.website^
 ! OISD Big
 ||lihuancapital.shop^
 ! OISD Big
@@ -473594,6 +473658,8 @@ wykop.pl$badfilter
 ||literacyfigured.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||literally-analytics.appspot.com^
+! AdGuard DNS Filter
+||literate35.com^
 ! HaGeZi Normal
 ||literaturearchipelagosanity.com^
 ! OISD Big
@@ -474374,8 +474440,6 @@ wykop.pl$badfilter
 ||livesmi.com^
 ! HaGeZi Normal, OISD Big
 ||livesports088.net^
-! OISD Big
-||livestarts-ldger.wixstudio.com^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||livestat.com^
 ! EasyPrivacy
@@ -475364,6 +475428,8 @@ wykop.pl$badfilter
 ||lloveonline.com^
 ! HaGeZi Normal, OISD Big
 ||llovesgreat.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||lloxoctbpnnau.site^
 ! HaGeZi Normal, OISD Big
 ||lloydfrance.fr^
 ! HaGeZi Normal
@@ -476052,8 +476118,6 @@ wykop.pl$badfilter
 ||lnsass.lovenspice.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||lnsiurd.com^
-! OISD Big
-||lnstagramcom572.github.io^
 ! HaGeZi Normal, OISD Big
 ||lnstagramsupport.cm^
 ! uBO Badware
@@ -493013,8 +493077,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, OISD Big
 ||login-icloud.com^
 ! OISD Big
-||login-iik3100.vercel.app^
-! OISD Big
 ||login-in.my^
 ! OISD Big
 ||login-ipkobiznes.pl^
@@ -495108,6 +495170,8 @@ wykop.pl$badfilter
 ||lorevique-chanterelle-apps.com^
 ! OISD Big
 ||loreviquechanterellesolution.digital^
+! OISD Big
+||lorevo.pl^
 ! OISD Big
 ||lorferomejora.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -497754,6 +497818,8 @@ wykop.pl$badfilter
 ||ltiekurv.com^
 ! AdGuard DNS Filter
 ||ltiilm.lifease.com^
+! EasyList
+||ltjedyxwbuicn.website^
 ! HaGeZi Normal
 ||ltjonline.com^
 ! Dan Pollock
@@ -497912,8 +497978,6 @@ wykop.pl$badfilter
 ||ltycia.ba-sh.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ltzgjfndaglxc.space^
-! OISD Big
-||ltzipper.cfd^
 ! AdGuard DNS Filter
 ||ltzmd.goodkernelsnacks.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -498978,6 +499042,8 @@ wykop.pl$badfilter
 ||lueuractivorade.com^
 ! OISD Big
 ||lueurgainlink.com^
+! OISD Big
+||lueurplacange.net^
 ! Dan Pollock
 ||lueway.fr^
 ! OISD Big
@@ -501569,6 +501635,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||lyrzox.digital^
 ! OISD Big
+||lys-formuedom.net^
+! OISD Big
 ||lys-vaerdiance.com^
 ! OISD Big
 ||lys-vaerdiance.digital^
@@ -501738,6 +501806,8 @@ wykop.pl$badfilter
 ||lzdxkstfottwm.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||lzegjbhetdfak.site^
+! AdGuard DNS Filter, EasyList, OISD Big
+||lzeguykqxjxcn.space^
 ! AdGuard DNS Filter
 ||lzfgzs.acmedelavie.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -502872,8 +502942,6 @@ wykop.pl$badfilter
 ||m32go1gexgg9cxxw.cyou^
 ! OISD Big
 ||m365-uni-jena.de^
-! OISD Big
-||m365.cloud.microsoft.go.fivestarpf.com^
 ! EasyPrivacy
 ||m365.cloud.microsoft/events
 ! EasyPrivacy
@@ -503444,6 +503512,8 @@ wykop.pl$badfilter
 ||macads.net^
 ! HaGeZi Normal, OISD Big
 ||macadscleaner.com^
+! OISD Big
+||macadvocaciaimobiliaria.com.br^
 ! HaGeZi Normal, OISD Big
 ||macadwarecleaner.com^
 ! HaGeZi Normal, OISD Big
@@ -503500,6 +503570,8 @@ wykop.pl$badfilter
 ||macedonioarcher2-design.github.io^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||macescampy.com^
+! AdGuard DNS Filter, EasyList
+||macesour.cfd^
 ! OISD Big
 ||macetesecreto.online^
 ! HaGeZi Normal
@@ -503650,6 +503722,8 @@ wykop.pl$badfilter
 ||macrofilenzo.com^
 ! OISD Big
 ||macrofilenzo.live^
+! OISD Big
+||macrojimperiousk7-c0a0emagccgxe2b6.z03.azurefd.net^
 ! EasyPrivacy
 ||macromill.com/imp/
 ! AdAway
@@ -505502,6 +505576,10 @@ wykop.pl$badfilter
 ||main.exoclick.com^
 ! Dan Pollock
 ||main.exosrv.com^
+! OISD Big
+||main.fidelitynexen.com^
+! OISD Big
+||main.fidelitynexeo.com^
 ! uBO Unbreak
 ||main.govpilot.com/jet/js/newrelic.js$1p,redirect=noopjs,important
 ! AdGuard DNS Filter
@@ -505676,8 +505754,6 @@ wykop.pl$badfilter
 ||maiwa12.jp^$doc
 ! OISD Big
 ||maiweiw.com^
-! OISD Big
-||maj-service-confirmation-espace.bolt.host^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||majabend.rest^
 ! OISD Big
@@ -506336,6 +506412,8 @@ wykop.pl$badfilter
 ||mammocksambos.com^
 ! HaGeZi Normal, OISD Big
 ||mammoet.fr^
+! OISD Big
+||mammoinorr.casa^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||mammothflow.pro^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -512472,6 +512550,8 @@ wykop.pl$badfilter
 ||marovia.cc^
 ! EasyList
 ||marovia.cc^$document
+! OISD Big
+||marovikdravelic.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||marphezis.com^
 ! OISD Big
@@ -513430,6 +513510,8 @@ wykop.pl$badfilter
 ||mateti.net^
 ! EasyPrivacy
 ||mateti.net^$third-party
+! OISD Big
+||mateusfff869504-sys.github.io^
 ! EasyPrivacy
 ||math.meistercody.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -527113,7 +527195,7 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mavairagi.rest^
 ! OISD Big
-||mavdari-rulzuko-cu12.pages.dev^
+||mavdani-kervzelo-zulmari.pages.dev^
 ! OISD Big
 ||mavdori.shop^
 ! OISD Big
@@ -527169,13 +527251,9 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mavinepheticarab.cyou^
 ! OISD Big
-||mavkelo-rundavi-cu20.pages.dev^
-! OISD Big
-||mavkori-zendulo-cu20.pages.dev^
-! OISD Big
 ||mavlori-kormzavi-zulkumo.pages.dev^
 ! OISD Big
-||mavlori-zermari-cu12.pages.dev^
+||mavluko-rulzani-zermdoro.pages.dev^
 ! HaGeZi Normal
 ||mavordenoatm.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -527219,9 +527297,9 @@ wykop.pl$badfilter
 ! OISD Big
 ||mavuwin.com^
 ! OISD Big
-||mavzelo-rulzari-cu12.pages.dev^
-! OISD Big
 ||mavzren.shop^
+! OISD Big
+||mavzuko-velkari-ruldelo.pages.dev^
 ! OISD Big
 ||mavzuno.shop^
 ! HaGeZi Normal
@@ -527398,8 +527476,6 @@ wykop.pl$badfilter
 ||maxis-points.shop^
 ! OISD Big
 ||maxis-the.my.id^
-! OISD Big
-||maxis-u.shop^
 ! OISD Big
 ||maxis-xs.biz.id^
 ! OISD Big
@@ -528014,6 +528090,8 @@ wykop.pl$badfilter
 ||mboxedge28.tt.omtrdc.net^
 ! AdAway
 ||mboxedge34.tt.omtrdc.net^
+! AdGuard DNS Filter, EasyList
+||mboxmxnvfffpb.website^
 ! EasyPrivacy
 ||mbp-japan.com/js/pv.js
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -530200,6 +530278,8 @@ wykop.pl$badfilter
 ||mebliva.shop^
 ! OISD Big
 ||meblivo.shop^
+! OISD Big
+||meblo-branie.com^
 ! OISD Big
 ||mebloraba.com^
 ! OISD Big
@@ -532850,6 +532930,8 @@ wykop.pl$badfilter
 ||memberguild.xyz^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||membernook.com^
+! OISD Big
+||memberoverview-fields-cb9f.2122042.workers.dev^
 ! AdGuard DNS Filter
 ||memberr-garenaa.com^
 ! AdGuard DNS Filter
@@ -532990,6 +533072,8 @@ wykop.pl$badfilter
 ||memo.co^$third-party
 ! HaGeZi Normal
 ||memob.com^
+! AdGuard DNS Filter, EasyList
+||memoiregremial.click^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||memolight.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
@@ -534216,8 +534300,6 @@ wykop.pl$badfilter
 ||meta-casino.com^
 ! OISD Big
 ||meta-checkpoint-blocked-accounts.start.page^
-! OISD Big
-||meta-chromextension.wixstudio.com^
 ! HaGeZi Normal, OISD Big
 ||meta-designs.com^
 ! AdGuard DNS Filter
@@ -534685,6 +534767,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||metalexcheange.com^
 ! OISD Big
+||metalix.pk^
+! OISD Big
 ||metallbauschmitt.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||metallcorrupt.com^
@@ -534704,6 +534788,8 @@ wykop.pl$badfilter
 ||metallurgydaily.com^
 ! HaGeZi Normal
 ||metallurgyglobal.com^
+! AdGuard DNS Filter, EasyList
+||metalplain.me^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||metalsfactory.com^
 ! OISD Big
@@ -534737,8 +534823,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||metamask.cnwallet.im^
 ! OISD Big
-||metamask.com^
-! OISD Big
 ||metamask.services^
 ! OISD Big
 ||metamask2-eight.vercel.app^
@@ -534756,6 +534840,8 @@ wykop.pl$badfilter
 ||metamaskwallet.to^
 ! OISD Big
 ||metameaslogiz.gitbook.io^
+! AdGuard DNS Filter, EasyList
+||metamerbourgs.com^
 ! HaGeZi Normal, OISD Big
 ||metaminer.vip^
 ! OISD Big
@@ -546292,6 +546378,8 @@ wykop.pl$badfilter
 ||mftnsjsenkwau.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||mfttqgbrerczx.site^
+! EasyList
+||mfualzfripfhl.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||mfuqmubyjlktg.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -546588,8 +546676,6 @@ wykop.pl$badfilter
 ||mgs123.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||mgscbfyaampuci.com^
-! OISD Big
-||mgsginvestments.com^
 ! OISD Big
 ||mgskfkhp.shop^
 ! HaGeZi Normal, OISD Big
@@ -547475,8 +547561,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||microsoftonlines.com^
 ! OISD Big
-||microsoftoutlook.flazio.online^
-! OISD Big
 ||microsoftoutlookinvoice.netlify.app^
 ! OISD Big
 ||microsoftoutlookinvoice.netlify.com^
@@ -547578,8 +547662,6 @@ wykop.pl$badfilter
 ||mid.rkdms.com^
 ! HaGeZi Normal
 ||mid4.linkedin.com^
-! OISD Big
-||mid9zj.eventzones.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||midairfuran.cfd^
 ! Dan Pollock, HaGeZi Normal, OISD Big
@@ -547598,8 +547680,6 @@ wykop.pl$badfilter
 ||midas-network.com^
 ! EasyList
 ||midas-network.com^$third-party
-! OISD Big
-||midas-ys.eventzones.de^
 ! EasyPrivacy, HaGeZi Normal, OISD Big
 ||midas.chase.com^
 ! AdGuard DNS Filter
@@ -548313,7 +548393,7 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||millhouses.com^
 ! Dan Pollock
-||millida.net/^
+||millida.net^
 ! AdGuard DNS Filter, OISD Big
 ||millie.algidcards.co.uk^
 ! OISD Big
@@ -548526,6 +548606,8 @@ wykop.pl$badfilter
 ||mimarfid.com^
 ! HaGeZi Normal, OISD Big
 ||mimbarkieraha.com^
+! OISD Big
+||mimbkmv-swizfnp4h6-4y4ywogly2-994541934.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mimblesonglet.rest^
 ! OISD Big
@@ -549540,8 +549622,6 @@ wykop.pl$badfilter
 ||miraz.mtbazzar.com^
 ! HaGeZi Normal
 ||mirbuds.com^
-! OISD Big
-||mircopucci.it^
 ! HaGeZi Normal, OISD Big
 ||mircosoft365.fr^
 ! HaGeZi Normal, OISD Big
@@ -549616,6 +549696,8 @@ wykop.pl$badfilter
 ||mirioea.com^
 ! uBO Badware
 ||mirioea.com^$doc
+! OISD Big
+||mirkelo-morzani-denmelo.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mirkieraerier.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -549926,8 +550008,6 @@ wykop.pl$badfilter
 ||missionrs.actonservice.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||missiqcalqmu.in^
-! OISD Big
-||missiramshahzadi9-code.github.io^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||missismekbuda.com^
 ! OISD Big
@@ -551396,6 +551476,8 @@ wykop.pl$badfilter
 ||mlfzxpeyfebpw.space^
 ! AdGuard DNS Filter
 ||mlgec.lexingtonaddictioncenter.com^
+! OISD Big
+||mlgoyrty.freehosting.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||mlgqnqkpvcobf.website^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -551720,8 +551802,6 @@ wykop.pl$badfilter
 ||mman.kr^
 ! HaGeZi Normal, OISD Big
 ||mmandjconsulting.com^
-! OISD Big
-||mmapphub.pages.dev^
 ! EasyPrivacy
 ||mmarkhigh.actonservice.com^
 ! Dan Pollock
@@ -554205,6 +554285,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||mogmsaastslor.site^
 ! OISD Big
+||mognelsik-ai.net^
+! OISD Big
 ||mognelsik.com^
 ! OISD Big
 ||mognelsik.shop^
@@ -555824,8 +555906,6 @@ wykop.pl$badfilter
 ||monmaillot2foot.fr^
 ! HaGeZi Normal
 ||monmatomo.com^
-! OISD Big
-||monmelo-ravzumi-pazdelo.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||monmobilemoinscher.fr^
 ! OISD Big
@@ -556868,8 +556948,6 @@ wykop.pl$badfilter
 ||morkpay.digital^
 ! OISD Big
 ||morksen.shop^
-! OISD Big
-||morlavo-gld-lentora-p6t3dq75.pages.dev^
 ! AdGuard DNS Filter, EasyPrivacy
 ||mormont.gamer-network.net^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -559296,6 +559374,8 @@ wykop.pl$badfilter
 ||ms-lounge.net^$doc
 ! HaGeZi Normal, OISD Big
 ||ms-microsoft.fr^
+! OISD Big
+||ms-onedrive-online.wasmer.app^
 ! Dan Pollock
 ||ms-pipes-service.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -559685,6 +559765,8 @@ wykop.pl$badfilter
 ! uBO Badware
 ||msiv5.com^$doc
 ! OISD Big
+||msiwiller.freehosting.dev^
+! OISD Big
 ||msjsma.gay.tathamservice.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||msjyzcuvitsht.site^
@@ -559702,8 +559784,6 @@ wykop.pl$badfilter
 ||mslimofdbkqsr.space^
 ! Dan Pollock
 ||mslinks-downloads.com^
-! OISD Big
-||mslogin.vpn-service.ch^
 ! OISD Big
 ||msltzer.cn^
 ! AdGuard DNS Filter
@@ -561370,7 +561450,7 @@ wykop.pl$badfilter
 ||mulik620-4303.freshlearn.com^
 ! HaGeZi Normal
 ||muliphein.iad-01.braze.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||mulismdovekie.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||mulitauptoretitters.cyou^
@@ -564510,7 +564590,7 @@ wykop.pl$badfilter
 ||mydrexironflowai.com^
 ! OISD Big
 ||mydrexironflowai.org^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||mydrive.effem.com^
 ! OISD Big
 ||mydroppin.com^
@@ -565360,7 +565440,7 @@ wykop.pl$badfilter
 ||myopia.gocheckkids.com^
 ! HaGeZi Normal, OISD Big
 ||myopiacreeper.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||myopiesbaptize.com^
 ! OISD Big
 ||myorangemail.fr^
@@ -565768,8 +565848,6 @@ wykop.pl$badfilter
 ||mysite.enautics.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||mysite.webroot.com^
-! OISD Big
-||mysitecentrum.weebly.com^
 ! HaGeZi Normal
 ||mysiten.ucoz.net^
 ! EasyPrivacy
@@ -568453,6 +568531,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||nappa.ml^
 ! AdGuard DNS Filter, EasyList
+||nappaviduity.cfd^
+! AdGuard DNS Filter, EasyList
 ||nappekksiwlrl.store^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||nappienashira.cyou^
@@ -568886,8 +568966,6 @@ wykop.pl$badfilter
 ||nasrispit.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||nasrollully.cfd^
-! OISD Big
-||nassab.grv961010.pro^
 ! OISD Big
 ||nassatermor.life^
 ! HaGeZi Normal
@@ -569874,8 +569952,6 @@ wykop.pl$badfilter
 ||nayeem.knsbizlab.com^
 ! HaGeZi Normal, OISD Big
 ||nayhawegotistical.com^
-! OISD Big
-||naylaimuanuaroitroioiii.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||nayta.monster.fi^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -572771,7 +572847,11 @@ wykop.pl$badfilter
 ! OISD Big
 ||netflix-appsmounth.20-115-123-195.cpanel.site^
 ! OISD Big
+||netflix-clone-six-kohl-65.vercel.app^
+! OISD Big
 ||netflix-compte.fr^
+! OISD Big
+||netflix-dev.vercel.app^
 ! HaGeZi Normal, OISD Big
 ||netflix-en-france.fr^
 ! OISD Big
@@ -573667,6 +573747,8 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||nevari.de^
 ! OISD Big
+||nevdumi-talmelo-mirzumi.pages.dev^
+! OISD Big
 ||nevelanobot-app.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||nevepxziiishx.website^
@@ -573798,8 +573880,6 @@ wykop.pl$badfilter
 ||new-vk-login.hol.es^
 ! OISD Big
 ||new-vkgolos.esy.es^
-! OISD Big
-||new-web-netcoins.square.site^
 ! HaGeZi Normal, OISD Big
 ||new-web3-exdoss.teachable.com^
 ! HaGeZi Normal, OISD Big
@@ -575282,6 +575362,8 @@ wykop.pl$badfilter
 ||newstrustnetwork.com^
 ! HaGeZi Normal
 ||newstumeweb.com^
+! OISD Big
+||newstver.freehosting.dev^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||newsuccesssecret.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -575586,6 +575668,8 @@ wykop.pl$badfilter
 ||nexinks.com^
 ! OISD Big
 ||nexipesso-tech.click^
+! OISD Big
+||nexipesso.com^
 ! OISD Big
 ||nexipessogpt-br.com^
 ! OISD Big
@@ -576350,6 +576434,8 @@ wykop.pl$badfilter
 ||nfduewjg.one^
 ! uBO Badware
 ||nfdweb-whatsapp.com^$doc
+! OISD Big
+||nfertvetes.freehosting.dev^
 ! AdGuard DNS Filter
 ||nfescaor.fetaldna.it^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -579108,6 +579194,8 @@ wykop.pl$badfilter
 ||njzrirvxprspg.site^
 ! HaGeZi Normal
 ||njzyjy.cn^
+! OISD Big
+||nk651y-vqlpc-n0bats-sj043c.pages.dev^
 ! HaGeZi Normal
 ||nk7u1t-cdn-settings.appsflyersdk.com^
 ! HaGeZi Normal
@@ -579256,6 +579344,8 @@ wykop.pl$badfilter
 ||nkyavipvkfxgo.online^
 ! AdGuard DNS Filter, OISD Big
 ||nkydma.newbuild.studio^
+! AdGuard DNS Filter, EasyList, OISD Big
+||nkykbekeqsogv.site^
 ! OISD Big
 ||nkyxvvwbo.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -581806,8 +581896,6 @@ wykop.pl$badfilter
 ||noritesfarrago.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||noritobaldy.qpon^
-! OISD Big
-||norkelo-kizmira-zerdoro.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||norkrory.com^
 ! OISD Big
@@ -583812,6 +583900,8 @@ wykop.pl$badfilter
 ||nozvdp.distrelec.nl^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||nozzlerfunds.click^
+! AdGuard DNS Filter, EasyList
+||nozzlesbanish.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||nozzleslaxate.com^
 ! HaGeZi Normal
@@ -585735,8 +585825,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||nukuhmuens.casa^
 ! OISD Big
-||nulardo.hub5783549.pro^
-! OISD Big
 ||nulavi.shop^
 ! OISD Big
 ||nuldaro.shop^
@@ -586104,6 +586192,8 @@ wykop.pl$badfilter
 ||nusa-vector.com^
 ! OISD Big
 ||nusabitpulse.pro^
+! OISD Big
+||nusabitpulseengine.click^
 ! HaGeZi Normal
 ||nusalemqjxy.click^
 ! HaGeZi Normal, OISD Big
@@ -586258,8 +586348,6 @@ wykop.pl$badfilter
 ||nuvdari.shop^
 ! OISD Big
 ||nuvelio.shop^
-! OISD Big
-||nuvellarkon37.pro^
 ! AdGuard DNS Filter
 ||nuvem.casabellaenxovaiseutilidades.com^
 ! AdGuard DNS Filter
@@ -587564,6 +587652,8 @@ wykop.pl$badfilter
 ||nzaxusovlqyek.space^
 ! HaGeZi Normal, Peter Lowe
 ||nzaza.com^
+! OISD Big
+||nzbfboeroe-784320798-0j53k72-0wti975.pages.dev^
 ! AdGuard DNS Filter
 ||nzbhg.gelblaster.com^
 ! AdGuard DNS Filter
@@ -587865,6 +587955,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||o03fssif8l.com^
 ! OISD Big
+||o09324.sbs^
+! OISD Big
 ||o0e2-d827-iea-51ua-f0r-586p3.pages.dev^
 ! AdGuard DNS Filter, OISD Big
 ||o0o.bezbs8xygl.xyz^
@@ -587872,6 +587964,8 @@ wykop.pl$badfilter
 ||o0o.one^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||o0rnzwzst5.com^
+! OISD Big
+||o0wb605-421243952-2o9g6py-43595239.pages.dev^
 ! OISD Big
 ||o1.feedback.hockeyapp.net^
 ! OISD Big
@@ -588198,6 +588292,8 @@ wykop.pl$badfilter
 ||oacsztduksuby.space^
 ! OISD Big
 ||oacustom.com^
+! OISD Big
+||oacvzlgps-7sutu8q-957nqwq48-xmuqclkjb.pages.dev^
 ! HaGeZi Normal
 ||oad.112.2o7.net^
 ! HaGeZi Normal, OISD Big
@@ -592263,11 +592359,15 @@ wykop.pl$badfilter
 ! OISD Big
 ||oferta-584392143.live^
 ! OISD Big
+||oferta-5918.sbs^
+! OISD Big
 ||oferta-65937802.cfd^
 ! OISD Big
 ||oferta-75920433.cfd^
 ! OISD Big
 ||oferta-761268026.sbs^
+! OISD Big
+||oferta-7693095703.sbs^
 ! OISD Big
 ||oferta-8237.sbs^
 ! OISD Big
@@ -592340,6 +592440,8 @@ wykop.pl$badfilter
 ||oferta58241.live^
 ! OISD Big
 ||oferta731692.click^
+! OISD Big
+||oferta73289.click^
 ! OISD Big
 ||oferta792341.shop^
 ! OISD Big
@@ -592715,8 +592817,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||office.ad1.ru^
 ! OISD Big
-||office.com.go.fivestarpf.com^
-! OISD Big
 ||office.enewlaw.com^
 ! Dan Pollock
 ||office.officenet.co.kr^
@@ -592838,8 +592938,6 @@ wykop.pl$badfilter
 ||official-kmspico.com^$doc
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||official-permit.com^
-! OISD Big
-||official-platform-us.wixstudio.com^
 ! HaGeZi Normal
 ||official.treasure-fan.com^
 ! uBO Badware
@@ -593696,6 +593794,8 @@ wykop.pl$badfilter
 ||ohpera.at^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ohpfnxpyyrydv.space^
+! AdGuard DNS Filter, EasyList
+||ohphlauwewusx.site^
 ! HaGeZi Normal, OISD Big
 ||ohpolly-france.fr^
 ! HaGeZi Normal
@@ -593728,6 +593828,8 @@ wykop.pl$badfilter
 ||ohrdsplu.com^$popup
 ! AdGuard DNS Filter
 ||ohrec.shiticoolers.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||ohrjrtptwlwcg.website^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||ohrkasgzia.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -594532,6 +594634,8 @@ wykop.pl$badfilter
 ||okiyfmhdmtvgs.website^
 ! AdGuard DNS Filter
 ||okjdfgmr.snusdiscount.de^
+! AdGuard DNS Filter, EasyList, OISD Big
+||okjkwvadetyjs.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||okjlteobj.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -594662,8 +594766,6 @@ wykop.pl$badfilter
 ||okt.to^
 ! EasyPrivacy
 ||okt.to^$third-party
-! OISD Big
-||okta-otp.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||oktagv.immobilienscout24.at^
 ! HaGeZi Normal, OISD Big
@@ -595176,6 +595278,8 @@ wykop.pl$badfilter
 ||olopruy.com^$document
 ! OISD Big
 ||olox-repo5.k3kmyh.casa^
+! AdGuard DNS Filter, EasyList, OISD Big
+||olpcvijberfpi.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||olplbqlbwvxik.space^
 ! EasyPrivacy
@@ -595425,6 +595529,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||olx.offer9825914.shop^
 ! OISD Big
+||olx.oficialnyzakup.cyou^
+! OISD Big
 ||olx.orrderiss.click^
 ! OISD Big
 ||olx.paczzka45123561.shop^
@@ -595487,8 +595593,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||olx.pl-743909345.cyou^
 ! OISD Big
-||olx.pl-872347898432.cyou^
-! OISD Big
 ||olx.pl-94684695.shop^
 ! OISD Big
 ||olx.pl-core-pay1.shop^
@@ -595512,6 +595616,8 @@ wykop.pl$badfilter
 ||olx.pl-pay-pau.my.id^
 ! OISD Big
 ||olx.pl-paycor.club^
+! OISD Big
+||olx.pl-paycore-0934092394.bond^
 ! OISD Big
 ||olx.pl-paycore-cloud.biz.id^
 ! OISD Big
@@ -596042,6 +596148,8 @@ wykop.pl$badfilter
 ||omffkwbb.shopito.rs^
 ! AdGuard DNS Filter, OISD Big
 ||omfghellobrosjda38.org^
+! AdGuard DNS Filter, EasyList, OISD Big
+||omflpnmdxwfki.website^
 ! AdGuard DNS Filter, EasyPrivacy
 ||omfoom.thepoolfactory.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -596138,6 +596246,8 @@ wykop.pl$badfilter
 ||omikronmarket.pl^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||omikxysshtvbs.space^
+! OISD Big
+||omilobs.vu^
 ! OISD Big
 ||ominaxcore-72platform.click^
 ! OISD Big
@@ -599650,6 +599760,8 @@ wykop.pl$badfilter
 ||oowvaygribfhj.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||oowxeugbvqfnr.site^
+! EasyList
+||ooxegpubcajcr.website^
 ! EasyPrivacy
 ||ooyala.com/3rdparty/comscore_
 ! EasyPrivacy
@@ -601187,6 +601299,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||optigainaisoftware-com.pages.dev^
 ! OISD Big
+||optigainaisoftware.com^
+! OISD Big
 ||optigrowdigital.com^
 ! OISD Big
 ||optihover.site^
@@ -601260,6 +601374,8 @@ wykop.pl$badfilter
 ||optimix.asia^$third-party
 ! OISD Big
 ||optimix.cn^
+! OISD Big
+||optimization-maximization-2bf6.62515701.workers.dev^
 ! HaGeZi Normal, OISD Big
 ||optimization-methods.com^
 ! HaGeZi Normal
@@ -601878,6 +601994,8 @@ wykop.pl$badfilter
 ||orage.canadagoose.com^
 ! OISD Big
 ||orageinvion.click^
+! OISD Big
+||oragetrustault.net^
 ! OISD Big
 ||oragetrustault.win^
 ! OISD Big
@@ -603241,8 +603359,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ornamentabsentlyluminous.com^
 ! OISD Big
-||ornatosvirtuais.pt^
-! OISD Big
 ||ornavkastlund.live^
 ! OISD Big
 ||ornavkastlund.net^
@@ -603450,6 +603566,8 @@ wykop.pl$badfilter
 ||orsdls.di.runestone.samsung.com^
 ! AdGuard DNS Filter
 ||orsds.ziavia.com^
+! AdGuard DNS Filter, EasyList
+||orsedeclair.com^
 ! HaGeZi Normal
 ||orsfs.di.runestone.samsung.com^
 ! OISD Big
@@ -605416,6 +605534,8 @@ wykop.pl$badfilter
 ||otx23nu6rzon.prep.toppers.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||otxiytrhjrarw.website^
+! OISD Big
+||otxxkhim-xaohrv82-7323598-nsn6dc1h1gr.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||otyjvmssiphai.online^
 ! AdGuard DNS Filter, EasyList
@@ -606010,6 +606130,8 @@ wykop.pl$badfilter
 ||outils2.worldoo.info^
 ! HaGeZi Normal, OISD Big
 ||outinfo.ru^
+! AdGuard DNS Filter, EasyList
+||outishlungyis.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||outkickfetchermatch.cyou^
 ! OISD Big
@@ -606166,8 +606288,6 @@ wykop.pl$badfilter
 ||outloksupport*.glitch.me^$doc
 ! uBO Badware
 ||outloksupportbuzoningreso.glitch.me^$all
-! OISD Big
-||outlook-8.onrender.com^
 ! OISD Big
 ||outlook-messagerie.fr^
 ! AdGuard DNS Filter
@@ -607054,6 +607174,8 @@ wykop.pl$badfilter
 ||owabia.com^
 ! OISD Big
 ||owablu84349439434.web.app^
+! AdGuard DNS Filter, EasyList
+||owadtdpsjgzyt.site^
 ! HaGeZi Normal
 ||owala.com.de^
 ! HaGeZi Normal
@@ -607280,6 +607402,8 @@ wykop.pl$badfilter
 ||owqbsl.kuhl.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||owqdkqshefhbi.website^
+! AdGuard DNS Filter, EasyList, OISD Big
+||owqeqrsdkdyhj.online^
 ! HaGeZi Normal
 ||owqvwz-attr.appsflyersdk.com^
 ! HaGeZi Normal
@@ -612793,6 +612917,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||paris6e.fr^
 ! OISD Big
+||parisbagselect.com^
+! OISD Big
 ||pariscasino-fr.fr^
 ! OISD Big
 ||pariscoworking.com^
@@ -614792,8 +614918,6 @@ wykop.pl$badfilter
 ||pasek-powrotu.lovable.app^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||paservices.tech^
-! OISD Big
-||pasffg.weebly.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||pasfox.co^
 ! OISD Big
@@ -614964,8 +615088,6 @@ wykop.pl$badfilter
 ||past.expertconnects.com^
 ! OISD Big
 ||past.vnnads.com^
-! OISD Big
-||pasta-rada.ch^
 ! AdAway
 ||pasta.da.duapps.com^
 ! AdAway
@@ -615782,6 +615904,8 @@ wykop.pl$badfilter
 ||pay.salisbike.dk^
 ! EasyPrivacy
 ||pay.truemoney.me^
+! OISD Big
+||pay.uspsstampsendicia.com^
 ! AdGuard DNS Filter
 ||pay.varietymode.com^
 ! OISD Big
@@ -615921,8 +616045,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||payme-paypal.com^
 ! OISD Big
-||payme-tools.vercel.app^
-! OISD Big
 ||paymeforward.com^
 ! OISD Big
 ||paymeiva8989.webcindario.com^
@@ -616032,8 +616154,6 @@ wykop.pl$badfilter
 ||paypal-services-suspended-unlcok.blogspot.be^
 ! OISD Big
 ||paypal-services-suspended-unlcok.blogspot.com^
-! OISD Big
-||paypal-sicherheits-check.com^
 ! OISD Big
 ||paypal-support-help.blogspot.be^
 ! OISD Big
@@ -616484,6 +616604,8 @@ wykop.pl$badfilter
 ||pbjs.digitalmatter.services^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||pbkbdwcqvirjx.site^
+! AdGuard DNS Filter, EasyList, OISD Big
+||pbkenihuvubfs.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||pbkexxgndyysd.online^
 ! AdGuard DNS Filter
@@ -617640,6 +617762,8 @@ wykop.pl$badfilter
 ||pdx-col.eum-appdynamics.com^
 ! OISD Big
 ||pdyc.dermals.org^
+! AdGuard DNS Filter
+||pdzbn1oe3.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||pdzmkymbyhqsu.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -622523,6 +622647,8 @@ wykop.pl$badfilter
 ! Dan Pollock, OISD Big
 ||photobucket.adnxs.com^
 ! OISD Big
+||photocereb.casa^
+! OISD Big
 ||photocloudstorage.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||photocopypredatorbears.com^
@@ -622660,8 +622786,6 @@ wykop.pl$badfilter
 ||phox2ey.bid^
 ! OISD Big
 ||phozeca.com^
-! OISD Big
-||php-web-server--unitmexi.replit.app^
 ! OISD Big
 ||php-web-server--usauarmeduc.replit.app^
 ! AdGuard DNS Filter
@@ -622954,6 +623078,8 @@ wykop.pl$badfilter
 ||pi-477151.lat^
 ! OISD Big
 ||pi-74751.lat^
+! OISD Big
+||pi-747871.lat^
 ! OISD Big
 ||pi-75718.lat^
 ! OISD Big
@@ -623565,6 +623691,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||pierredylan.com^
 ! OISD Big
+||pierremathues.be^
+! OISD Big
 ||pierrevalorette.store^
 ! OISD Big
 ||pierscienlokatava.net^
@@ -623830,6 +623958,8 @@ wykop.pl$badfilter
 ||pilier-fundalispro-com.pages.dev^
 ! OISD Big
 ||pilier-fundalispro.com^
+! OISD Big
+||pilieravoirisure.net^
 ! OISD Big
 ||pilierplacange.shop^
 ! OISD Big
@@ -627894,6 +628024,8 @@ wykop.pl$badfilter
 ||pjbiaclientes.digital^
 ! AdGuard DNS Filter, EasyPrivacy
 ||pjbncv.ode.co.kr^
+! AdGuard DNS Filter, EasyList, OISD Big
+||pjcfrlznnsuht.space^
 ! HaGeZi Normal, OISD Big
 ||pjcn.org^
 ! AdGuard DNS Filter
@@ -628060,6 +628192,8 @@ wykop.pl$badfilter
 ||pjvcbvjfrzniy.site^
 ! AdGuard DNS Filter
 ||pjvwf.roseanvil.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||pjwnhdhmkycwz.online^
 ! AdGuard DNS Filter
 ||pjxjbs.krueger-dirndl.at^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -628348,6 +628482,8 @@ wykop.pl$badfilter
 ||pl-25159215982193.shop^
 ! OISD Big
 ||pl-3144214.top^
+! OISD Big
+||pl-3262435787.cfd^
 ! HaGeZi Normal
 ||pl-37266-inneoferty-offert.rest^
 ! OISD Big
@@ -628372,6 +628508,8 @@ wykop.pl$badfilter
 ||pl-786hbjfds78afbshj.sbs^
 ! OISD Big
 ||pl-840027.cfd^
+! OISD Big
+||pl-872347898432.cyou^
 ! OISD Big
 ||pl-872347898432.sbs^
 ! OISD Big
@@ -628827,6 +628965,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||pl-payu-local.my.id^
 ! OISD Big
+||pl-payu-order-7395292.cfd^
+! OISD Big
 ||pl-payu-orderpay.my.id^
 ! OISD Big
 ||pl-payu-paczka.eu.cc^
@@ -628924,6 +629064,8 @@ wykop.pl$badfilter
 ||pl-zamowienie.shop^
 ! OISD Big
 ||pl-zamowienie012930.cfd^
+! OISD Big
+||pl-zamowienie192391238.cfd^
 ! OISD Big
 ||pl-zeltix-ai.com^
 ! OISD Big
@@ -634929,6 +635071,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||poczta-paczka.com^
 ! OISD Big
+||poczta-pl.zboxca.shop^
+! OISD Big
 ||poczta-polska.click-pay-poland.biz.id^
 ! OISD Big
 ||poczta-polska.click-pay-poland.web.id^
@@ -636954,6 +637098,8 @@ wykop.pl$badfilter
 ||pool.admedo.com^
 ! Dan Pollock
 ||pool.distilled.ie^
+! OISD Big
+||pool.hashvault.pro^
 ! HaGeZi Normal, OISD Big
 ||pool.hws.ru^
 ! EasyPrivacy
@@ -638210,8 +638356,6 @@ wykop.pl$badfilter
 ||portal.shatiby.sa^
 ! OISD Big
 ||portal.suporte-online.click^
-! OISD Big
-||portal.u8netempresacertificado.com^
 ! AdGuard DNS Filter
 ||portal.velpa.pl^
 ! AdGuard DNS Filter
@@ -638683,6 +638827,8 @@ wykop.pl$badfilter
 ! Dan Pollock
 ||post-canada-reschedule2024.com^
 ! OISD Big
+||post-ch.dynv6.net^
+! OISD Big
 ||post-covid.world^
 ! AdAway, AdGuard DNS Filter
 ||post-log.pushwoosh.com^
@@ -638738,7 +638884,7 @@ wykop.pl$badfilter
 ||post24pl.eu.cc^
 ! OISD Big
 ||post5255.org^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||posta-478a7a.webflow.io^
 ! OISD Big
 ||posta-d5012.firebaseapp.com^
@@ -639982,6 +640128,8 @@ wykop.pl$badfilter
 ||pp-cdnfile1pcdn.msstatic.com^
 ! HaGeZi Normal
 ||pp-handels-gmbh.myshopify.com^
+! OISD Big
+||pp-login.top^
 ! AdGuard DNS Filter
 ||pp.fitnesshubbd.xyz^
 ! Dan Pollock
@@ -640844,6 +640992,8 @@ wykop.pl$badfilter
 ||prasserie.openapp.link^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||pratalripple.click^
+! AdGuard DNS Filter, EasyList
+||prategybes.cfd^
 ! HaGeZi Normal, OISD Big
 ||praterage-colled.com^
 ! uBO Badware
@@ -641134,7 +641284,7 @@ wykop.pl$badfilter
 ||prebid-server-sin1.rubiconproject.com^
 ! HaGeZi Normal
 ||prebid-server-sjc4.rubiconproject.com^
-! HaGeZi Normal
+! HaGeZi Normal, OISD Big
 ||prebid-server.connatix.com^
 ! HaGeZi Normal
 ||prebid-server.dpgmedia.net^
@@ -642311,8 +642461,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||pretshirts.online^
 ! OISD Big
-||pretty-arrow-198260.framer.app^
-! OISD Big
 ||pretty-fly-4.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||pretty-fly4.com^
@@ -642755,6 +642903,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||prime-facture-index.com^
 ! OISD Big
+||prime-gamma-eight.vercel.app^
+! OISD Big
 ||prime-gerer-adhesion.kimi.page^
 ! HaGeZi Normal
 ||prime-hunter.com^
@@ -642998,8 +643148,6 @@ wykop.pl$badfilter
 ||primerorbit.info^
 ! HaGeZi Normal
 ||primerouteshippingco.com^
-! OISD Big
-||primes-retractations.com^
 ! OISD Big
 ||primesala.top^
 ! OISD Big
@@ -645270,6 +645418,8 @@ wykop.pl$badfilter
 ||profile-ourtime.*.workers.dev^$doc
 ! AdGuard DNS Filter
 ||profile-update.healthgrades.com^
+! OISD Big
+||profile-verification-center.vercel.app^
 ! AdAway
 ||profile.adkmob.com^
 ! AdGuard DNS Filter
@@ -645808,8 +645958,6 @@ wykop.pl$badfilter
 ||prognosticon2025.com^
 ! OISD Big
 ||progr4essive.com^
-! OISD Big
-||program-26.my.id^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||program3.com^
 ! EasyList
@@ -650131,8 +650279,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||pub-5ad78922363d4a128861ffd45c7bae37.r2.dev^
 ! OISD Big
-||pub-5b7d82e065ea4e2db598b3732faf9699.r2.dev^
-! OISD Big
 ||pub-5ba29ad4809649d9a1d1b977fa046378.r2.dev^
 ! OISD Big
 ||pub-5bdced480951451d8719858fd689d485.r2.dev^
@@ -650232,8 +650378,6 @@ wykop.pl$badfilter
 ||pub-6667d6fae34341afbc620296ab6f1a80.r2.dev^
 ! OISD Big
 ||pub-66e912b43770436882b334d11d691328.r2.dev^
-! OISD Big
-||pub-671ae1ff64674c3ba9e54c618b905356.r2.dev^
 ! OISD Big
 ||pub-67936c280e6c4f24ae25f987a733c053.r2.dev^
 ! OISD Big
@@ -651033,8 +651177,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||pub-cae4ded32a464f59879d1e8d6cc6dfbf.r2.dev^
 ! OISD Big
-||pub-cb72691642c444eb900a44aa1d8a7107.r2.dev^
-! OISD Big
 ||pub-cbc31dc84ee04c70888389599c1a13d0.r2.dev^
 ! OISD Big
 ||pub-cbeeb81b1c2d40df823a412f702451a3.r2.dev^
@@ -651293,8 +651435,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||pub-e76511c8e4434245bc4d27a2045584d4.r2.dev^
 ! OISD Big
-||pub-e76f4606b9374613a8694aa4fda5c453.r2.dev^
-! OISD Big
 ||pub-e7be145935f648eaa59329583c5ab8b4.r2.dev^
 ! OISD Big
 ||pub-e83e5f8cebea4d3eb7a23a44c47d9d83.r2.dev^
@@ -651502,10 +651642,6 @@ wykop.pl$badfilter
 ||pub-fbe6fd4e8cae4599b13b8db10b19ff13.r2.dev^
 ! OISD Big
 ||pub-fc0afb84318e42bda06d5c35b30f5fc6.r2.dev^
-! OISD Big
-||pub-fc26cca0876d45fdaeabb32bbf9246c0.r2.dev^
-! OISD Big
-||pub-fc67a3cb849b4fc0a27910cbbc73584e.r2.dev^
 ! OISD Big
 ||pub-fc6dc735ff68445cae5ca2d946a8bfbb.r2.dev^
 ! OISD Big
@@ -653471,6 +653607,8 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||purelocalmedia.de^
 ! OISD Big
+||pureloginconfirmtiomtomovemessage-dpbwnbwn0obd.edgeone.dev^
+! OISD Big
 ||pureluxuria.com^
 ! HaGeZi Normal, OISD Big
 ||purelypulse.media^
@@ -654460,8 +654598,6 @@ wykop.pl$badfilter
 ||puxoqzask.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||puxypdnfammzb.online^
-! OISD Big
-||puyar.click^
 ! OISD Big
 ||puygfxuru.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -655492,6 +655628,8 @@ wykop.pl$badfilter
 ||pypwxvo.cn^
 ! OISD Big
 ||pypymoanlgiv.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||pyqebcokqcyvk.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||pyqezmcomuayf.website^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -656372,6 +656510,8 @@ wykop.pl$badfilter
 ||qakfzutan.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||qakojzobd.de^
+! EasyList
+||qakpnizykpvca.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||qaktrrxdgoqik.website^
 ! AdGuard DNS Filter
@@ -660340,6 +660480,8 @@ wykop.pl$badfilter
 ||qseqvo.a1securitycameras.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||qservz.com^
+! OISD Big
+||qsf84i16-jomoi2bv8-s7lx8cyr-0uwak46wtw.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||qsfklglwfpfmy.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -661772,6 +661914,8 @@ wykop.pl$badfilter
 ||quantumyieldai.live^
 ! OISD Big
 ||quantumyieldai.net^
+! OISD Big
+||quantumyieldaipro.com^
 ! OISD Big
 ||quantumzherx.com^
 ! OISD Big
@@ -664228,6 +664372,8 @@ wykop.pl$badfilter
 ||qypaizhuo.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||qypgnzjkoawpe.online^
+! AdGuard DNS Filter, EasyList
+||qypgqsfebajzc.online^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||qyplvnzcm1.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -666508,8 +666654,6 @@ wykop.pl$badfilter
 ||rakutorakyapitaru.net^
 ! OISD Big
 ||rakutorakyapitarutrade.com^
-! OISD Big
-||rakuview.trade^
 ! HaGeZi Normal
 ||rakxjt4c.ru^
 ! OISD Big
@@ -666714,6 +666858,8 @@ wykop.pl$badfilter
 ||ramrodspilawsunheedy.cyou^
 ! HaGeZi Normal, OISD Big
 ||ramsalt.com^
+! OISD Big
+||ramsbd.org^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||ramtaperla.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -667719,6 +667865,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||ravelora.pro^
 ! OISD Big
+||ravelqoris.net^
+! OISD Big
 ||ravelto.pro^
 ! OISD Big
 ||ravelyqor.com^
@@ -667810,8 +667958,6 @@ wykop.pl$badfilter
 ||ravioncryptiqaitrade.com^
 ! OISD Big
 ||raviosrtya.com^
-! OISD Big
-||raviprasad06.github.io^
 ! HaGeZi Normal, OISD Big
 ||raviral.com^
 ! OISD Big
@@ -668204,8 +668350,6 @@ wykop.pl$badfilter
 ||rbcholdings.com^
 ! EasyPrivacy
 ||rbcore-wlc-3.net.jumia.co.ke^
-! OISD Big
-||rbcroyalbank.vercel.app^
 ! HaGeZi Normal
 ||rbcv7s.ru^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -669456,8 +669600,6 @@ wykop.pl$badfilter
 ||read.meistercody.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||read.telecoms.com^
-! OISD Big
-||readable-works-198325.framer.app^
 ! EasyPrivacy
 ||readcube.com/assets/track_
 ! OISD Big
@@ -670096,7 +670238,7 @@ wykop.pl$badfilter
 ||reauth-7395283268.mygraphicssite.com^
 ! EasyPrivacy, HaGeZi Normal, OISD Big
 ||reauthenticator.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||reaverybarqueyogis.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||reavowsecoslocule.cyou^
@@ -671218,7 +671360,7 @@ wykop.pl$badfilter
 ||reddead-redemption.fr^
 ! HaGeZi Normal, OISD Big
 ||reddevilsrugby.co.uk^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||reddgobletsroscid.cfd^
 ! OISD Big
 ||reddi.com^
@@ -671976,6 +672118,8 @@ wykop.pl$badfilter
 ||reducedmaud.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||reducedoverturn.com^
+! AdGuard DNS Filter, EasyList
+||reducedpigeons.cyou^
 ! HaGeZi Normal, OISD Big
 ||reduceplan.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -672304,10 +672448,8 @@ wykop.pl$badfilter
 ||referer.pixplug.in^
 ! EasyPrivacy
 ||referforex.com^$third-party
-! AdGuard DNS Filter, HaGeZi Normal
+! HaGeZi Normal
 ||refericon.pl^
-! EasyPrivacy
-||refericon.pl^$third-party
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||refernumb.com^
 ! EasyPrivacy
@@ -672514,7 +672656,7 @@ wykop.pl$badfilter
 ||refracaires.online^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||refraction55.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||refracttwangs.rest^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||refrainsitimmovable.com^
@@ -674505,6 +674647,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||rendaurea.com^
 ! OISD Big
+||rendaurmence-ai.com^
+! OISD Big
 ||rendaurmence-fr.live^
 ! OISD Big
 ||rendaurmence.live^
@@ -674788,6 +674932,8 @@ wykop.pl$badfilter
 ||renewify.cc^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||renewnewss.net^
+! OISD Big
+||renewpremium.shop^
 ! OISD Big
 ||renews-helps.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -679694,7 +679840,7 @@ wykop.pl$badfilter
 ||rhododendron15.top^
 ! OISD Big
 ||rhoeinzuver.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||rhombicseclude.rest^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||rhombicsomeday.com^
@@ -680062,6 +680208,8 @@ wykop.pl$badfilter
 ||richeryawp.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||richescrumplekame.qpon^
+! AdGuard DNS Filter, EasyList
+||richesepirot.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||richeshumpies.com^
 ! OISD Big
@@ -680230,7 +680378,7 @@ wykop.pl$badfilter
 ||ridalomec.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ridcaajin.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||riddastore.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||riddenepigaea.cyou^
@@ -680983,8 +681131,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||rippinlips.holdmybeerconsulting.com^
 ! OISD Big
-||ripple-bank-ss.vercel.app^
-! OISD Big
 ||ripplebanque.fr^
 ! OISD Big
 ||rippleforesthome.life^
@@ -681383,6 +681529,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||rivellunpower.cyou^
 ! OISD Big
+||rivemont.shop^
+! OISD Big
 ||riven-trust.company^
 ! OISD Big
 ||riven-trust.live^
@@ -681636,6 +681784,8 @@ wykop.pl$badfilter
 ||riznacnik-hr.com^
 ! OISD Big
 ||riznacnik-hr.net^
+! OISD Big
+||riznovar-ai.net^
 ! OISD Big
 ||riznovar.digital^
 ! OISD Big
@@ -682000,6 +682150,8 @@ wykop.pl$badfilter
 ||rkw-gmbh.de^
 ! AdGuard DNS Filter
 ||rkwlup.le-noble.com^
+! OISD Big
+||rkxfakawjd-gr2q3880-f6nud6p-ofoxcnyj09.pages.dev^
 ! AdGuard DNS Filter, EasyPrivacy
 ||rkxmow.novasol-vacaciones.es^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -683450,7 +683602,7 @@ wykop.pl$badfilter
 ||rochevaleurex.com^
 ! OISD Big
 ||rochevaleurex.shop^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||rochingsambara.cyou^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||rociestdromedcoppas.cyou^
@@ -685278,8 +685430,6 @@ wykop.pl$badfilter
 ||rothburykindergarten.co.uk^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||rothermophony.com^
-! OISD Big
-||rotigjspfmb.freehosting.dev^
 ! HaGeZi Normal, OISD Big
 ||rotimia.com^
 ! HaGeZi Normal, OISD Big
@@ -685534,8 +685684,6 @@ wykop.pl$badfilter
 ||roupieremblema.qpon^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||rousedobjectsfunds.com^
-! OISD Big
-||rousel.form5782486.pro^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||rousesnp.com^
 ! OISD Big
@@ -686708,6 +686856,8 @@ wykop.pl$badfilter
 ||rrhtosrokmrps.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||rridkfosngbvw.website^
+! AdGuard DNS Filter, EasyList, OISD Big
+||rrihylxfibgxm.online^
 ! AdGuard DNS Filter
 ||rriijh.itsco.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -686782,6 +686932,8 @@ wykop.pl$badfilter
 ||rrvllvxqfobil.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||rrvzwokfyhwzd.space^
+! AdGuard DNS Filter, EasyList
+||rrwpkcipjmtml.online^
 ! HaGeZi Normal, OISD Big
 ||rrxjmloqctbgn.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -690345,6 +690497,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||rukikyopro.lovable.app^
 ! OISD Big
+||rukkelo-lemzari-dordumi.pages.dev^
+! OISD Big
 ||ruktem.shop^
 ! OISD Big
 ||rukven.shop^
@@ -690399,9 +690553,13 @@ wykop.pl$badfilter
 ! HaGeZi Normal
 ||rulive.ru^
 ! OISD Big
+||rulkelo-bavdoro-rennelo.pages.dev^
+! OISD Big
 ||rulmek.shop^
 ! OISD Big
-||rulmuko-vazdelo-cu20.pages.dev^
+||rulmero-dazkumo-velzelo-dks.pages.dev^
+! OISD Big
+||rulmero-velkari-dazdoro.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||ruloc.com^
 ! OISD Big
@@ -690411,7 +690569,15 @@ wykop.pl$badfilter
 ! OISD Big
 ||rultek.shop^
 ! OISD Big
-||rulvuko-kavmero-cu12.pages.dev^
+||rulvuko-kervani-mavdari.pages.dev^
+! OISD Big
+||rulzari-dazvuko-mavkelo.pages.dev^
+! OISD Big
+||rulzari-zulmuko-dulselo.pages.dev^
+! OISD Big
+||rulzelo-velkari-dazmuko.pages.dev^
+! OISD Big
+||rulzuko-dorkari-mavvori.pages.dev^
 ! AdGuard DNS Filter
 ||rum*.a.trbcdn.net^
 ! AdGuard DNS Filter
@@ -694847,8 +695013,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||s.team-jv.com^
 ! OISD Big
-||s.team-kf.cc^
-! OISD Big
 ||s.team-lp.com^
 ! OISD Big
 ||s.team-ok.com^
@@ -698143,8 +698307,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||sailingasgard.com^
 ! OISD Big
-||sailingnordicsun.com^
-! OISD Big
 ||sailingpointkefalonia.com^
 ! OISD Big
 ||sailingvybes.com^
@@ -700431,8 +700593,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||saoloivarrema.info^
 ! OISD Big
-||saomaibt.com^
-! OISD Big
 ||saonecoursoria.click^
 ! OISD Big
 ||saonecoursoria.com^
@@ -700638,8 +700798,6 @@ wykop.pl$badfilter
 ||sarafan.fun^
 ! HaGeZi Normal, OISD Big
 ||sarafinance.in^
-! OISD Big
-||sarah2442.github.io^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||sarahagyrate.cyou^
 ! HaGeZi Normal, OISD Big
@@ -700784,6 +700942,8 @@ wykop.pl$badfilter
 ||sarver.khatirajbd.com^
 ! AdGuard DNS Filter
 ||sarver.shobjibazar.com^
+! OISD Big
+||sarvexid-fr.net^
 ! OISD Big
 ||sarvexid.co.uk^
 ! OISD Big
@@ -700930,6 +701090,8 @@ wykop.pl$badfilter
 ||satarget.southaustralia.com^
 ! OISD Big
 ||satcom1.co.uk^
+! AdGuard DNS Filter, EasyList
+||satdconkinginlook.cfd^
 ! OISD Big
 ||satelietshop.nl^
 ! OISD Big
@@ -702962,8 +703124,6 @@ wykop.pl$badfilter
 ||schemaapp.com/pagecount
 ! OISD Big
 ||schemaleap1.com^
-! OISD Big
-||schemas-portaledge.calendar.microsoftsolutions.hccspead.com^
 ! Dan Pollock
 ||schemas.microsoft.akadns.net^
 ! OISD Big
@@ -703494,6 +703654,8 @@ wykop.pl$badfilter
 ||scl6gc5l.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||sclatecerion.shop^
+! OISD Big
+||scleraggra.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||sclereyede.cyou^
 ! OISD Big
@@ -707064,7 +707226,7 @@ wykop.pl$badfilter
 ||secure.easy0bark.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||secure.ec4u.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||secure.eicar.org^
 ! EasyPrivacy, OISD Big
 ||secure.emeu0circ.com^
@@ -707424,7 +707586,7 @@ wykop.pl$badfilter
 ||secure.mycalcas.com^
 ! uBO Badware
 ||secure.mygov.$doc
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||secure.na2.adobesign.com^
 ! EasyPrivacy
 ||secure.navy9gear.com^
@@ -708726,6 +708888,8 @@ wykop.pl$badfilter
 ||securmarksykkel.no^
 ! OISD Big
 ||securo360.com^
+! OISD Big
+||securoomaipt.shop^
 ! OISD Big
 ||securpassverif-ca.com^
 ! OISD Big
@@ -710892,6 +711056,8 @@ wykop.pl$badfilter
 ||sentimentssmuggleask.com^
 ! OISD Big
 ||sentimewwntalisescapulars.info^
+! OISD Big
+||sentinel-2007.vercel.app^
 ! HaGeZi Normal, OISD Big
 ||sentinel-288bb.firebaseapp.com^
 ! OISD Big
@@ -711268,7 +711434,7 @@ wykop.pl$badfilter
 ||sepiarypooris.com^
 ! AdGuard DNS Filter
 ||sepidrabbit.net.mydays.de^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||sepiostthruoutstarik.cyou^
 ! HaGeZi Normal
 ||sepkicks.com^
@@ -722654,7 +722820,7 @@ wykop.pl$badfilter
 ||servicecreditagricole.fr^
 ! HaGeZi Normal, OISD Big
 ||servicecut.meizu.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||servicedassistance.weebly.com^
 ! OISD Big
 ||servicedesk.heydudesshoesusa.com^
@@ -724878,8 +725044,6 @@ wykop.pl$badfilter
 ||sg3.notarize.com^
 ! AdGuard DNS Filter
 ||sg3.steuergo.de^
-! OISD Big
-||sg552.github.io^
 ! OISD Big
 ||sg92.com^
 ! OISD Big
@@ -738427,6 +738591,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||shadowmeadowcraft.live^
 ! OISD Big
+||shadownwow.github.io^
+! OISD Big
 ||shadowstonehaven.info^
 ! OISD Big
 ||shadowwindhaven.digital^
@@ -742426,6 +742592,8 @@ wykop.pl$badfilter
 ||showyoursite.com^$third-party
 ! AdGuard DNS Filter
 ||showzyeye.com^
+! OISD Big
+||shp-project-document-review.b-cdn.net^
 ! uBO Privacy
 ||shp.ee/open/noti_email?redir=http$doc,urlskip=?redir
 ! AdGuard DNS Filter
@@ -742656,8 +742824,6 @@ wykop.pl$badfilter
 ||shuckedremerge.cfd^
 ! EasyPrivacy
 ||shueisha.online/op/analytics.js
-! OISD Big
-||shufengly.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||shuffele.com^
 ! OISD Big
@@ -743160,7 +743326,7 @@ wykop.pl$badfilter
 ||sidishoesinfrance.fr^
 ! AdGuard DNS Filter
 ||sidjgh.monamenagementjardin.fr^
-! AdGuard DNS Filter, EasyList
+! AdGuard DNS Filter, EasyList, OISD Big
 ||sidkuznfeawp.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||sidlersmisses.cyou^
@@ -743593,6 +743759,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||signalcormax600.click^
 ! OISD Big
+||signalcormax600.com^
+! OISD Big
 ||signalerymax-fin-com.pages.dev^
 ! OISD Big
 ||signalerymaxfin.live^
@@ -743718,8 +743886,6 @@ wykop.pl$badfilter
 ||signifyd.com^$third-party
 ! OISD Big
 ||signin-att-com-dynamic-iamlrr-lrrcontroller0.weeblysite.com^
-! OISD Big
-||signin-att-yahoo.weeblysite.com^
 ! OISD Big
 ||signin-btconnect.w3spaces.com^
 ! OISD Big
@@ -747704,7 +747870,7 @@ wykop.pl$badfilter
 ||skxnmrqwbcsez.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||skxtpqawwqfea.space^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||sky-109989.square.site^
 ! HaGeZi Normal
 ||sky-borders.com^
@@ -748534,6 +748700,8 @@ wykop.pl$badfilter
 ||slide-avita-pip.com^
 ! OISD Big
 ||slide-avitapip.pro^
+! OISD Big
+||slide-avonex-400.net^
 ! OISD Big
 ||slide-avonex400.live^
 ! OISD Big
@@ -760752,6 +760920,8 @@ wykop.pl$badfilter
 ||smokeapi.com^
 ! OISD Big
 ||smokeboxoffice.com^
+! AdGuard DNS Filter, EasyList
+||smokecirusesgalena.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||smokerglum.com^
 ! HaGeZi Normal
@@ -763486,8 +763656,6 @@ wykop.pl$badfilter
 ||soft-com.biz^
 ! OISD Big
 ||soft-darkness-2a10.alanalupe998bvb1.workers.dev^
-! OISD Big
-||soft-data-709908.framer.app^
 ! HaGeZi Normal, OISD Big
 ||soft-hack.net^
 ! HaGeZi Normal
@@ -764712,8 +764880,6 @@ wykop.pl$badfilter
 ||soliq-qaytarish.pro^
 ! OISD Big
 ||solisiacorev17.com^
-! OISD Big
-||solisita-pichincha-ecuador.lovable.app^
 ! OISD Big
 ||solisita5611pc-ecuador-prompt.lovable.app^
 ! OISD Big
@@ -766771,6 +766937,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||sorjanmadri.online^
 ! OISD Big
+||sorkumo-yelkumo-lumravo.pages.dev^
+! OISD Big
 ||sorms.mjt.lu^
 ! HaGeZi Normal
 ||sornavellon.com^
@@ -767014,6 +767182,8 @@ wykop.pl$badfilter
 ||sotelsystems.actonservice.com^
 ! uBO Ads
 ||sotemnovinhas.com/*.gif$image
+! AdGuard DNS Filter, EasyList
+||soterfudge.com^
 ! HaGeZi Normal
 ||sothebys.com.102.122.2o7.net^
 ! HaGeZi Normal
@@ -767100,7 +767270,7 @@ wykop.pl$badfilter
 ||soul.sogoform.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||soulclicking.com^
-! AdGuard DNS Filter, EasyList, OISD Big
+! AdGuard DNS Filter, EasyList
 ||souldearth.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||souldiefora.com^
@@ -767458,6 +767628,8 @@ wykop.pl$badfilter
 ||sov.stream^
 ! EasyPrivacy
 ||sov.stream^$third-party
+! OISD Big
+||sova.cam^
 ! HaGeZi Normal
 ||sova.ru.net^
 ! OISD Big
@@ -768103,8 +768275,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||sp11ct-polnix-biz8-zarsel-havrek.pages.dev^
 ! OISD Big
-||sp11ct-quarsik-biz8-drelon-maxvir.pages.dev^
-! OISD Big
 ||sp11ct-velnor-biz8-prasik-lomzer.pages.dev^
 ! OISD Big
 ||sp11ct-vexlan-biz8-polmer-drunix.pages.dev^
@@ -768114,7 +768284,7 @@ wykop.pl$badfilter
 ||sp12ct-kamdor-biz-fresik-harnel.pages.dev^
 ! OISD Big
 ||sp12ct-lordik-biz-prandel-hensor.pages.dev^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||sp12ct-vardor-biz-helsik-zamnor.pages.dev^
 ! AdGuard DNS Filter
 ||sp15569p.com^
@@ -768157,25 +768327,25 @@ wykop.pl$badfilter
 ! OISD Big
 ||sp248730.sitebeat.crazydomains.com^
 ! OISD Big
+||sp24ct-muri-biz-varek-zulo.pages.dev^
+! OISD Big
 ||sp25ct7-erlmok-biz-vemri-darsok.pages.dev^
 ! OISD Big
 ||sp280715.sitebeat.crazydomains.com^
 ! OISD Big
-||sp28ct-bunor-biz-zavel-vitek.pages.dev^
-! OISD Big
-||sp28ct-gorem-biz-vazul-zitek.pages.dev^
-! OISD Big
-||sp28ct-hazem-biz-quril-vorek.pages.dev^
-! OISD Big
-||sp28ct11-vemzaro-biz-kulnaki.pages.dev^
+||sp28ct11-dazvuni-biz-zemrako.pages.dev^
 ! OISD Big
 ||sp28ct5-nolvi-biz-zemur-fakti.pages.dev^
 ! OISD Big
-||sp29ct-mavru-biz-zekti-lonem.pages.dev^
+||sp29ct-felvi-biz-nakro-tumel.pages.dev^
+! OISD Big
+||sp29ct-pelvi-biz-rumak-forti.pages.dev^
 ! OISD Big
 ||sp29ct-zemik-biz-rulro-vakti.pages.dev^
 ! OISD Big
 ||sp29ct-zemur-biz-lakti-fervo.pages.dev^
+! OISD Big
+||sp29ct-zumvi-biz-felak-ronto.pages.dev^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||sp3.baidu.com^
 ! OISD Big
@@ -768214,6 +768384,10 @@ wykop.pl$badfilter
 ||sp56788.com^
 ! OISD Big
 ||sp588226.sitebeat.site^
+! OISD Big
+||sp5ct12-mavluko-biz-8t7.pages.dev^
+! OISD Big
+||sp5ct12-molvari-biz.pages.dev^
 ! AdGuard DNS Filter
 ||sp61889p.com^
 ! OISD Big
@@ -769552,6 +769726,8 @@ wykop.pl$badfilter
 ||spicevikings.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||spicewaxworks.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||spichufzarhiu.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||spicy-effect.com^
 ! OISD Big
@@ -771290,6 +771466,8 @@ wykop.pl$badfilter
 ||spoolspelage.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big, Peter Lowe
 ||spoonballoon.com^
+! AdGuard DNS Filter, EasyList
+||spooneyagamous.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||spoonfulzine.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
@@ -771906,6 +772084,8 @@ wykop.pl$badfilter
 ||springboard.aon.com^
 ! HaGeZi Normal, OISD Big
 ||springboardplatform.com^
+! OISD Big
+||springboardscalingsol.pages.dev^
 ! HaGeZi Normal
 ||springclearance.club^
 ! HaGeZi Normal, OISD Big
@@ -773356,6 +773536,8 @@ wykop.pl$badfilter
 ||srqponmd.carte-gr.total.fr^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||srqxnvjdd.com^
+! EasyList
+||srrahaaaskfnu.online^
 ! EasyPrivacy
 ||srratl.mona-mode.at^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -822942,7 +823124,7 @@ wykop.pl$badfilter
 ||stats.myfidm.fidm.edu^
 ! EasyPrivacy
 ||stats.myherocard.com^
-! EasyPrivacy, HaGeZi Normal
+! EasyPrivacy, HaGeZi Normal, OISD Big
 ||stats.myibtimes.com^
 ! AdGuard DNS Filter
 ||stats.mykiwi.blog^
@@ -829024,6 +829206,8 @@ wykop.pl$badfilter
 ||stmzzs.com^
 ! OISD Big
 ||stn88.com^
+! OISD Big
+||stn898sjp-4z5eruygbi-6k1b65wp-l2ln75v4f2.pages.dev^
 ! HaGeZi Normal
 ||stndrdchrtrdbnkkrlmtdprd.112.2o7.net^
 ! OISD Big
@@ -833373,6 +833557,8 @@ wykop.pl$badfilter
 ! EasyPrivacy
 ||succeedscene.com^$domain=theguardian.com
 ! OISD Big
+||succesadevsolutinam.pages.dev^
+! OISD Big
 ||succesdirecticiu.digital^
 ! OISD Big
 ||succesdirecticiu.pro^
@@ -833896,8 +834082,6 @@ wykop.pl$badfilter
 ||suitesmart.com^
 ! OISD Big
 ||suitestartr.wixstudio.com^
-! OISD Big
-||suitetresor.wixstudio.com^
 ! HaGeZi Normal
 ||suitgamer.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -833958,8 +834142,6 @@ wykop.pl$badfilter
 ||suividossier-bergogne.fr^
 ! OISD Big
 ||suivie-colis.fr^
-! OISD Big
-||suivienlignech.info^
 ! OISD Big
 ||suiviexpedition.fr^
 ! OISD Big
@@ -835841,8 +836023,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||support-pl.eu.cc^
 ! OISD Big
-||support-plateformevideoabo.com^
-! OISD Big
 ||support-qonto.fr^
 ! OISD Big
 ||support-relay-livraison.com^
@@ -836020,6 +836200,8 @@ wykop.pl$badfilter
 ||supportsentparticle.com^
 ! Dan Pollock
 ||supportservice-dragonfly.duckdns.org^
+! OISD Big
+||supportsite.help^
 ! OISD Big
 ||supportsocks.fr^
 ! OISD Big
@@ -836480,7 +836662,7 @@ wykop.pl$badfilter
 ||survey.xo.com^
 ! OISD Big
 ||survey.zigpoll.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||survey.zohopublic.eu^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||surveybindgeneration.com^
@@ -837430,6 +837612,8 @@ wykop.pl$badfilter
 ||svside.trilogo.com.br^
 ! AdGuard DNS Filter
 ||svsjjf.inkpixi.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||svslttektlbbp.site^
 ! AdGuard DNS Filter
 ||svst.pubandgo.de^
 ! OISD Big
@@ -839161,6 +839345,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||swissposttracking.31-56-209-175.cpanel.site^
 ! OISD Big
+||swissquant-ai.com^
+! OISD Big
 ||swissquantai.net^
 ! EasyPrivacy
 ||swissquote.com/SQB.Microsoft.Tracking/TrackPage.aspx?
@@ -839542,6 +839728,8 @@ wykop.pl$badfilter
 ||sxgbnjmbqacpw.space^
 ! HaGeZi Normal
 ||sxgeo.city^
+! AdGuard DNS Filter, EasyList, OISD Big
+||sxgrlpsptwjrs.online^
 ! HaGeZi Normal
 ||sxguowei.com^
 ! OISD Big
@@ -844865,6 +845053,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||t7fv5mjt8i.com^
 ! OISD Big
+||t7fzpkg-lcld9wlcgp-wvmymmfgac-rpbkguvq.pages.dev^
+! OISD Big
 ||t7g743.close.futureisready.com^
 ! OISD Big
 ||t7game.top^
@@ -849020,8 +849210,6 @@ wykop.pl$badfilter
 ||talkandtypeapp.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||talkative-version.pro^
-! OISD Big
-||talkavi-rennari-falkari.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||talkbill2024.wixstudio.io^
 ! AdGuard DNS Filter
@@ -850918,8 +851106,6 @@ wykop.pl$badfilter
 ||tariralodevaden.sbs^
 ! OISD Big
 ||tarivenk.com^
-! OISD Big
-||tarjetaliderbci.onrender.com^
 ! HaGeZi Normal, OISD Big
 ||tarjetarojaonline.tv^
 ! OISD Big
@@ -852520,8 +852706,6 @@ wykop.pl$badfilter
 ||tcq8w7nlwrjwrnji88b8lie7i686m2m.rest^
 ! HaGeZi Normal
 ||tcqpesps.shop^
-! OISD Big
-||tcqwfx-o463-sydi-ope8v2-rb1.pages.dev^
 ! Dan Pollock
 ||tcr.tynt.com^
 ! AdGuard DNS Filter
@@ -857491,8 +857675,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||telstramail-jsk-mogin.weebly.com^
 ! OISD Big
-||telstramail-kyc-kith.weebly.com^
-! OISD Big
 ||telstramail-kyc-trial.weebly.com^
 ! OISD Big
 ||telstramail-kyc-try.weebly.com^
@@ -859842,6 +860024,8 @@ wykop.pl$badfilter
 ||testserver.mito.hu^
 ! OISD Big
 ||testshablon.pro^
+! OISD Big
+||testshop.fwch.pl^
 ! EasyPrivacy
 ||testsocial.eduthrill.com^
 ! OISD Big
@@ -859982,8 +860166,6 @@ wykop.pl$badfilter
 ||tetdigital-analytics.tetapps.com^
 ! HaGeZi Normal
 ||tetdigital-analytics.transhub.io^
-! OISD Big
-||tetes-air.pages.dev^
 ! HaGeZi Normal
 ||tether-group.com^
 ! HaGeZi Normal
@@ -860986,6 +861168,8 @@ wykop.pl$badfilter
 ||tfwjj.com^
 ! AdGuard DNS Filter
 ||tfwloy.perene.fr^
+! AdGuard DNS Filter, EasyList, OISD Big
+||tfwmdeepntxox.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||tfxipmcetrqiu.website^
 ! HaGeZi Normal
@@ -865796,6 +865980,8 @@ wykop.pl$badfilter
 ||tickets-louvre.fr^
 ! OISD Big
 ||tickets-sprawnymarketing.com^
+! OISD Big
+||tickets-warsawaisummit.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||tickets.gs-warriors.com^
 ! AdGuard DNS Filter
@@ -867202,7 +867388,7 @@ wykop.pl$badfilter
 ||tingtuba.com^
 ! HaGeZi Normal, OISD Big
 ||tingyun.com^
-! AdGuard DNS Filter
+! AdGuard DNS Filter, OISD Big
 ||tinhay.live^
 ! AdGuard DNS Filter, OISD Big
 ||tinhay24h.pro^
@@ -869011,6 +869197,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||tkgml.jessicalondon.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
+||tkhoipwyfzdxq.space^
+! AdGuard DNS Filter, EasyList, OISD Big
 ||tkiacmhhaob.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||tkisgextlkzce.site^
@@ -869104,6 +869292,8 @@ wykop.pl$badfilter
 ||tknjwonueowwc.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||tknnawozqehad.online^
+! AdGuard DNS Filter, EasyList
+||tkoozmsagpi.in^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||tkouaelagdzhx.space^
 ! OISD Big
@@ -870210,6 +870400,8 @@ wykop.pl$badfilter
 ||tmlhc.dreamtimecreations.com^
 ! OISD Big
 ||tmlloyd.com^
+! OISD Big
+||tmlnd-aij-9fm1-3a29z-12122026-aa.pages.dev^
 ! EasyPrivacy
 ||tmlt.actonservice.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -870858,6 +871050,8 @@ wykop.pl$badfilter
 ||tnodehash.site^
 ! AdGuard DNS Filter
 ||tnpfv.iconiclondoninc.com^
+! AdGuard DNS Filter, EasyList
+||tnpkgrannam.com^
 ! AdGuard DNS Filter
 ||tnpubr.trendhim.ie^
 ! AdGuard DNS Filter
@@ -872256,8 +872450,6 @@ wykop.pl$badfilter
 ||tonicheaviness.com^
 ! OISD Big
 ||tonicomaga.vercel.app^
-! OISD Big
-||tonicopoderosomagal.vercel.app^
 ! HaGeZi Normal
 ||tonies-de.com^
 ! OISD Big
@@ -874213,8 +874405,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||totalsystemcare.com^
 ! OISD Big
-||totaltools.vipishop.com^
-! OISD Big
 ||totalvelocity.com^
 ! HaGeZi Normal, OISD Big
 ||totalwebshield.com^
@@ -874520,6 +874710,8 @@ wykop.pl$badfilter
 ||tovar-promo.com^
 ! OISD Big
 ||tovarix-nl.live^
+! OISD Big
+||tovarix-sbs.net^
 ! OISD Big
 ||tovarix.live^
 ! OISD Big
@@ -882282,8 +882474,6 @@ wykop.pl$badfilter
 ||track.rastreototal.site^
 ! AdGuard DNS Filter
 ||track.rayssa.academy^
-! OISD Big
-||track.rbfcu.org^
 ! HaGeZi Normal
 ||track.reallifediy.com^
 ! AdGuard DNS Filter, HaGeZi Normal
@@ -889917,6 +890107,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||tradesired-ai.com^
 ! OISD Big
+||tradesired-ai.net^
+! OISD Big
 ||tradesired-ca.com^
 ! OISD Big
 ||tradesired-engine.digital^
@@ -891249,8 +891441,6 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||translatingshrinkspelling.com^
 ! OISD Big
-||translation-service-houston.com^
-! OISD Big
 ||translationbuddy.com^
 ! OISD Big
 ||translationwell.com^
@@ -891686,6 +891876,8 @@ wykop.pl$badfilter
 ||travix.com/log
 ! EasyPrivacy
 ||travix.com/metrics
+! OISD Big
+||travmarn-biz-florvund-skameli.pages.dev^
 ! OISD Big
 ||travnek.click^
 ! OISD Big
@@ -893162,8 +893354,6 @@ wykop.pl$badfilter
 ||trezikhelmgpt.org^
 ! OISD Big
 ||trezo-ai.weebly.com^
-! OISD Big
-||trezo-webs.zapier.app^
 ! OISD Big
 ||trezoiorbridge.weebly.com^
 ! OISD Big
@@ -896784,6 +896974,8 @@ wykop.pl$badfilter
 ||truepush.com^
 ! EasyPrivacy
 ||truepush.com^$third-party
+! AdGuard DNS Filter, EasyList
+||truercrock.click^
 ! OISD Big
 ||truerebuy.com^
 ! OISD Big
@@ -897225,8 +897417,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||truly6-eligendi12.cfd^
 ! OISD Big
-||truly6-enim16.cfd^
-! OISD Big
 ||truly6-enim79.cfd^
 ! OISD Big
 ||truly6-eum32.cfd^
@@ -897257,8 +897447,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||truly6-rem98.cfd^
 ! OISD Big
-||truly6-repellendus42.cfd^
-! OISD Big
 ||truly6-repudiandae15.cfd^
 ! OISD Big
 ||truly6-sed84.cfd^
@@ -897270,8 +897458,6 @@ wykop.pl$badfilter
 ||truly6-voluptatem3.cfd^
 ! OISD Big
 ||truly7-alias18.cfd^
-! OISD Big
-||truly7-architecto73.cfd^
 ! OISD Big
 ||truly7-distinctio56.cfd^
 ! OISD Big
@@ -898714,6 +898900,8 @@ wykop.pl$badfilter
 ||tse-telerama-fr-cddc.at-o.net^
 ! AdGuard DNS Filter, EasyPrivacy
 ||tse.telerama.fr^
+! OISD Big
+||tse7dm8a1-n37c337n5-2869842-v2ar6pa1.pages.dev^
 ! HaGeZi Normal, OISD Big
 ||tsearch.snssdk.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -902143,6 +902331,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||twinsoundrental.nl^
 ! OISD Big
+||twint.scnem2.com^
+! OISD Big
 ||twintwincasino.fr^
 ! OISD Big
 ||twinya.shop^
@@ -902860,8 +903050,6 @@ wykop.pl$badfilter
 ||tybuniaoceuhy.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||tyburnpenalty.com^
-! OISD Big
-||tyccsyw.weebly.com^
 ! OISD Big
 ||tychelogistics.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -903847,6 +904035,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||u2m.ru^
 ! OISD Big
+||u2q-s7a20-h0r-aanec9-l5hk.pages.dev^
+! OISD Big
 ||u2sk3.codesandbox.io^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||u2smartlinks.com^
@@ -904348,6 +904538,8 @@ wykop.pl$badfilter
 ||uarpzajluulqp.online^
 ! AdGuard DNS Filter, EasyPrivacy
 ||uarrdg.landsofamerica.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||uarsccjydrltw.space^
 ! AdGuard DNS Filter
 ||uascj.bchurunway.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -904798,8 +904990,6 @@ wykop.pl$badfilter
 ||uc.xddi.ru^
 ! OISD Big
 ||uc2.atobo.com.cn^
-! OISD Big
-||uc2rf0s1s8-3395839-zzwe6puo2-3xb0urmtg.pages.dev^
 ! OISD Big
 ||uc2ynd.close.futureisready.com^
 ! AdGuard DNS Filter
@@ -905622,6 +905812,8 @@ wykop.pl$badfilter
 ||uexgzfjejuxye.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||uexkrmglcmebk.space^
+! OISD Big
+||ueya.mx^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||ueya0wo6m.com^
 ! OISD Big
@@ -906606,8 +906798,6 @@ wykop.pl$badfilter
 ||uitopadxdy.com^
 ! EasyList
 ||uitopadxdy.com^$popup
-! OISD Big
-||uiuasortemaiiis.vercel.app^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||uiuhawavotxsv.space^
 ! EasyPrivacy
@@ -908038,6 +908228,8 @@ wykop.pl$badfilter
 ||ultratrade-digital.pages.dev^
 ! OISD Big
 ||ultratrade.digital^
+! OISD Big
+||ultratradeengine.com^
 ! OISD Big
 ||ultratrck.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
@@ -910652,6 +910844,8 @@ wykop.pl$badfilter
 ||uncilingalin.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||uncinchambash.com^
+! OISD Big
+||uncindisqu.casa^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||uncitedpursilyinhumer.cyou^
 ! OISD Big
@@ -911086,6 +911280,8 @@ wykop.pl$badfilter
 ||unfylmjytbkic.space^
 ! OISD Big
 ||ungainljjiest.info^
+! AdGuard DNS Filter, EasyList
+||ungaiteosellescissil.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||ungarokitabileewill.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
@@ -912118,6 +912314,8 @@ wykop.pl$badfilter
 ||unjnxrzonftrw.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||unjoyedsnugify.cfd^
+! AdGuard DNS Filter, EasyList
+||unjqgacwfcwjm.space^
 ! AdGuard DNS Filter
 ||unjqhk.lashkaraa.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
@@ -913094,6 +913292,8 @@ wykop.pl$badfilter
 ||uorio.smartmoneytrading.com^
 ! AdGuard DNS Filter
 ||uormn.cellitas.com^
+! OISD Big
+||uorvaxim-biz-lomquxemi-k6t4pz85.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||uosvpkrplvxlr.online^
 ! OISD Big
@@ -913120,6 +913320,8 @@ wykop.pl$badfilter
 ||uoydzaom.xyz^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||uozbwocqypahe.site^
+! OISD Big
+||up---hold-login-sso.typedream.app^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||up-banner.wavecdn.de^
 ! HaGeZi Normal, OISD Big
@@ -913436,8 +913638,6 @@ wykop.pl$badfilter
 ||updateaccesssmokeplanet.net.mydays.de^
 ! Dan Pollock
 ||updateapps.net^
-! OISD Big
-||updatearubaspidopt2.beer^
 ! Dan Pollock
 ||updateauto.preparevideosafesystem4unow.space^
 ! OISD Big
@@ -913772,7 +913972,7 @@ wykop.pl$badfilter
 ||uploadrecord.com^
 ! HaGeZi Normal, OISD Big
 ||uploads.codesandbox.io^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||uploads.strikinglycdn.com^
 ! HaGeZi Normal, OISD Big
 ||uploads.tmweb.ru^
@@ -914738,7 +914938,7 @@ wykop.pl$badfilter
 ||url-space.org^
 ! EasyPrivacy
 ||url.density.exchange^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||url.emailprotection.link^
 ! OISD Big
 ||url.in.th^
@@ -914788,8 +914988,6 @@ wykop.pl$badfilter
 ||url3781.host.inreception.com^
 ! EasyPrivacy
 ||url3788.blazepizza.com^
-! OISD Big
-||url4084.muncha.com^
 ! EasyPrivacy
 ||url4142.dev.att.llabs.io^
 ! EasyPrivacy
@@ -915428,7 +915626,7 @@ wykop.pl$badfilter
 ||us13webzoom.us^
 ! uBO Badware
 ||us13webzoom.us^$all
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||us14.admin.mailchimp.com^
 ! AdGuard DNS Filter
 ||us15cnst2.net.mydays.de^
@@ -916256,6 +916454,8 @@ wykop.pl$badfilter
 ||usherfetid.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||usherjusticefalling.com^
+! AdGuard DNS Filter, EasyList
+||ushersena.cfd^
 ! HaGeZi Normal
 ||ushimairi.com^
 ! OISD Big
@@ -918130,8 +918330,6 @@ wykop.pl$badfilter
 ||uts.auction.co.kr^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||uts.gmarket.co.kr^
-! OISD Big
-||utsav-tech-bit.github.io^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||utsgw.auction.co.kr^
 ! HaGeZi Normal
@@ -920012,8 +920210,6 @@ wykop.pl$badfilter
 ||v4hxv1tw0.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||v4ox630nia.com^
-! OISD Big
-||v4q638p-1a5sy8v9-64308036-7e33iyt.pages.dev^
 ! AdAway
 ||v4r9z-3jgr1.ads.tremorhub.com^
 ! AdAway
@@ -921979,6 +922175,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||vantera-oxilan-mx.com^
 ! OISD Big
+||vanterp.pl^
+! OISD Big
 ||vanterra-capital.net^
 ! OISD Big
 ||vanterrawarszawa.com^
@@ -922032,6 +922230,8 @@ wykop.pl$badfilter
 ||vanvelzensneakers.nl^
 ! OISD Big
 ||vanward-zz.com^
+! OISD Big
+||vanzsk5l9-08257603-gtcegvorlo-vjmsbhv8.pages.dev^
 ! OISD Big
 ||vanzureqio.shop^
 ! HaGeZi Normal
@@ -922275,8 +922475,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||varklen.shop^
 ! OISD Big
-||varkumo-beldari-cu20.pages.dev^
-! OISD Big
 ||varlasim-ai.com^
 ! OISD Big
 ||varlasim.org^
@@ -922390,6 +922588,8 @@ wykop.pl$badfilter
 ||vasd.fun.tv^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||vasebasin.info^
+! AdGuard DNS Filter, EasyList
+||vaseletabidebespurt.cfd^
 ! OISD Big
 ||vasewin.at^
 ! OISD Big
@@ -923286,6 +923486,8 @@ wykop.pl$badfilter
 ||vazowin.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||vazulp.graniph.com^
+! OISD Big
+||vazvaro-davdavi-lumkori.pages.dev^
 ! HaGeZi Normal
 ||vazvelho-nettoyage.fr^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -924827,6 +925029,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||velarianetworkcenter.site^
 ! OISD Big
+||velario-ai.com^
+! OISD Big
 ||velario-app.com^
 ! OISD Big
 ||velario-trace.org^
@@ -924876,6 +925080,8 @@ wykop.pl$badfilter
 ||veld-luxaris-ai.live^
 ! OISD Big
 ||veldageschaft.com^
+! OISD Big
+||veldani-mavlori-kavzuko.pages.dev^
 ! OISD Big
 ||veldenline.live^
 ! OISD Big
@@ -924960,8 +925166,6 @@ wykop.pl$badfilter
 ||velismedia.com^
 ! OISD Big
 ||veljipsons.com^
-! OISD Big
-||velkari-dazkari-talmero.pages.dev^
 ! OISD Big
 ||velkatrzniholm.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -925465,6 +925669,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||velvetdock.com^
 ! OISD Big
+||velvetglow.top^
+! OISD Big
 ||velvetharborunion.live^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||velvetloom.net^
@@ -925514,6 +925720,10 @@ wykop.pl$badfilter
 ||velyra-platform.org^
 ! OISD Big
 ||velzantix.com^
+! OISD Big
+||velzuko-mavkari-ruldelo.pages.dev^
+! OISD Big
+||velzuko-ruldani-mavmero.pages.dev^
 ! OISD Big
 ||velzynthar-app.com^
 ! OISD Big
@@ -926353,11 +926563,11 @@ wykop.pl$badfilter
 ! OISD Big
 ||verification-859274-418c73e5.s3.amazonaws.com^
 ! OISD Big
+||verification-access-center.vercel.app^
+! OISD Big
 ||verification-account.start.page^
 ! OISD Big
 ||verification-alert.vercel.app^
-! OISD Big
-||verification-amaz0n-u8aw2.162-222-205-219.cpanel.site^
 ! OISD Big
 ||verification-blueticks-fb23.vercel.app^
 ! OISD Big
@@ -926367,19 +926577,41 @@ wykop.pl$badfilter
 ! OISD Big
 ||verification-collab.land^
 ! OISD Big
+||verification-compliance-center.vercel.app^
+! OISD Big
 ||verification-compte.fr^
+! OISD Big
+||verification-control-center.vercel.app^
+! OISD Big
+||verification-data-center.vercel.app^
+! OISD Big
+||verification-governance-center.vercel.app^
+! OISD Big
+||verification-management-center.vercel.app^
 ! uBO Badware
 ||verification-module-v*.b-cdn.net^$doc
 ! OISD Big
 ||verification-mon-compte.fr^
 ! OISD Big
+||verification-operations-center.vercel.app^
+! OISD Big
 ||verification-page.bond^
 ! OISD Big
 ||verification-process.com^
 ! OISD Big
+||verification-protection-center.vercel.app^
+! OISD Big
 ||verification-recharge.fr^
 ! OISD Big
+||verification-registration-center.vercel.app^
+! OISD Big
+||verification-review-center.vercel.app^
+! OISD Big
 ||verification-roundcube.web.app^
+! OISD Big
+||verification-validation-center.vercel.app^
+! OISD Big
+||verification-workflow-center.vercel.app^
 ! OISD Big
 ||verification.bot^
 ! AdAway
@@ -929056,7 +929288,7 @@ wykop.pl$badfilter
 ||vid-latvija.firebaseapp.com^
 ! OISD Big
 ||vid-latvija.web.app^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||vid-lv-eds.firebaseapp.com^
 ! OISD Big
 ||vid-lv.firebaseapp.com^
@@ -931948,6 +932180,8 @@ wykop.pl$badfilter
 ||vipimo.oplayo.com^
 ! OISD Big
 ||vipindicators.net^
+! OISD Big
+||vipishop.com^
 ! HaGeZi Normal, OISD Big
 ||vipjobsglobal.com^
 ! AdGuard DNS Filter
@@ -934164,8 +934398,6 @@ wykop.pl$badfilter
 ||vjdaz.plantaform.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||vjdciu.com^
-! OISD Big
-||vjdoigsfer.freehosting.dev^
 ! AdGuard DNS Filter
 ||vjecr.greenleaf-blends.nl^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -934963,7 +935195,7 @@ wykop.pl$badfilter
 ! OISD Big
 ||vmhc.net^
 ! OISD Big
-||vmi3791835.contaboserver.net^
+||vmi3843083.contaboserver.net^
 ! HaGeZi Normal
 ||vmib37bx21.com^
 ! HaGeZi Normal
@@ -936338,6 +936570,8 @@ wykop.pl$badfilter
 ||voigt-energieberatung.de^
 ! HaGeZi Normal
 ||voigtklimaanlage.com^
+! OISD Big
+||voijgiet.freehosting.dev^
 ! Dan Pollock
 ||voil-le-travail.fr^
 ! OISD Big
@@ -937358,6 +937592,10 @@ wykop.pl$badfilter
 ||vostbaddleschoi1973.blogspot.com^
 ! OISD Big
 ||vostbaddleschoi1973.blogspot.gr^
+! OISD Big
+||vostel-dranik-f95ce4-gbbb-n2406ace.pages.dev^
+! OISD Big
+||vostik-zarnix-c94ab7-hrgh-s2406adq.pages.dev^
 ! HaGeZi Normal
 ||vostplusdrugs.com^
 ! OISD Big
@@ -937992,6 +938230,8 @@ wykop.pl$badfilter
 ||vqbrvsizdcxzv.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||vqdqbloehwafw.online^
+! AdGuard DNS Filter, EasyList, OISD Big
+||vqduranokzgek.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||vqdxejiolkutu.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -938610,6 +938850,8 @@ wykop.pl$badfilter
 ||vsfius.aranzulla.it^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||vsftuxqhmhuax.space^
+! AdGuard DNS Filter, EasyList, OISD Big
+||vsftwdeiohoxr.space^
 ! AdGuard DNS Filter
 ||vsgermh.juvenon.com^
 ! AdGuard DNS Filter
@@ -938938,7 +939180,7 @@ wykop.pl$badfilter
 ||vtg.lol^$all
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||vtgeboewommkr.website^
-! AdGuard DNS Filter, EasyList
+! AdGuard DNS Filter, EasyList, OISD Big
 ||vtgebrkxpfdvo.website^
 ! HaGeZi Normal, OISD Big
 ||vtghye.live^
@@ -940576,6 +940818,8 @@ wykop.pl$badfilter
 ||vyxtukcjahscdgxkryfhgad-khgfyr1tuqjewvgdcfxry.teemill.com^
 ! AdGuard DNS Filter, OISD Big
 ||vyxw.cn^
+! AdGuard DNS Filter, EasyList
+||vyyaghlaigteb.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||vyyhinacimzih.online^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -940608,8 +940852,6 @@ wykop.pl$badfilter
 ||vz-cdn2.trafficjunky.net^
 ! AdGuard DNS Filter, EasyList
 ||vz.7vid.net^
-! OISD Big
-||vz2q6-ja1-ba6x-t9h5e-22-10-2026-aa.pages.dev^
 ! OISD Big
 ||vz682.com^
 ! OISD Big
@@ -940854,8 +941096,6 @@ wykop.pl$badfilter
 ||w.5irl66qb4cuv86l1.cyou^
 ! AdGuard DNS Filter, OISD Big
 ||w.8bcv9nboc9uum1bw8.cyou^
-! OISD Big
-||w.appbisabanco.com^
 ! HaGeZi Normal
 ||w.axtun.fun^
 ! AdGuard DNS Filter
@@ -941162,6 +941402,8 @@ wykop.pl$badfilter
 ||w1pf9.com^
 ! HaGeZi Normal, OISD Big
 ||w1ptgymrqpkqq1.cyou^
+! OISD Big
+||w1rqb9c-5fyj6i7e-zcllqvxs-pf8uyv9mn.pages.dev^
 ! HaGeZi Normal
 ||w1statistics.info^
 ! HaGeZi Normal
@@ -941706,6 +941948,8 @@ wykop.pl$badfilter
 ||w9kcl4q8umguc4.cfd^
 ! OISD Big
 ||w9mncd.angell.vantagetennis.com^
+! AdGuard DNS Filter
+||w9ogmsbey.com^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||w9p70nort.com^
 ! HaGeZi Normal, OISD Big
@@ -944562,6 +944806,8 @@ wykop.pl$badfilter
 ||wbraclbnodfxz.website^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||wbraekvint.com^
+! OISD Big
+||wbrgzjf3pn-2myverh1hr-mbwrhvx-5t7xb1g40.pages.dev^
 ! HaGeZi Normal
 ||wbrosellen.122.2o7.net^
 ! HaGeZi Normal
@@ -946168,8 +946414,6 @@ wykop.pl$badfilter
 ||web.localytics.com^
 ! OISD Big
 ||web.log.kukuplay.com^
-! OISD Big
-||web.lrdger.en-e.cc^
 ! AdGuard DNS Filter, EasyPrivacy
 ||web.lsse.net^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -947722,8 +947966,6 @@ wykop.pl$badfilter
 ||webmaeurekal.net.mydays.de^
 ! HaGeZi Normal, OISD Big
 ||webmaghome.com^
-! OISD Big
-||webmaiips.weebly.com^
 ! OISD Big
 ||webmail--098768897-098768987-0988767898766678987678-098768.pages.dev^
 ! OISD Big
@@ -950085,6 +950327,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||welcomed-cougar-322059.framer.app^
 ! OISD Big
+||welcomedashboardsptclientstationonline.guangzholottrey.com^
+! OISD Big
 ||welcomehomespecialist.com^
 ! OISD Big
 ||welcomejoin.vercel.app^
@@ -952036,6 +952280,8 @@ wykop.pl$badfilter
 ||whatsapp-32w.pages.dev^
 ! uBO Badware
 ||whatsapp-32w.pages.dev^$all
+! OISD Big
+||whatsapp-adeline-amara-angelica.vercel.app^
 ! Dan Pollock, OISD Big
 ||whatsapp-app.com^
 ! AdGuard DNS Filter
@@ -952050,8 +952296,6 @@ wykop.pl$badfilter
 ||whatsapp-link-momxx.pages.dev^
 ! OISD Big
 ||whatsapp.asquarelabs.com^
-! OISD Big
-||whatsapp.libreriavidalatam.tech^
 ! OISD Big
 ||whatsapp18.joins5.com^
 ! OISD Big
@@ -952896,8 +953140,6 @@ wykop.pl$badfilter
 ||whrqmcpb.shop^
 ! AdGuard DNS Filter
 ||whrsen.itemmania.com^
-! OISD Big
-||whsatsapp.my^
 ! OISD Big
 ||whsbpw.cn^
 ! HaGeZi Normal
@@ -956524,6 +956766,8 @@ wykop.pl$badfilter
 ||wkmg.co.kr^
 ! AdGuard DNS Filter
 ||wkmgb.skatie.com^
+! AdGuard DNS Filter, EasyList
+||wkmiktmeqmpqe.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||wkmotajasmrof.website^
 ! OISD Big
@@ -957254,6 +957498,8 @@ wykop.pl$badfilter
 ||wnewton209.github.io^
 ! AdGuard DNS Filter, EasyPrivacy
 ||wnfwzx.panpacific.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||wnggkilvzdvfz.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||wngphwgajdaek.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -957506,6 +957752,8 @@ wykop.pl$badfilter
 ||wogglenift.com^
 ! HaGeZi Normal, OISD Big
 ||wogoods.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||wohgezrtcyrgq.site^
 ! HaGeZi Normal
 ||wohlivia.de^
 ! OISD Big
@@ -957966,6 +958214,8 @@ wykop.pl$badfilter
 ||woodfrost.info^
 ! HaGeZi Normal
 ||woodheadconsulting.co.uk^
+! AdGuard DNS Filter, EasyList
+||woodinesinopis.cfd^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal
 ||woodishrhaphes.click^
 ! OISD Big
@@ -958476,6 +958726,8 @@ wykop.pl$badfilter
 ||workshopcomingskin.com^
 ! OISD Big
 ||workshopcommonskin.com^
+! OISD Big
+||workshopcommunitydesignvoting.com^
 ! OISD Big
 ||workshopcommunitydevmods.com^
 ! OISD Big
@@ -959528,8 +959780,6 @@ wykop.pl$badfilter
 ||wqecuoywtysai.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||wqefjlpihnnqy.site^
-! OISD Big
-||wqertrytuyiuuytreww.weebly.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||wqeyrbuufaqri.online^
 ! AdGuard DNS Filter
@@ -959880,8 +960130,6 @@ wykop.pl$badfilter
 ||writerz.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
 ||writewealth.com^
-! OISD Big
-||writhecnywddex.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||writhehawm.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
@@ -960726,6 +960974,8 @@ wykop.pl$badfilter
 ||wtk.pl/js/WTKStats.js
 ! OISD Big
 ||wtkqwctkow.icu^
+! AdGuard DNS Filter, EasyList, OISD Big
+||wtkwvpmfylpqj.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||wtlfrlrhzwtru.site^
 ! HaGeZi Normal, OISD Big
@@ -961784,8 +962034,6 @@ wykop.pl$badfilter
 ||wwr-roblox.free.nf^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||wwrludqshknua.space^
-! OISD Big
-||wwrreret264758.weebly.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||wwrupv.tannico.it^
 ! AdGuard DNS Filter
@@ -969344,8 +969592,6 @@ wykop.pl$badfilter
 ||wzjs2.cdn.bcebos.com^
 ! AdGuard DNS Filter
 ||wzjtb.generalpants.com^
-! OISD Big
-||wzjvowr-czaqkm7rz-61g3ymifh-i6luw6ti6i.pages.dev^
 ! AdGuard DNS Filter, EasyPrivacy
 ||wzkhzb.cantao.com.br^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -970885,8 +971131,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||xandovela.com^
 ! OISD Big
-||xandravolenthis-quazmorplarium-brunexandorith-zorvelq.pages.dev^
-! OISD Big
 ||xandrevulio.shop^
 ! OISD Big
 ||xandulverio.shop^
@@ -971122,6 +971366,8 @@ wykop.pl$badfilter
 ||xbdeals.net/assets/js/google-ads.
 ! OISD Big
 ||xbdev.stathat.com^
+! EasyList
+||xbdmvpfzwwklf.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||xbdthxmpmygwd.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -971366,6 +971612,8 @@ wykop.pl$badfilter
 ||xcedwa.contactsdirect.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||xceehglvudviv.space^
+! OISD Big
+||xcellservices.com^
 ! AdGuard DNS Filter
 ||xcelsior.net.anwalt.de^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -971628,6 +971876,8 @@ wykop.pl$badfilter
 ||xdiwbc.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||xdjrubbfsyrzq.site^
+! AdGuard DNS Filter, EasyList, OISD Big
+||xdklqmmhpwijh.site^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||xdklsrkyciave.site^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -971870,8 +972120,6 @@ wykop.pl$badfilter
 ||xelaronexum.pro^
 ! OISD Big
 ||xelawor.cyou^
-! OISD Big
-||xeldumi-morrani-mavdani.pages.dev^
 ! HaGeZi Normal
 ||xellon.xin^
 ! OISD Big
@@ -971900,6 +972148,8 @@ wykop.pl$badfilter
 ||xelqoranta.net^
 ! HaGeZi Normal, OISD Big
 ||xelquna-gld-lormeta-r8t6fc57.pages.dev^
+! OISD Big
+||xelravo-belrani-zulkelo.pages.dev^
 ! OISD Big
 ||xeltovoprime-ai.com^
 ! OISD Big
@@ -972067,6 +972317,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||xenovexprimesolution.com^
 ! OISD Big
+||xenqoria-ai.net^
+! OISD Big
 ||xenqoria-ca.online^
 ! OISD Big
 ||xenqoria-it.net^
@@ -972166,6 +972418,8 @@ wykop.pl$badfilter
 ||xerogeldhoteetichel.cfd^
 ! HaGeZi Normal, OISD Big
 ||xerolytics.xero.com^
+! OISD Big
+||xerono.pl^
 ! OISD Big
 ||xerooophytisms.life^
 ! OISD Big
@@ -972325,17 +972579,11 @@ wykop.pl$badfilter
 ! OISD Big
 ||xfimityy.weebly.com^
 ! OISD Big
-||xfinifydattabasemeasureuxux.weebly.com^
-! OISD Big
 ||xfinity-106064.square.site^
 ! HaGeZi Normal, OISD Big
 ||xfinity-106534.square.site^
-! OISD Big
-||xfinity-account-access.weebly.com^
 ! HaGeZi Normal, OISD Big
 ||xfinity-restore.weebly.com^
-! OISD Big
-||xfinity-signin-page-102500.weeblysite.com^
 ! HaGeZi Normal, OISD Big
 ||xfinity.bimlarge.com^
 ! EasyPrivacy
@@ -972352,7 +972600,7 @@ wykop.pl$badfilter
 ||xfinityjiiiuriur.weebly.com^
 ! OISD Big
 ||xfinityloggingin.weebly.com^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||xfinitymailogs.weebly.com^
 ! OISD Big
 ||xfinityrewardscenter.com^
@@ -972362,8 +972610,6 @@ wykop.pl$badfilter
 ||xfinityserverddl.weebly.com^
 ! OISD Big
 ||xfinitysigninpages.weebly.com^
-! OISD Big
-||xfinitysupportnow.weebly.com^
 ! OISD Big
 ||xfinityteamhelper.weebly.com^
 ! OISD Big
@@ -972404,8 +972650,6 @@ wykop.pl$badfilter
 ||xfnkv.magictreesuperfoods.co.uk^
 ! OISD Big
 ||xfnty-102907.square.site^
-! OISD Big
-||xfntyloign.weebly.com^
 ! AdGuard DNS Filter, EasyPrivacy
 ||xfobuc.serenaandlily.com^
 ! HaGeZi Normal
@@ -972614,6 +972858,8 @@ wykop.pl$badfilter
 ||xgpjfodcgotct.site^
 ! OISD Big
 ||xgptw11vogsh.com^
+! EasyList
+||xgqdhdfonieol.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||xgqdiziizrqcn.website^
 ! AdGuard DNS Filter
@@ -973744,6 +973990,8 @@ wykop.pl$badfilter
 ||xkakkewixszu.com^
 ! AdGuard DNS Filter, EasyList, OISD Big
 ||xkavrcwjklaitf.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||xkavsyatutfuo.online^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||xkblzuz.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -976682,6 +976930,8 @@ wykop.pl$badfilter
 ||xn--82c4cdttl7a4bzete.com^
 ! HaGeZi Normal
 ||xn--9krv3x413bbyb.com^
+! OISD Big
+||xn--accediallatuaidentitspid-f8b.beer^
 ! OISD Big
 ||xn--aktualizace-et-wrb81a.weebly.com^
 ! OISD Big
@@ -979989,6 +980239,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||xyfditxtcnzzb.website^
 ! OISD Big
+||xyfiphyult-ne6jzev9vn-ghexrdi5-83881ivk1.pages.dev^
+! OISD Big
 ||xyfron.digital^
 ! OISD Big
 ||xyfvvfyy.elementor.cloud^
@@ -980148,6 +980400,8 @@ wykop.pl$badfilter
 ||xyridgoemot.cyou^
 ! AdGuard DNS Filter
 ||xyripw.korendy.com.tr^
+! AdGuard DNS Filter, EasyList
+||xyrisgambes.cyou^
 ! AdGuard DNS Filter
 ||xyrnhn.dresdner-jobanzeiger.de^
 ! OISD Big
@@ -982430,6 +982684,8 @@ wykop.pl$badfilter
 ||yelvick.live^
 ! OISD Big
 ||yelvihedgetrade.com^
+! OISD Big
+||yelzari-dulkori-kavzari.pages.dev^
 ! HaGeZi Normal
 ||yem9ig-cdn-settings.appsflyersdk.com^
 ! OISD Big
@@ -983194,8 +983450,6 @@ wykop.pl$badfilter
 ||yhslqeecgm.com^
 ! AdGuard DNS Filter
 ||yhsrfs.halle-jobanzeiger.de^
-! OISD Big
-||yhsyakofy-cwxkajwoih-36b3jrmd-xjsz88w.pages.dev^
 ! HaGeZi Normal
 ||yhtaefcjiocjikkocisc.com^
 ! AdGuard DNS Filter
@@ -983696,6 +983950,8 @@ wykop.pl$badfilter
 ||yiyang-solar.com^
 ! EasyPrivacy
 ||yiyemail.branch.rocks^
+! EasyList
+||yiyewzxrxpbqj.website^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||yiyfzwzlpxbym.site^
 ! HaGeZi Normal
@@ -984838,8 +985094,6 @@ wykop.pl$badfilter
 ||yolandakeiser.goatcounter.com^
 ! OISD Big
 ||yoledu-yuyibu.info^
-! OISD Big
-||yolindavixen.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||yoljzzzezqlxs.online^
 ! HaGeZi Normal, OISD Big
@@ -984870,6 +985124,8 @@ wykop.pl$badfilter
 ||yolusem-goiglecom.firebaseapp.com^
 ! HaGeZi Normal, OISD Big
 ||yolusem-goiglecom.web.app^
+! OISD Big
+||yolvexari.shop^
 ! AdAway, AdGuard DNS Filter, HaGeZi Normal, OISD Big
 ||yomedia.vn^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
@@ -985972,8 +986228,6 @@ wykop.pl$badfilter
 ||yoxrwlhjmmnsl.site^
 ! HaGeZi Normal, OISD Big
 ||yoyausones.com^
-! OISD Big
-||yoydzs.blogspot.de^
 ! HaGeZi Normal, OISD Big
 ||yoyi.com.cn^
 ! OISD Big
@@ -986368,7 +986622,7 @@ wykop.pl$badfilter
 ||yrgpmrvuwhoqb.site^
 ! OISD Big
 ||yrhbyhvmzkqznp.com^
-! EasyList
+! AdGuard DNS Filter, EasyList, OISD Big
 ||yrhrbtksremej.site^
 ! OISD Big
 ||yriier.weebly.com^
@@ -986710,6 +986964,8 @@ wykop.pl$badfilter
 ||ytewch.gakujo.ne.jp^
 ! OISD Big
 ||ytg.lol^
+! AdGuard DNS Filter, EasyList
+||ytgb2ttbgpygl1b.cfd^
 ! HaGeZi Normal
 ||ytgfrgffgf.com^
 ! uBO Badware
@@ -986960,6 +987216,8 @@ wykop.pl$badfilter
 ||yuerir.weebly.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||yuexqbnmooqne.site^
+! EasyList
+||yueynhebnrown.website^
 ! HaGeZi Normal
 ||yueyuego.com^
 ! OISD Big
@@ -986984,6 +987242,8 @@ wykop.pl$badfilter
 ||yugjguhlnfotlz.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||yugkagyfbrdkl.online^
+! OISD Big
+||yugker.freehosting.dev^
 ! AdGuard DNS Filter
 ||yugxerli.ems-dental.com^
 ! OISD Big
@@ -987670,7 +987930,7 @@ wykop.pl$badfilter
 ||ywriearzqniwc.online^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||ywroovnsgyftl.site^
-! HaGeZi Normal, OISD Big
+! HaGeZi Normal
 ||ywsiodhdsksmlk.weebly.com^
 ! AdGuard DNS Filter
 ||ywsxj.milkshakehair.com^
@@ -987874,6 +988134,8 @@ wykop.pl$badfilter
 ||yxqfkm.24mx.de^
 ! HaGeZi Normal, OISD Big
 ||yxrcr.com^
+! AdGuard DNS Filter, EasyList, OISD Big
+||yxrcsyxepbbpn.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||yxrlvfirqiave.website^
 ! OISD Big
@@ -989608,6 +989870,8 @@ wykop.pl$badfilter
 ||zanilorisatadar.com^
 ! OISD Big
 ||zanivoxelari.net^
+! OISD Big
+||zanlani-vekvani-kerlori.pages.dev^
 ! AdGuard DNS Filter
 ||zannv.wearfigs.com^
 ! OISD Big
@@ -989779,6 +990043,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||zarada-portfel.live^
 ! OISD Big
+||zaradaportfel-ai.net^
+! OISD Big
 ||zaradaportfel.net^
 ! OISD Big
 ||zaradaportfel.shop^
@@ -989845,7 +990111,11 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter
 ||zarkph.lacotto.jp^
 ! OISD Big
+||zarkumo-davlori-kelvani.pages.dev^
+! OISD Big
 ||zarkun.shop^
+! OISD Big
+||zarmelivo.shop^
 ! OISD Big
 ||zarmorquendravix-bravplazenthis-qelzunor-nexdral.pages.dev^
 ! OISD Big
@@ -989983,6 +990253,8 @@ wykop.pl$badfilter
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zavcmzahutmqo.site^
 ! OISD Big
+||zavdoro-dazkari-mavzelo.pages.dev^
+! OISD Big
 ||zaveine.click^
 ! EasyPrivacy
 ||zaventemdijleland.viessmann.be^
@@ -989994,6 +990266,10 @@ wykop.pl$badfilter
 ||zavirand.com^$document
 ! OISD Big
 ||zavironelu.de^
+! OISD Big
+||zavkari-kervmuko-velzelo.pages.dev^
+! OISD Big
+||zavlori-kervmuko-dorkelo.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zavnnfijuylnu.site^
 ! OISD Big
@@ -990012,8 +990288,6 @@ wykop.pl$badfilter
 ||zavvdex.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zavylwpyuijzb.website^
-! OISD Big
-||zavzani-rulmero-kervdoro.pages.dev^
 ! OISD Big
 ||zawadzkinikodem.pro^
 ! OISD Big
@@ -990146,6 +990420,8 @@ wykop.pl$badfilter
 ||zbcnfjuttikis.online^
 ! AdGuard DNS Filter
 ||zbcyy.axparis.com^
+! OISD Big
+||zbd-xm17-b12b-p59al4-bb4.pages.dev^
 ! AdGuard DNS Filter
 ||zbdfg.littlebigplayroom.com^
 ! AdGuard DNS Filter, EasyPrivacy
@@ -991147,6 +991423,8 @@ wykop.pl$badfilter
 ! OISD Big
 ||zelqorium-es.com^
 ! OISD Big
+||zelqorium-it.net^
+! OISD Big
 ||zelqoriumia.com^
 ! OISD Big
 ||zelqoriumplatform.digital^
@@ -991276,6 +991554,8 @@ wykop.pl$badfilter
 ||zemantraki-de.live^
 ! OISD Big
 ||zemantraki.live^
+! OISD Big
+||zemasoul.com^
 ! OISD Big
 ||zemasoul.digital^
 ! OISD Big
@@ -991440,6 +991720,8 @@ wykop.pl$badfilter
 ||zenit-dochodek.net^
 ! OISD Big
 ||zenit-fondivo-it.online^
+! OISD Big
+||zenitai.shop^
 ! OISD Big
 ||zenitance.click^
 ! OISD Big
@@ -992049,9 +992331,19 @@ wykop.pl$badfilter
 ! OISD Big
 ||zerlo.info^
 ! OISD Big
-||zermari-bavluko-cu20.pages.dev^
+||zermari-rulzelo-kervdani.pages.dev^
+! OISD Big
+||zermari-zavlori-kavmuko.pages.dev^
+! OISD Big
+||zermelo-kavzari-vorkumo.pages.dev^
+! OISD Big
+||zermelo-mavkari-velzuko.pages.dev^
 ! HaGeZi Normal
 ||zermeo.com^
+! OISD Big
+||zermuko-kavzelo-mavdari-5n6.pages.dev^
+! OISD Big
+||zermuko-mavkari-veldani.pages.dev^
 ! OISD Big
 ||zero-24h.eu^
 ! OISD Big
@@ -992183,8 +992475,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||zervaqonio.shop^
 ! OISD Big
-||zervuko-kelmari-cu20.pages.dev^
-! OISD Big
 ||zervulkait-ai.com^
 ! OISD Big
 ||zervulkait-de.live^
@@ -992266,6 +992556,8 @@ wykop.pl$badfilter
 ||zestyalto.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zestybass.com^
+! AdGuard DNS Filter, EasyList
+||zestybrick.me^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zestycreek.com^
 ! AdGuard DNS Filter, EasyPrivacy, HaGeZi Normal, OISD Big
@@ -995880,8 +996172,6 @@ wykop.pl$badfilter
 ||zoomino.com^
 ! EasyPrivacy
 ||zoomino.com^$third-party
-! OISD Big
-||zoominvte.pages.dev^
 ! AdGuard DNS Filter
 ||zoommb219mmr.net.mydays.de^
 ! AdGuard DNS Filter
@@ -996012,6 +996302,8 @@ wykop.pl$badfilter
 ||zork.jerkngo.com^
 ! AdGuard DNS Filter, HaGeZi Normal
 ||zorkabiz.ru^
+! OISD Big
+||zorkari-zavdelo-mavzuko.pages.dev^
 ! AdGuard DNS Filter
 ||zorlli.laudius.de^
 ! OISD Big
@@ -997363,8 +997655,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||zuezax.com^
 ! OISD Big
-||zuf-sg17-utoa-zosv5-wug4nh.pages.dev^
-! OISD Big
 ||zuf43m.pulty.multiversemechanics.info^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zufasbhzijysh.site^
@@ -997475,13 +997765,11 @@ wykop.pl$badfilter
 ! OISD Big
 ||zulcash.digital^
 ! OISD Big
-||zuldari-kavmelo-cu20.pages.dev^
-! OISD Big
-||zuldavo-rankeli-cu20.pages.dev^
-! OISD Big
 ||zuleyr01.wp-box.com^
 ! OISD Big
 ||zulj.eu.cc^
+! OISD Big
+||zulkari-mavdoro-rulmero.pages.dev^
 ! OISD Big
 ||zullacapital.digital^
 ! OISD Big
@@ -997693,8 +997981,6 @@ wykop.pl$badfilter
 ! OISD Big
 ||zurnak.shop^
 ! OISD Big
-||zurnavi-kelmori-cu20.pages.dev^
-! OISD Big
 ||zurorenivavifexuvapa.life^
 ! AdGuard DNS Filter
 ||zursq.everlane.com^
@@ -997752,6 +998038,8 @@ wykop.pl$badfilter
 ||zuuvicdn.com^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zuvadtogdlaj.in^
+! OISD Big
+||zuvandelo.shop^
 ! OISD Big
 ||zuveraldo.com^
 ! OISD Big
@@ -998156,6 +998444,8 @@ wykop.pl$badfilter
 ||zwkfzyjtadeuz.space^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zwkpevnhhfjpt.online^
+! OISD Big
+||zwksvo35-8ryg128or1-pubca036o-ixrkuwj.pages.dev^
 ! AdGuard DNS Filter, EasyList, HaGeZi Normal, OISD Big
 ||zwkzzudxeaoos.space^
 ! AdGuard DNS Filter, HaGeZi Normal, OISD Big
