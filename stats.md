@@ -1,6 +1,6 @@
 # Blocklist stats
 
-_Generated 2026-12-24 18:06:13 UTC_
+_Generated 2026-12-25 03:57:16 UTC_
 
 - **Total rules** = rules a source carries (after parsing to adblock form, including ones also present in other lists).
 - **Unique** = rules that ONLY that source provides (exclusive contribution).
@@ -10,30 +10,30 @@ _Generated 2026-12-24 18:06:13 UTC_
 
 | Source | Total rules | Unique | % unique |
 | --- | ---: | ---: | ---: |
-| AdGuard DNS Filter | 209,152 | 98,944 | 47.3% |
-| HaGeZi Normal | 197,704 | 80,396 | 40.7% |
-| AdAway | 6,538 | 3,719 | 56.9% |
-| OISD Big | 217,918 | 110,224 | 50.6% |
-| Dan Pollock | 13,119 | 10,032 | 76.5% |
+| AdGuard DNS Filter | 209,308 | 99,108 | 47.4% |
+| HaGeZi Normal | 198,105 | 80,672 | 40.7% |
+| AdAway | 6,538 | 3,722 | 56.9% |
+| OISD Big | 218,027 | 110,377 | 50.6% |
+| Dan Pollock | 13,116 | 9,998 | 76.2% |
 | Peter Lowe | 7,192 | 3,953 | 55.0% |
-| Dandelion Sprout | 490 | 295 | 60.2% |
-| EasyList | 59,957 | 9,113 | 15.2% |
-| EasyPrivacy | 57,127 | 26,701 | 46.7% |
+| Dandelion Sprout | 490 | 294 | 60.0% |
+| EasyList | 60,091 | 9,105 | 15.2% |
+| EasyPrivacy | 57,137 | 26,700 | 46.7% |
 | uBO Ads | 1,712 | 1,671 | 97.6% |
 | uBO Privacy | 1,477 | 1,386 | 93.8% |
-| uBO Badware | 4,605 | 4,551 | 98.8% |
+| uBO Badware | 4,606 | 4,552 | 98.8% |
 | uBO Quick Fixes | 134 | 123 | 91.8% |
 | uBO Unbreak | 1,952 | 1,947 | 99.7% |
 | uBO Resource Abuse | 36 | 35 | 97.2% |
-| **Sum (before dedup)** | **779,113** | | |
+| **Sum (before dedup)** | **779,921** | | |
 
 ## Deduplicated totals
 
 | Output | Rules |
 | --- | ---: |
-| Sum of all sources before dedup | 779,113 |
-| **DNSZeroList.txt** (all sources, deduped) | **504,467** |
-| **DNSZeroList_no_oisd.txt** (no OISD, deduped) | **394,243** |
+| Sum of all sources before dedup | 779,921 |
+| **DNSZeroList.txt** (all sources, deduped) | **505,076** |
+| **DNSZeroList_no_oisd.txt** (no OISD, deduped) | **394,699** |
 
-Deduplication removed 274,646 duplicate rule instances (35.3% of the raw total).
-Dropping OISD Big removes a further 110,224 rules (21.8% of the full list).
+Deduplication removed 274,845 duplicate rule instances (35.2% of the raw total).
+Dropping OISD Big removes a further 110,377 rules (21.9% of the full list).
