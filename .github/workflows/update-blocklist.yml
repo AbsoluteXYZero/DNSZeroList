@@ -36,7 +36,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add DNSZeroList.txt DNSZeroList_no_oisd.txt stats.md
+          # [ZeroLabs] 2026-12-31 3:24 PM - edited: commit the two plain lists
+          git add DNSZeroList.txt DNSZeroList_no_oisd.txt DNSZeroList_plain.txt DNSZeroList_no_oisd_plain.txt stats.md
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

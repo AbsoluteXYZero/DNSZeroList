@@ -49,16 +49,19 @@ SOURCES = {
     "uBO Resource Abuse": "https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt",
 }
 
-# Output files: filename -> set of source names to EXCLUDE from that file.
+# [ZeroLabs] 2026-12-31 3:24 PM - edited: per-output annotate flag, plain lists
+# Output files: filename -> (set of source names to EXCLUDE, annotate flag).
 # A rule is dropped from a file only if every one of its sources is excluded.
+# annotate=True prefixes each rule with a "! source, source" comment line showing
+# its origin(s). AGH ignores ! lines, so this is functionally identical to a clean
+# list, just ~2x the size. The _plain files have no origin comments: the iOS app
+# wDNS refuses a custom list over 20 MB, and the annotated full list is ~28 MB.
 OUTPUTS = {
-    "DNSZeroList.txt": set(),
-    "DNSZeroList_no_oisd.txt": {"OISD Big"},
+    "DNSZeroList.txt": (set(), True),
+    "DNSZeroList_no_oisd.txt": ({"OISD Big"}, True),
+    "DNSZeroList_plain.txt": (set(), False),
+    "DNSZeroList_no_oisd_plain.txt": ({"OISD Big"}, False),
 }
-# Prefix each rule with a "! source, source" comment line showing its origin(s).
-# AGH ignores ! lines, so this is functionally identical to a clean list, just
-# ~2x the line count. Set False for a lean, unannotated file.
-ANNOTATE = True
 TIMEOUT = 60
 UA = "Mozilla/5.0 (compatible; AdGuardBlocklistBuilder/1.0; +https://github.com)"
 
@@ -125,14 +128,15 @@ def normalize(raw, source, blocks, exceptions):
     add(line, source, blocks)
 
 
-def emit(f, table, exclude):
+# [ZeroLabs] 2026-12-31 3:24 PM - edited: annotate passed per output file
+def emit(f, table, exclude, annotate):
     """Write rules in sorted order. Drop rules sourced only from excluded lists;
-    strip excluded names from the origin comment. Add origin comment if ANNOTATE."""
+    strip excluded names from the origin comment. Add origin comment if annotate."""
     for rule in sorted(table):
         kept = table[rule] - exclude
         if not kept:
             continue
-        if ANNOTATE:
+        if annotate:
             f.write(f"! {', '.join(sorted(kept))}\n")
         f.write(rule + "\n")
 
@@ -141,7 +145,8 @@ def count(table, exclude):
     return sum(1 for srcs in table.values() if srcs - exclude)
 
 
-def write_list(filename, exclude, results, blocks, exceptions):
+# [ZeroLabs] 2026-12-31 3:24 PM - edited: annotate passed per output file
+def write_list(filename, exclude, annotate, results, blocks, exceptions):
     nblocks = count(blocks, exclude)
     nexcept = count(exceptions, exclude)
     total = nblocks + nexcept
@@ -154,7 +159,7 @@ def write_list(filename, exclude, results, blocks, exceptions):
         f"! Sources: {len(used)} included",
         f"! Total rules: {total} (blocks: {nblocks}, exceptions: {nexcept})",
         "! Cosmetic/scriptlet rules are stripped (not usable by DNS-level filtering).",
-        "! Each rule is preceded by a comment listing its source list(s)." if ANNOTATE else "!",
+        "! Each rule is preceded by a comment listing its source list(s)." if annotate else "!",
         "!",
     ]
     for name in SOURCES:
@@ -169,8 +174,8 @@ def write_list(filename, exclude, results, blocks, exceptions):
 
     with open(filename, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(header) + "\n")
-        emit(f, blocks, exclude)
-        emit(f, exceptions, exclude)
+        emit(f, blocks, exclude, annotate)
+        emit(f, exceptions, exclude, annotate)
     print(f"Wrote {filename}: {total} rules ({len(used)} sources).", flush=True)
 
 
@@ -264,8 +269,9 @@ def main():
         for raw in data.splitlines():
             normalize(raw, name, blocks, exceptions)
 
-    for filename, exclude in OUTPUTS.items():
-        write_list(filename, exclude, results, blocks, exceptions)
+    # [ZeroLabs] 2026-12-31 3:24 PM - edited: unpack exclude and annotate flag
+    for filename, (exclude, annotate) in OUTPUTS.items():
+        write_list(filename, exclude, annotate, results, blocks, exceptions)
 
     write_stats(results, blocks, exceptions)
     return 0
